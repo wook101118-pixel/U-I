@@ -27,14 +27,19 @@ namespace sung_wook
          protected virtual void Awake()
          {
              var managers = FindObjectsByType<T>(FindObjectsSortMode.None);
+             
              if  (managers.Length > 1)
+             {
                  Destroy(gameObject);
+             }
          }
 
          protected virtual void OnDestroy()
          {
              if (_instance == this)
+             {
                  _instance = null;
+             }
          }
     }
 }

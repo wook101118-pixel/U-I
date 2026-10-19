@@ -3,15 +3,11 @@ using UnityEngine;
 namespace sung_wook
 {
     [CreateAssetMenu(fileName = "AnimatorHashDataSO", menuName = "SO/AnimatorHashDataSO", order = 0)]
-    public class AnimatorHashDataSO : ScriptableObject
+    public class AnimatorHashDataSO : AbstractHashDataSO
     {
-        [field: SerializeField] public string AssetName { get; private set; }
-        [field: SerializeField] public int HashValue { get; private set; }
-
-        private void OnValidate()
+        protected override void OnValidate()
         {
-            if (string.IsNullOrEmpty(AssetName)) return;
-            
+            base.OnValidate();
             HashValue = Animator.StringToHash(AssetName);
         }
     }
