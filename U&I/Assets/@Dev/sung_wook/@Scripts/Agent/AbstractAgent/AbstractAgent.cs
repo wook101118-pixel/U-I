@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace sung_wook
@@ -8,6 +9,7 @@ namespace sung_wook
         public AbstractAgentEffect              Effect      {get; protected set;}
         public AbstractAgentMovement            Movement    {get; protected set;}
         public AbstractAgentRenderer            Renderer    {get; protected set;}
+        public AbstractAgentDash                Dash        {get; protected set;}
 
         protected virtual void Awake()
         {
@@ -15,6 +17,7 @@ namespace sung_wook
             Animation  = GetComponentInChildren<AbstractAgentAnimation>();
             Effect     = GetComponentInChildren<AbstractAgentEffect>();
             Renderer   = GetComponentInChildren<AbstractAgentRenderer>();
+            Dash       = GetComponentInChildren<AbstractAgentDash>();
         }
 
         protected virtual void OnEnable()
@@ -28,6 +31,16 @@ namespace sung_wook
         }
 
         protected virtual void Update()
+        {
+            
+        }
+
+        protected virtual void FixedUpdate()
+        {
+            
+        }
+
+        protected virtual void OnDisable()
         {
             
         }

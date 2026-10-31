@@ -12,12 +12,12 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     private void Awake()
     {
-        Canvas rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
-        canvas = rootCanvas.transform;
-        canvasRect = rootCanvas.GetComponent<RectTransform>();
+        Canvas rootCanvas  = GetComponentInParent<Canvas>().rootCanvas;
+        canvas             = rootCanvas.transform;
+        canvasRect         = rootCanvas.GetComponent<RectTransform>();
 
-        rect = GetComponent<RectTransform>();
-        canvasGroup = GetComponent<CanvasGroup>();
+        rect               = GetComponent<RectTransform>();
+        canvasGroup        = GetComponent<CanvasGroup>();
     }
 
     public void OnBeginDrag(PointerEventData eventData)

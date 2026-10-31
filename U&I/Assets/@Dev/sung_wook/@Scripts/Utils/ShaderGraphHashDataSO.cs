@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace sung_wook
+namespace sung_wook.Utils
 {
     [CreateAssetMenu(fileName = "ShaderGraphHashDataSO", menuName = "SO/ShaderGraphHashDataSO", order = 0)]
     public class ShaderGraphHashDataSO : AbstractHashDataSO

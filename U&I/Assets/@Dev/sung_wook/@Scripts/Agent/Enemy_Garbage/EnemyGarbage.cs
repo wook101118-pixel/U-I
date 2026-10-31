@@ -35,14 +35,14 @@ namespace sung_wook
 
             FindTarget();
             
-            if (findTarget)
-            {
+            //if (findTarget)
+            //{
                 Movement.SetMoveDir(new Vector2(Mathf.Sign(_direction.x),  _direction.y));
-            }
-            else
-            {
-                Movement.SetMoveDir(Vector2.zero);
-            }
+            //}
+            //else
+            //{
+                //Movement.SetMoveDir(Vector2.zero);
+            //}
             
             Animation.SetAnimatorParameter(this);
             Renderer.FlipX(this);
@@ -54,7 +54,7 @@ namespace sung_wook
         private void FindTarget()
         {
             _direction = targetTrm.position - transform.position;
-            findTarget = _direction.magnitude < detectionRadius;
+            //findTarget = _direction.magnitude < detectionRadius;
         }
         
     #if UNITY_EDITOR

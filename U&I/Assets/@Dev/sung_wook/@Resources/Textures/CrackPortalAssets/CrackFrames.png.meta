@@ -1,0 +1,3861 @@
+fileFormatVersion: 2
+guid: 31808ed9aa616674aa859184f5655d6a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6595788304288402296
+    second: CrackFrames_0
+  - first:
+      213: -9131894995694532113
+    second: CrackFrames_1
+  - first:
+      213: 1274783017917282698
+    second: CrackFrames_2
+  - first:
+      213: -6142921292095558182
+    second: CrackFrames_3
+  - first:
+      213: -7814220890309122945
+    second: CrackFrames_4
+  - first:
+      213: 9204182245316623031
+    second: CrackFrames_5
+  - first:
+      213: -7838337924197828140
+    second: CrackFrames_6
+  - first:
+      213: 3854693786620126805
+    second: CrackFrames_7
+  - first:
+      213: -5134006064294108750
+    second: CrackFrames_8
+  - first:
+      213: 6210331497027277598
+    second: CrackFrames_9
+  - first:
+      213: -5685115314773429371
+    second: CrackFrames_10
+  - first:
+      213: 5783370110747726131
+    second: CrackFrames_11
+  - first:
+      213: 7957186094318742099
+    second: CrackFrames_12
+  - first:
+      213: -3578548593133847078
+    second: CrackFrames_13
+  - first:
+      213: -1919861607998150416
+    second: CrackFrames_14
+  - first:
+      213: -4999878366902197681
+    second: CrackFrames_15
+  - first:
+      213: -8534417675996239224
+    second: CrackFrames_16
+  - first:
+      213: 426469416208866881
+    second: CrackFrames_17
+  - first:
+      213: -444357736485348744
+    second: CrackFrames_18
+  - first:
+      213: -1033004067239489021
+    second: CrackFrames_19
+  - first:
+      213: -2786296794441684941
+    second: CrackFrames_20
+  - first:
+      213: 8010576073380126957
+    second: CrackFrames_21
+  - first:
+      213: -5787424617138514041
+    second: CrackFrames_22
+  - first:
+      213: -6182301622706370292
+    second: CrackFrames_23
+  - first:
+      213: -8220286916588697629
+    second: CrackFrames_24
+  - first:
+      213: 170138868499129507
+    second: CrackFrames_25
+  - first:
+      213: -3830446212237720479
+    second: CrackFrames_26
+  - first:
+      213: 4616767150372265781
+    second: CrackFrames_27
+  - first:
+      213: 2004530238568560465
+    second: CrackFrames_28
+  - first:
+      213: 6688451897900595410
+    second: CrackFrames_29
+  - first:
+      213: -1257051403223610969
+    second: CrackFrames_30
+  - first:
+      213: -3768710341941528246
+    second: CrackFrames_31
+  - first:
+      213: 6191100532411467124
+    second: CrackFrames_32
+  - first:
+      213: -6385590741524623492
+    second: CrackFrames_33
+  - first:
+      213: 5862358682168443482
+    second: CrackFrames_34
+  - first:
+      213: -3586721418986827741
+    second: CrackFrames_35
+  - first:
+      213: -8820435779127830982
+    second: CrackFrames_36
+  - first:
+      213: -7566375315009740499
+    second: CrackFrames_37
+  - first:
+      213: -9166235318013899342
+    second: CrackFrames_38
+  - first:
+      213: 891099598668554536
+    second: CrackFrames_39
+  - first:
+      213: 7075256835747289997
+    second: CrackFrames_40
+  - first:
+      213: 4173498642895075839
+    second: CrackFrames_41
+  - first:
+      213: 4236570921547538236
+    second: CrackFrames_42
+  - first:
+      213: 3759996876183415947
+    second: CrackFrames_43
+  - first:
+      213: -3358796561573606848
+    second: CrackFrames_44
+  - first:
+      213: -798633455698095561
+    second: CrackFrames_45
+  - first:
+      213: 4522387704855048027
+    second: CrackFrames_46
+  - first:
+      213: 2148486447867388872
+    second: CrackFrames_47
+  - first:
+      213: -737048838557478441
+    second: CrackFrames_48
+  - first:
+      213: 2595473725496514130
+    second: CrackFrames_49
+  - first:
+      213: -2382026671638489623
+    second: CrackFrames_50
+  - first:
+      213: -2126684050387983042
+    second: CrackFrames_51
+  - first:
+      213: -2439435250178104718
+    second: CrackFrames_52
+  - first:
+      213: 758958947574749740
+    second: CrackFrames_53
+  - first:
+      213: -765909385381859190
+    second: CrackFrames_54
+  - first:
+      213: -8073005800930868749
+    second: CrackFrames_55
+  - first:
+      213: -4571562429537712353
+    second: CrackFrames_56
+  - first:
+      213: -7079542684652374778
+    second: CrackFrames_57
+  - first:
+      213: 5283578129047525308
+    second: CrackFrames_58
+  - first:
+      213: -3528780788974847090
+    second: CrackFrames_59
+  - first:
+      213: 7625741880100754071
+    second: CrackFrames_60
+  - first:
+      213: 7252292509424004518
+    second: CrackFrames_61
+  - first:
+      213: 5784970956557957019
+    second: CrackFrames_62
+  - first:
+      213: -7361301867515346286
+    second: CrackFrames_63
+  - first:
+      213: -2976670562304202862
+    second: CrackFrames_64
+  - first:
+      213: 7064623876105748605
+    second: CrackFrames_65
+  - first:
+      213: -2960376181360900348
+    second: CrackFrames_66
+  - first:
+      213: -3183814816936629376
+    second: CrackFrames_67
+  - first:
+      213: 4267557631106534719
+    second: CrackFrames_68
+  - first:
+      213: -1720860831215204823
+    second: CrackFrames_69
+  - first:
+      213: -5807657556841447914
+    second: CrackFrames_70
+  - first:
+      213: -9077130625538742323
+    second: CrackFrames_71
+  - first:
+      213: -255581568127023599
+    second: CrackFrames_72
+  - first:
+      213: -4573803646801494335
+    second: CrackFrames_73
+  - first:
+      213: 6188702257000842782
+    second: CrackFrames_74
+  - first:
+      213: 296860538430563264
+    second: CrackFrames_75
+  - first:
+      213: -2599704771216156617
+    second: CrackFrames_76
+  - first:
+      213: 4263189557189938140
+    second: CrackFrames_77
+  - first:
+      213: -8010093135411256744
+    second: CrackFrames_78
+  - first:
+      213: 3283112879920749321
+    second: CrackFrames_79
+  - first:
+      213: -7128742496864258985
+    second: CrackFrames_80
+  - first:
+      213: -3492214862605936110
+    second: CrackFrames_81
+  - first:
+      213: 1975478274689437498
+    second: CrackFrames_82
+  - first:
+      213: 8089777303360895827
+    second: CrackFrames_83
+  - first:
+      213: -5476553575261515579
+    second: CrackFrames_84
+  - first:
+      213: 8851634495977998657
+    second: CrackFrames_85
+  - first:
+      213: -4734185753904079128
+    second: CrackFrames_86
+  - first:
+      213: 2444783906275286376
+    second: CrackFrames_87
+  - first:
+      213: -5471737359761881355
+    second: CrackFrames_88
+  - first:
+      213: -3635386188806617129
+    second: CrackFrames_89
+  - first:
+      213: -8712424827181383188
+    second: CrackFrames_90
+  - first:
+      213: -5857019792408737143
+    second: CrackFrames_91
+  - first:
+      213: 8195372609443162330
+    second: CrackFrames_92
+  - first:
+      213: -4424634071921135902
+    second: CrackFrames_93
+  - first:
+      213: 3640975375014685667
+    second: CrackFrames_94
+  - first:
+      213: -58069292836712211
+    second: CrackFrames_95
+  - first:
+      213: 1755169481660813376
+    second: CrackFrames_96
+  - first:
+      213: -4208518102072295389
+    second: CrackFrames_97
+  - first:
+      213: 1266218157068677000
+    second: CrackFrames_98
+  - first:
+      213: 7272553558973463192
+    second: CrackFrames_99
+  - first:
+      213: -2584789009420693646
+    second: CrackFrames_100
+  - first:
+      213: -7988882857037936381
+    second: CrackFrames_101
+  - first:
+      213: -1618855564810275054
+    second: CrackFrames_102
+  - first:
+      213: 296643189723217972
+    second: CrackFrames_103
+  - first:
+      213: -9089657164076834326
+    second: CrackFrames_104
+  - first:
+      213: -7276954903108358035
+    second: CrackFrames_105
+  - first:
+      213: 7932427167945169537
+    second: CrackFrames_106
+  - first:
+      213: 1319221586761942048
+    second: CrackFrames_107
+  - first:
+      213: -8123854400578807300
+    second: CrackFrames_108
+  - first:
+      213: 3909302610127543205
+    second: CrackFrames_109
+  - first:
+      213: 990164947389383125
+    second: CrackFrames_110
+  - first:
+      213: 5378217274496048032
+    second: CrackFrames_111
+  - first:
+      213: 2389598717350990422
+    second: CrackFrames_112
+  - first:
+      213: -7464592624234013889
+    second: CrackFrames_113
+  - first:
+      213: 5243239347099083787
+    second: CrackFrames_114
+  - first:
+      213: 8274606359692956447
+    second: CrackFrames_115
+  - first:
+      213: -172504566456984019
+    second: CrackFrames_116
+  - first:
+      213: -8362514368634473225
+    second: CrackFrames_117
+  - first:
+      213: 5216565559991864044
+    second: CrackFrames_118
+  - first:
+      213: -116194864275673410
+    second: CrackFrames_119
+  - first:
+      213: -483120188919469370
+    second: CrackFrames_120
+  - first:
+      213: -8428121441592973362
+    second: CrackFrames_121
+  - first:
+      213: -8493688670702267701
+    second: CrackFrames_122
+  - first:
+      213: -1998092700644723106
+    second: CrackFrames_123
+  - first:
+      213: -5795109885958450113
+    second: CrackFrames_124
+  - first:
+      213: 784826374685282714
+    second: CrackFrames_125
+  - first:
+      213: 2792449229297089474
+    second: CrackFrames_126
+  - first:
+      213: -5274165843215876014
+    second: CrackFrames_127
+  - first:
+      213: -373487503576124815
+    second: CrackFrames_128
+  - first:
+      213: -925059725704373047
+    second: CrackFrames_129
+  - first:
+      213: 4220930438745228711
+    second: CrackFrames_130
+  - first:
+      213: 7287614368472515111
+    second: CrackFrames_131
+  - first:
+      213: 1728895659673639362
+    second: CrackFrames_132
+  - first:
+      213: -2438039867689474470
+    second: CrackFrames_133
+  - first:
+      213: -2479249697434913685
+    second: CrackFrames_134
+  - first:
+      213: 8301576830703735971
+    second: CrackFrames_135
+  - first:
+      213: 1456601751216279729
+    second: CrackFrames_136
+  - first:
+      213: -9022717141522474585
+    second: CrackFrames_137
+  - first:
+      213: -5925203089926217155
+    second: CrackFrames_138
+  - first:
+      213: 8681191663321693717
+    second: CrackFrames_139
+  - first:
+      213: -3095186250614272443
+    second: CrackFrames_140
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CrackFrames_0
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 954
+        width: 208
+        height: 218
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884b635bb7d0774a0800000000000000
+      internalID: -6595788304288402296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_1
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 1060
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9c57f52edf44180800000000000000
+      internalID: -9131894995694532113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_2
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1131
+        width: 15
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89f8a49660f0b110800000000000000
+      internalID: 1274783017917282698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_3
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 1078
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adde575a1a5ffbaa0800000000000000
+      internalID: -6142921292095558182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_4
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 986
+        width: 141
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7420b4708f4e8390800000000000000
+      internalID: -7814220890309122945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 951
+        width: 355
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bafd0c7cf2dbbf70800000000000000
+      internalID: 9204182245316623031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_6
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1082
+        width: 192
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d937beef21a83390800000000000000
+      internalID: -7838337924197828140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_7
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1080
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556e56d639f9e7530800000000000000
+      internalID: 3854693786620126805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_8
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 1116
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b16c078fa850c8b0800000000000000
+      internalID: -5134006064294108750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_9
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 1172
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e131bb1c7978f2650800000000000000
+      internalID: 6210331497027277598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_10
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 1130
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583fbc30eb96a11b0800000000000000
+      internalID: -5685115314773429371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_11
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 972
+        width: 160
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331dabf5978a24050800000000000000
+      internalID: 5783370110747726131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_12
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 1016
+        width: 55
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35aeb83089a9d6e60800000000000000
+      internalID: 7957186094318742099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_13
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 1028
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add78c6b301765ec0800000000000000
+      internalID: -3578548593133847078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_14
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 1036
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f82c551a084b55e0800000000000000
+      internalID: -1919861607998150416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_15
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 595
+        width: 329
+        height: 486
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4262a4ad1ddc9ab0800000000000000
+      internalID: -4999878366902197681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_16
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 811
+        width: 87
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88aed694758af8980800000000000000
+      internalID: -8534417675996239224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_17
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1004
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e92bcacaf1be500800000000000000
+      internalID: 426469416208866881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_18
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 622
+        width: 92
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a18933ef255d9f0800000000000000
+      internalID: -444357736485348744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_19
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 953
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30218a026480aa1f0800000000000000
+      internalID: -1033004067239489021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_20
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 929
+        width: 55
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3386e70f3d51559d0800000000000000
+      internalID: -2786296794441684941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_21
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 966
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0e0143f784b2f60800000000000000
+      internalID: 8010576073380126957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_22
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 931
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7879b1b49ffeeafa0800000000000000
+      internalID: -5787424617138514041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_23
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 929
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09044ced6d043aa0800000000000000
+      internalID: -6182301622706370292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_24
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 931
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e780f03a9cabed80800000000000000
+      internalID: -8220286916588697629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_25
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 929
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4a06346647c5200800000000000000
+      internalID: 170138868499129507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_26
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 907
+        width: 70
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164845ce67587dac0800000000000000
+      internalID: -3830446212237720479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_27
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 939
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f91a8334d021040800000000000000
+      internalID: 4616767150372265781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_28
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 907
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157786ba1a581db10800000000000000
+      internalID: 2004530238568560465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_29
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 923
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d8f6af609722dc50800000000000000
+      internalID: 6688451897900595410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_30
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 923
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9437ea86e0e8ee0800000000000000
+      internalID: -1257051403223610969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_31
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 696
+        width: 96
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49fb3759e9d2bbc0800000000000000
+      internalID: -3768710341941528246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_32
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 101
+        width: 346
+        height: 817
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4750e13e1253be550800000000000000
+      internalID: 6191100532411467124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_33
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 885
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fc66a8d03d167a0800000000000000
+      internalID: -6385590741524623492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_34
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 738
+        width: 82
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52c39c49284b5150800000000000000
+      internalID: 5862358682168443482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_35
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 873
+        width: 34
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32051096fd7693ec0800000000000000
+      internalID: -3586721418986827741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_36
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 757
+        width: 79
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3690fc3464879580800000000000000
+      internalID: -8820435779127830982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_37
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 789
+        width: 24
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d216f874db5def690800000000000000
+      internalID: -7566375315009740499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_38
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 821
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd44260b8dfac080800000000000000
+      internalID: -9166235318013899342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_39
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 809
+        width: 45
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821e12e1d52dd5c00800000000000000
+      internalID: 891099598668554536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_40
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 789
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b1f551b9c503260800000000000000
+      internalID: 7075256835747289997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_41
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 843
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9f55057ee3be930800000000000000
+      internalID: 4173498642895075839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_42
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 805
+        width: 40
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f179c8ec25bca30800000000000000
+      internalID: 4236570921547538236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_43
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 757
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8cad71dc313e2430800000000000000
+      internalID: 3759996876183415947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_44
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 690
+        width: 44
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a0a9aa2582361d0800000000000000
+      internalID: -3358796561573606848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_45
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 699
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7325f577a1faae4f0800000000000000
+      internalID: -798633455698095561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_46
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 678
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5faa7c28afb2ce30800000000000000
+      internalID: 4522387704855048027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_47
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 626
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c360e98a05f0dd10800000000000000
+      internalID: 2148486447867388872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_48
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 588
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d1daa38cf975c5f0800000000000000
+      internalID: -737048838557478441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_49
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 594
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25654181a99f40420800000000000000
+      internalID: 2595473725496514130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_50
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 644
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e55b77dc5751fed0800000000000000
+      internalID: -2382026671638489623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_51
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 641
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35a223bf108c72e0800000000000000
+      internalID: -2126684050387983042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_52
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 616
+        width: 56
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272619c8092652ed0800000000000000
+      internalID: -2439435250178104718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_53
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 606
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a1c45442d588a00800000000000000
+      internalID: 758958947574749740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_54
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 616
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a803d22d871fe55f0800000000000000
+      internalID: -765909385381859190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_55
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 534
+        width: 96
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f109d52ffbe6ff80800000000000000
+      internalID: -8073005800930868749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_56
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 582
+        width: 125
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1702e6013c8e80c0800000000000000
+      internalID: -4571562429537712353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_57
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 608
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6057415ff6960cd90800000000000000
+      internalID: -7079542684652374778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_58
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 581
+        width: 49
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb796e4905a035940800000000000000
+      internalID: 5283578129047525308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_59
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 624
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b7ee69190470fc0800000000000000
+      internalID: -3528780788974847090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_60
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 548
+        width: 59
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792993846d314d960800000000000000
+      internalID: 7625741880100754071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_61
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 599
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ada17fec9155a460800000000000000
+      internalID: 7252292509424004518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_62
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 585
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b97b6955f68584050800000000000000
+      internalID: 5784970956557957019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_63
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 604
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292045e04f667d990800000000000000
+      internalID: -7361301867515346286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_64
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 612
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297ee7805edb0b6d0800000000000000
+      internalID: -2976670562304202862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_65
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 580
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70c60f3cf59a0260800000000000000
+      internalID: 7064623876105748605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_66
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 578
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407c47c3c81aae6d0800000000000000
+      internalID: -2960376181360900348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_67
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 586
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08bedd5ea41d0d3d0800000000000000
+      internalID: -3183814816936629376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_68
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 600
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dcc941e09693b30800000000000000
+      internalID: 4267557631106534719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_69
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 0
+        width: 579
+        height: 605
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926c88701364e18e0800000000000000
+      internalID: -1720860831215204823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_70
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 594
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e3a5be83e076fa0800000000000000
+      internalID: -5807657556841447914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_71
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 596
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7a1fce9cd870280800000000000000
+      internalID: -9077130625538742323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_72
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 584
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 116c6acfaedf37cf0800000000000000
+      internalID: -255581568127023599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_73
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 582
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ceb208f0d59680c0800000000000000
+      internalID: -4573803646801494335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_74
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 570
+        width: 43
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e168131e9efa2e550800000000000000
+      internalID: 6188702257000842782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_75
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 577
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c32cfc3619ae1400800000000000000
+      internalID: 296860538430563264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_76
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 560
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738d5cec84efbebd0800000000000000
+      internalID: -2599704771216156617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_77
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 552
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb067e9054e92b30800000000000000
+      internalID: 4263189557189938140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_78
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 562
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 852640e8bbe66d090800000000000000
+      internalID: -8010093135411256744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_79
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 565
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90b9f2505c5ff8d20800000000000000
+      internalID: 3283112879920749321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_80
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 561
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754bc23087e911d90800000000000000
+      internalID: -7128742496864258985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_81
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 564
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a9803c519298fc0800000000000000
+      internalID: -3492214862605936110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_82
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 568
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f8d58360f4a6b10800000000000000
+      internalID: 1975478274689437498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_83
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 580
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bf7de8899a44070800000000000000
+      internalID: 8089777303360895827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_84
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 580
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c054211a8f5ff3b0800000000000000
+      internalID: -5476553575261515579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_85
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 511
+        width: 102
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149cc561da257da70800000000000000
+      internalID: 8851634495977998657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_86
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 570
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee15ddb32bcc4eb0800000000000000
+      internalID: -4734185753904079128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_87
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 554
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d512e720e9de120800000000000000
+      internalID: 2444783906275286376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_88
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 503
+        width: 35
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6c82f9cdb7014b0800000000000000
+      internalID: -5471737359761881355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_89
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 562
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d702dab5838c8dc0800000000000000
+      internalID: -3635386188806617129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_90
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 510
+        width: 50
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce14f83b7cf371780800000000000000
+      internalID: -8712424827181383188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_91
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 328
+        width: 150
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a8b07d78fa7bea0800000000000000
+      internalID: -5857019792408737143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_92
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 553
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad863d3a7ffcbb170800000000000000
+      internalID: 8195372609443162330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_93
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 35
+        width: 310
+        height: 522
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eeec0a11ca8892c0800000000000000
+      internalID: -4424634071921135902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_94
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 521
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ebe1b710d7578230800000000000000
+      internalID: 3640975375014685667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_95
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 550
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de01c1c2942b13ff0800000000000000
+      internalID: -58069292836712211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_96
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 533
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040dff2285d9b5810800000000000000
+      internalID: 1755169481660813376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_97
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 554
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3200e2775175895c0800000000000000
+      internalID: -4208518102072295389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_98
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 555
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f6a3484b2829110800000000000000
+      internalID: 1266218157068677000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_99
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 525
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89abd942eec4de460800000000000000
+      internalID: 7272553558973463192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_100
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 532
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f452a371cf02cd0800000000000000
+      internalID: -2584789009420693646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_101
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 529
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309cb025e59c12190800000000000000
+      internalID: -7988882857037936381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_102
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 534
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217b1dcd07ba889e0800000000000000
+      internalID: -1618855564810275054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_103
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 521
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430cd7cc863ed1400800000000000000
+      internalID: 296643189723217972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_104
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 497
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1ad15e7fc0bd180800000000000000
+      internalID: -9089657164076834326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_105
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 501
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6070b11210130b90800000000000000
+      internalID: -7276954903108358035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_106
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 495
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a97004b74a51e60800000000000000
+      internalID: 7932427167945169537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_107
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 471
+        width: 21
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02409fa2b01de4210800000000000000
+      internalID: 1319221586761942048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_108
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 449
+        width: 22
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf99186f675424f80800000000000000
+      internalID: -8123854400578807300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_109
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 470
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abd824f202a04630800000000000000
+      internalID: 3909302610127543205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_110
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 465
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1003606c5cdbd00800000000000000
+      internalID: 990164947389383125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_111
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 473
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abd43bbd1443aa40800000000000000
+      internalID: 5378217274496048032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_112
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 451
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6525f6f6f5f892120800000000000000
+      internalID: 2389598717350990422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_113
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 435
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bd78fae80786890800000000000000
+      internalID: -7464592624234013889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_114
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 433
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b042134086ab3c840800000000000000
+      internalID: 5243239347099083787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_115
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 441
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13dfa5b4ae45d270800000000000000
+      internalID: 8274606359692956447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_116
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 403
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ed232c2042b9df0800000000000000
+      internalID: -172504566456984019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_117
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 391
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4317cfc7162fb80800000000000000
+      internalID: -8362514368634473225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_118
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 358
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cea0adefcb6f46840800000000000000
+      internalID: 5216565559991864044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_119
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 321
+        width: 45
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebeaf16f261336ef0800000000000000
+      internalID: -116194864275673410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_120
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 310
+        width: 51
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caa2a37fbc9b49f0800000000000000
+      internalID: -483120188919469370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_121
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 324
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec76ff5f33c490b80800000000000000
+      internalID: -8428121441592973362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_122
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 270
+        width: 70
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2180ec72b502a80800000000000000
+      internalID: -8493688670702267701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_123
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 166
+        width: 40
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5635cd66495544e0800000000000000
+      internalID: -1998092700644723106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_124
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 280
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3497153342a39fa0800000000000000
+      internalID: -5795109885958450113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_125
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 286
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a915979fd6344ea00800000000000000
+      internalID: 784826374685282714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_126
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 232
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cbf09d67c5c0c620800000000000000
+      internalID: 2792449229297089474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_127
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 242
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2508e9cfb166ec6b0800000000000000
+      internalID: -5274165843215876014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_128
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 186
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1723c45281b11daf0800000000000000
+      internalID: -373487503576124815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_129
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 134
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ccde55a4178923f0800000000000000
+      internalID: -925059725704373047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_130
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 140
+        width: 52
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a50b0fded1c39a30800000000000000
+      internalID: 4220930438745228711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_131
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 145
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72246dc18aec22560800000000000000
+      internalID: 7287614368472515111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_132
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 47
+        width: 31
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9df8041754ef710800000000000000
+      internalID: 1728895659673639362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_133
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 111
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56e02a58a75a2ed0800000000000000
+      internalID: -2438039867689474470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_134
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 109
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64b5ea298fe79dd0800000000000000
+      internalID: -2479249697434913685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_135
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 111
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a495b5d420253370800000000000000
+      internalID: 8301576830703735971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_136
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 39
+        width: 44
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b055784393e63410800000000000000
+      internalID: 1456601751216279729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_137
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 89
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a999be609ed8c280800000000000000
+      internalID: -9022717141522474585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_138
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 33
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32a6eace2375cda0800000000000000
+      internalID: -5925203089926217155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_139
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e3f57a2d9c97870800000000000000
+      internalID: 8681191663321693717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrackFrames_140
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 31
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e867a0180bb05d0800000000000000
+      internalID: -3095186250614272443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CrackFrames_0: -6595788304288402296
+      CrackFrames_1: -9131894995694532113
+      CrackFrames_10: -5685115314773429371
+      CrackFrames_100: -2584789009420693646
+      CrackFrames_101: -7988882857037936381
+      CrackFrames_102: -1618855564810275054
+      CrackFrames_103: 296643189723217972
+      CrackFrames_104: -9089657164076834326
+      CrackFrames_105: -7276954903108358035
+      CrackFrames_106: 7932427167945169537
+      CrackFrames_107: 1319221586761942048
+      CrackFrames_108: -8123854400578807300
+      CrackFrames_109: 3909302610127543205
+      CrackFrames_11: 5783370110747726131
+      CrackFrames_110: 990164947389383125
+      CrackFrames_111: 5378217274496048032
+      CrackFrames_112: 2389598717350990422
+      CrackFrames_113: -7464592624234013889
+      CrackFrames_114: 5243239347099083787
+      CrackFrames_115: 8274606359692956447
+      CrackFrames_116: -172504566456984019
+      CrackFrames_117: -8362514368634473225
+      CrackFrames_118: 5216565559991864044
+      CrackFrames_119: -116194864275673410
+      CrackFrames_12: 7957186094318742099
+      CrackFrames_120: -483120188919469370
+      CrackFrames_121: -8428121441592973362
+      CrackFrames_122: -8493688670702267701
+      CrackFrames_123: -1998092700644723106
+      CrackFrames_124: -5795109885958450113
+      CrackFrames_125: 784826374685282714
+      CrackFrames_126: 2792449229297089474
+      CrackFrames_127: -5274165843215876014
+      CrackFrames_128: -373487503576124815
+      CrackFrames_129: -925059725704373047
+      CrackFrames_13: -3578548593133847078
+      CrackFrames_130: 4220930438745228711
+      CrackFrames_131: 7287614368472515111
+      CrackFrames_132: 1728895659673639362
+      CrackFrames_133: -2438039867689474470
+      CrackFrames_134: -2479249697434913685
+      CrackFrames_135: 8301576830703735971
+      CrackFrames_136: 1456601751216279729
+      CrackFrames_137: -9022717141522474585
+      CrackFrames_138: -5925203089926217155
+      CrackFrames_139: 8681191663321693717
+      CrackFrames_14: -1919861607998150416
+      CrackFrames_140: -3095186250614272443
+      CrackFrames_15: -4999878366902197681
+      CrackFrames_16: -8534417675996239224
+      CrackFrames_17: 426469416208866881
+      CrackFrames_18: -444357736485348744
+      CrackFrames_19: -1033004067239489021
+      CrackFrames_2: 1274783017917282698
+      CrackFrames_20: -2786296794441684941
+      CrackFrames_21: 8010576073380126957
+      CrackFrames_22: -5787424617138514041
+      CrackFrames_23: -6182301622706370292
+      CrackFrames_24: -8220286916588697629
+      CrackFrames_25: 170138868499129507
+      CrackFrames_26: -3830446212237720479
+      CrackFrames_27: 4616767150372265781
+      CrackFrames_28: 2004530238568560465
+      CrackFrames_29: 6688451897900595410
+      CrackFrames_3: -6142921292095558182
+      CrackFrames_30: -1257051403223610969
+      CrackFrames_31: -3768710341941528246
+      CrackFrames_32: 6191100532411467124
+      CrackFrames_33: -6385590741524623492
+      CrackFrames_34: 5862358682168443482
+      CrackFrames_35: -3586721418986827741
+      CrackFrames_36: -8820435779127830982
+      CrackFrames_37: -7566375315009740499
+      CrackFrames_38: -9166235318013899342
+      CrackFrames_39: 891099598668554536
+      CrackFrames_4: -7814220890309122945
+      CrackFrames_40: 7075256835747289997
+      CrackFrames_41: 4173498642895075839
+      CrackFrames_42: 4236570921547538236
+      CrackFrames_43: 3759996876183415947
+      CrackFrames_44: -3358796561573606848
+      CrackFrames_45: -798633455698095561
+      CrackFrames_46: 4522387704855048027
+      CrackFrames_47: 2148486447867388872
+      CrackFrames_48: -737048838557478441
+      CrackFrames_49: 2595473725496514130
+      CrackFrames_5: 9204182245316623031
+      CrackFrames_50: -2382026671638489623
+      CrackFrames_51: -2126684050387983042
+      CrackFrames_52: -2439435250178104718
+      CrackFrames_53: 758958947574749740
+      CrackFrames_54: -765909385381859190
+      CrackFrames_55: -8073005800930868749
+      CrackFrames_56: -4571562429537712353
+      CrackFrames_57: -7079542684652374778
+      CrackFrames_58: 5283578129047525308
+      CrackFrames_59: -3528780788974847090
+      CrackFrames_6: -7838337924197828140
+      CrackFrames_60: 7625741880100754071
+      CrackFrames_61: 7252292509424004518
+      CrackFrames_62: 5784970956557957019
+      CrackFrames_63: -7361301867515346286
+      CrackFrames_64: -2976670562304202862
+      CrackFrames_65: 7064623876105748605
+      CrackFrames_66: -2960376181360900348
+      CrackFrames_67: -3183814816936629376
+      CrackFrames_68: 4267557631106534719
+      CrackFrames_69: -1720860831215204823
+      CrackFrames_7: 3854693786620126805
+      CrackFrames_70: -5807657556841447914
+      CrackFrames_71: -9077130625538742323
+      CrackFrames_72: -255581568127023599
+      CrackFrames_73: -4573803646801494335
+      CrackFrames_74: 6188702257000842782
+      CrackFrames_75: 296860538430563264
+      CrackFrames_76: -2599704771216156617
+      CrackFrames_77: 4263189557189938140
+      CrackFrames_78: -8010093135411256744
+      CrackFrames_79: 3283112879920749321
+      CrackFrames_8: -5134006064294108750
+      CrackFrames_80: -7128742496864258985
+      CrackFrames_81: -3492214862605936110
+      CrackFrames_82: 1975478274689437498
+      CrackFrames_83: 8089777303360895827
+      CrackFrames_84: -5476553575261515579
+      CrackFrames_85: 8851634495977998657
+      CrackFrames_86: -4734185753904079128
+      CrackFrames_87: 2444783906275286376
+      CrackFrames_88: -5471737359761881355
+      CrackFrames_89: -3635386188806617129
+      CrackFrames_9: 6210331497027277598
+      CrackFrames_90: -8712424827181383188
+      CrackFrames_91: -5857019792408737143
+      CrackFrames_92: 8195372609443162330
+      CrackFrames_93: -4424634071921135902
+      CrackFrames_94: 3640975375014685667
+      CrackFrames_95: -58069292836712211
+      CrackFrames_96: 1755169481660813376
+      CrackFrames_97: -4208518102072295389
+      CrackFrames_98: 1266218157068677000
+      CrackFrames_99: 7272553558973463192
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

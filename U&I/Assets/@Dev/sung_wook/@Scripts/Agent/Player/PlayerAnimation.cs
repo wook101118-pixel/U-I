@@ -1,4 +1,6 @@
+using seung_jun;
 using UnityEngine;
+
 
 namespace sung_wook
 {
@@ -10,6 +12,14 @@ namespace sung_wook
         private AnimatorHashDataSO  VELOCITY_Y;
         [SerializeField]
         private AnimatorHashDataSO  BLINK;
+        [SerializeField]
+        private AnimatorHashDataSO  OPEN;
+        [SerializeField]
+        private AnimatorHashDataSO  CLOSE;
+        [SerializeField]
+        private AnimatorHashDataSO  DASH;
+        [SerializeField]
+        private AnimatorHashDataSO  DEAD;
 
 
         public override void SetAnimatorParameter(AbstractAgent agent)

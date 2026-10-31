@@ -1,0 +1,17 @@
+Generated with built-in image_gen (not CLI).
+
+MASK
+
+Use case: stylized-concept. Asset type: production Unity 2D pixel art portal mask PNG, NOT a mockup. Generate one centered vertical jagged reality-rift silhouette on a truly transparent background. Canvas square 1024x1024. Shape fits within x=240..784 y=96..928 approximately. Tall irregular angular hole with pointed top and bottom, slightly asymmetric lightning-bolt jagged sides; broad central cavity, not a skinny lightning bolt, not oval. Crisp stair-step pixel art contour with coarse 8px pixel steps. Solid pure opaque white entire interior, fully transparent exterior. No outlines, glow, gradients, shadows, particles, text, numbers, checkerboard or background. This is a functional UI stencil mask; only white filled shape and transparency. Leave generous transparent margins on all sides.
+
+EDGE
+
+Use case: precise-object-edit. Asset type: Unity 2D portal edge sprite matching a UI mask. Edit the supplied white portal mask image. Keep the canvas dimensions, exact location, scale and exact jagged silhouette unchanged. Replace the opaque white interior with complete transparency, leaving ONLY a thin continuous cyan mint luminous pixel-art outline along the original boundary. Center interior MUST be fully transparent, as must the exterior. The boundary is white mint core and turquoise outer accent, restrained 6-10px luminous width at 1024 scale. No new cracks, no particles, no backdrop, no checkerboard, no numbers. Exact silhouette alignment is critical so this outline can overlay the source mask at identical RectTransform settings. Transparent PNG.
+
+CRACK SHEET
+
+Use case: stylized-concept. Asset type: production Unity 2D crack animation sprite sheet PNG. Generate a square transparent 1024x1024 sprite sheet with EXACTLY four equally sized 512x512 cells in a 2 by 2 grid, no visible grid lines, no labels. Same fixed camera, scale, center point and alignment per cell. Reading order top left, top right, bottom left, bottom right is chronological. Each sprite has local origin exact center of its cell; fully transparent negative space. Frame 1: tiny vertical jagged mint hairline crack around the exact center, 60px tall. Frame 2: SAME crack grows upward and downward to 160px tall with a tiny diagonal branch. Frame 3: SAME crack grows to 280px tall, several asymmetric branching lightning-like hairline fractures. Frame 4: SAME crack grows to 410px tall, branching toward both sides up to 240px total width. Match a dark green pixel-art computer world: angular stair-step 2px to 4px pixel lines, pale mint-white core with thin vivid turquoise accent. CRACK LINES ONLY, not filled apertures, no holes, no portal ring, no dark fills, no debris, no text, no UI, no frame, no checkerboard. Crisp restrained luminous pixel art, not realistic glass. Preserve generous margin inside every cell. Background genuinely transparent.
+
+CRACK SHEET REVISION
+
+

@@ -1,7 +1,6 @@
-using System;
 using UnityEngine;
 
-namespace sung_wook
+namespace sung_wook.Utils
 {
     public class SpriteCollider : MonoBehaviour
     {

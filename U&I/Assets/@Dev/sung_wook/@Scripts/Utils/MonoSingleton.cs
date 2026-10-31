@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace sung_wook
+namespace sung_wook.Utils
 {
     public class MonoSingleton<T> : MonoBehaviour where T : MonoBehaviour
     {
@@ -18,7 +18,7 @@ namespace sung_wook
                  if (_instance is null)
                  {
                      GameObject go = new GameObject(typeof(T).Name);
-                     go.AddComponent<T>();
+                     _instance = go.AddComponent<T>();
                  }
                  return _instance;
              }

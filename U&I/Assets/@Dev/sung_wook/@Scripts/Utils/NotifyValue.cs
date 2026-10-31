@@ -1,4 +1,4 @@
-namespace sung_wook
+namespace sung_wook.Utils
 {
     public class NotifyValue<T>
     {

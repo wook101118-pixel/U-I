@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace sung_wook
+namespace sung_wook.Utils
 {
     public class ObjectDetector : MonoBehaviour
     {
