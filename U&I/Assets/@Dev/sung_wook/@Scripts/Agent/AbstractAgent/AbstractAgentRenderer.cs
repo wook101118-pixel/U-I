@@ -15,11 +15,11 @@ namespace sung_wook
         {
             float signX = agent.Movement.MoveDir.x;
             
-            if (signX == 1)
+            if (Mathf.Approximately(signX, 1))
             {
                 _rootTrm.eulerAngles = new Vector3(0, 0, 0);
             }
-            else if (signX == -1)
+            else if (Mathf.Approximately(signX, -1))
             {
                 _rootTrm.eulerAngles = new Vector3(0, 180, 0);
             }

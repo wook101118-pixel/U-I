@@ -2,8 +2,9 @@ namespace sung_wook
 {
     public interface IInteractableHold
     {
-        public void OnEnableUI();
-        public void OnInteractHold();
-        public void OnDisableUI();
+        bool CanInteract { get; }
+        float HoldDuration { get; }
+
+        void Interact();
     }
 }

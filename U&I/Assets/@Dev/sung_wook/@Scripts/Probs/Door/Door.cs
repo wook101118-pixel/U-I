@@ -3,30 +3,32 @@ using UnityEngine;
 
 namespace sung_wook
 {
+    [RequireComponent(typeof(Animator))]
     public class Door : MonoBehaviour, IInteractableHold
     {
-        private static readonly int DoorOpen = Animator.StringToHash("DoorOpen");
-        private Animator _animator;
+        [SerializeField] private float holdDuration = 0.5f;
+
+        private Animator animator;
+        private bool isOpen;
+
+        public bool CanInteract => isActiveAndEnabled && !isOpen;
+        public float HoldDuration => holdDuration;
 
         private void Awake()
         {
-            _animator = GetComponent<Animator>();
+            animator = GetComponent<Animator>();
         }
 
-        public void OnEnableUI()
+        public void Interact()
         {
-            Debug.Log("Enter");
-        }
+            if (!CanInteract)
+                return;
 
-        public void OnInteractHold()
-        {
-            Debug.Log("OnInteractHold");
-            _animator.SetTrigger(DoorOpen);
-        }
+            Debug.Log("OpenDOOR");
+            isOpen = true;
 
-        public void OnDisableUI()
-        {
-            Debug.Log("Exit");
+            animator.SetTrigger("DoorOpen");
+            Debug.Log("문이 열렸습니다.");
         }
     }
 }

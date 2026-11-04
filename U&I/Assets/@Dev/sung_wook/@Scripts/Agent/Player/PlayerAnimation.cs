@@ -1,5 +1,5 @@
-using seung_jun;
 using UnityEngine;
+using AnimatorHashDataSO = sung_wook.Utils.AnimatorHashDataSO;
 
 
 namespace sung_wook

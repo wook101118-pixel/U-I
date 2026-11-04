@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4876cd4c92eda4b92beea11b7e0848, type: 3}
+  m_Name: StageData_00_SO
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  fileDefines:
+  - instanceID: wall_01
+    defineSO: {fileID: 11400000, guid: e32c52d6037849443b0320ce4a4ff6b1, type: 2}
+    parentFolderID: World
+  folderDefines:
+  - instanceID: World
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    parentFolderID: root

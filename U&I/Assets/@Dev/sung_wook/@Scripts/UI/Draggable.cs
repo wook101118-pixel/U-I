@@ -9,6 +9,7 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     private RectTransform    rect;
     private CanvasGroup      canvasGroup;
     private Vector2          dragOffset;
+    private float            originalAlpha;
 
     private void Awake()
     {
@@ -31,7 +32,8 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
             canvasRect, eventData.position, eventData.pressEventCamera, out Vector2 localPoint);
         dragOffset = (Vector2)rect.localPosition - localPoint;
 
-        canvasGroup.alpha = 0.6f;
+        originalAlpha =  canvasGroup.alpha;
+        canvasGroup.alpha = originalAlpha * 0.99f;
         canvasGroup.blocksRaycasts = false;
     }
 
@@ -45,7 +47,7 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.alpha = 1f;
+        canvasGroup.alpha = originalAlpha;
         canvasGroup.blocksRaycasts = true;
     }
 

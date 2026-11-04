@@ -4,45 +4,66 @@ namespace sung_wook
 {
     public class AgentInteraction : MonoBehaviour
     {
-        private float _tempTimer = 0;
-        [SerializeField] 
-        private float coolTime;
-        private bool _isInteraction;
+        private bool isHolding;
+        private float holdTimer;
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        private IInteractableHold target;
+        private Collider2D targetCollider;
+
+        private void Update()
         {
-            if (collision.TryGetComponent(out IInteractableHold interactableHold))
+            if (!isHolding ||
+                targetCollider == null ||
+                !target.CanInteract)
             {
-                interactableHold.OnEnableUI();
+                holdTimer = 0f;
+                return;
             }
+            
+            holdTimer += Time.deltaTime;
+
+            if (holdTimer < target.HoldDuration)
+                return;
+
+            holdTimer = 0f;
+            target.Interact();
         }
 
-        private void OnTriggerStay2D(Collider2D collision)
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            if (collision.TryGetComponent(out IInteractableHold interactableHold) && _isInteraction)
-            {
-                _tempTimer += Time.deltaTime;
+            if (!other.TryGetComponent(out IInteractableHold interactable))
+                return;
 
-                if (_tempTimer >= coolTime)
-                {
-                    interactableHold.OnInteractHold();
-                    _tempTimer = 0;
-                }
-            }
+            Debug.Log(other.name);
+            target = interactable;
+            targetCollider = other;
+            holdTimer = 0f;
         }
 
-        private void OnTriggerExit2D(Collider2D collision)
+        private void OnTriggerExit2D(Collider2D other)
         {
-            if (collision.TryGetComponent(out IInteractableHold interactableHold))
-            {
-                _tempTimer = 0;
-                interactableHold.OnDisableUI();
-            }
+            if (other != targetCollider)
+                return;
+
+            Debug.Log(other.name);
+            target = null;
+            targetCollider = null;
+            holdTimer = 0f;
         }
-        
-        public void SetIsInteraction(bool isInteraction)
+
+        public void SetIsInteraction(bool held)
         {
-            this._isInteraction = isInteraction;
+            isHolding = held;
+            
+            if (!held)
+                holdTimer = 0f;
+        }
+
+        private void OnDisable()
+        {
+            SetIsInteraction(false);
+            target = null;
+            targetCollider = null;
         }
     }   
 }

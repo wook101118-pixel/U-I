@@ -170,13 +170,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e258b9f6cfbc4ee3a0cd7f84527abda1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.EnemyGarbageMovement
-  boxPos: {fileID: 8213543607651054798}
-  boxSize: {x: 0.44, y: 0.32}
+  moveSpeed: 3
+  <JumpForce>k__BackingField: 7
+  bodyCollider: {fileID: 3954669115766656399}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  moveSpeed: 3
-  <JumpForce>k__BackingField: 7
+  maxGroundAngle: 50
 --- !u!1 &7061963255623851547
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +308,7 @@ MonoBehaviour:
   VELOCITY_X: {fileID: 11400000, guid: b2a804d964f51c5408b04a9a75e00d18, type: 2}
   VELOCITY_Y: {fileID: 11400000, guid: add72d65330c3de4ea3ca931dcb5f3b1, type: 2}
   BLINK: {fileID: 11400000, guid: 22cb4d431c08a484c97630c9bc036ea2, type: 2}
-  ATTACK: {fileID: 0}
+  ATTACK: {fileID: 11400000, guid: 6959b6818d48dd249bcc204da14b1883, type: 2}
 --- !u!114 &209112984573468701
 MonoBehaviour:
   m_ObjectHideFlags: 0

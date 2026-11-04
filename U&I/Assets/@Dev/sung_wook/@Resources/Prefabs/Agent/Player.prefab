@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8081624467929572466, guid: a5f00ae910d058b43b147e66a26d8b12, type: 3}
+  m_Sprite: {fileID: 2934738684869357316, guid: 2b0ecbffc850de748a2edd5fc16cae13, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5113,6 +5113,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e930e6bc6bd470db831686b3939906c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.Agent
+  coyoteTime: 0.12
+  jumpBufferTime: 0.2
+  jumpCutMultiplier: 0.65
 --- !u!114 &5926160299069966950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5125,7 +5128,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d4cd71b312b7874cb93717a82c791df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.AgentInputReader
-  moveInput: {x: 0, y: 0}
 --- !u!114 &9204913542073087906
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5138,7 +5140,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f254d521071ef624581929bca3e0fac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.AgentInteraction
-  coolTime: 0
 --- !u!114 &8820751748450511466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5151,13 +5152,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efca3429dda240e4969a89ec2db4bf76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.AgentMovement
-  boxPos: {fileID: 4450449771915765522}
-  boxSize: {x: 0.4, y: 0.35}
+  moveSpeed: 5
+  <JumpForce>k__BackingField: 8
+  bodyCollider: {fileID: 8109229723410755129}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  moveSpeed: 5
-  <JumpForce>k__BackingField: 8
+  maxGroundAngle: 50
 --- !u!50 &1629770451683193089
 Rigidbody2D:
   serializedVersion: 5
@@ -5277,7 +5278,19 @@ MonoBehaviour:
     m_ActionId: 6c2ab1b8-8984-453a-af3d-a3c78ae1679a
     m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5926160299069966950}
+        m_TargetAssemblyTypeName: sung_wook.PlayerInputReader, Assembly-CSharp
+        m_MethodName: OnInteract
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
@@ -5549,4 +5562,4 @@ MonoBehaviour:
   <dashingTime>k__BackingField: 0.12
   <dashingCooldown>k__BackingField: 0.2
   dashEndSlowdownTime: 0.04
-  maxDashCount: 3
+  maxDashCount: 1
