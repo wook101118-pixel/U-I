@@ -7,9 +7,9 @@ namespace sung_wook
             base.Awake();
         }
 
-        public override void FlipX(AbstractAgent agent)
+        public override void FlipX(AbstractAgent agent, CameraFollowObject cameraFollowObject = null)
         {
-            base.FlipX(agent);
+            base.FlipX(agent, cameraFollowObject);
         }
     }
 }

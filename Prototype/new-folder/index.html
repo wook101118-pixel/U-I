@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2e9">
+  <meta name="description" content="창의 크기를 바꾸고, 파일을 담고, 복사본을 남겨 길을 만드는 새 폴더의 플레이 가능한 퍼즐 프로토타입.">
+  <title>새 폴더 — 크기를 바꾸고, 길을 만들다.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-folder" aria-hidden="true"><span></span></span>
+        <div>
+          <div class="brand-eyebrow">NEW FOLDER</div>
+          <h1>새 폴더<span class="title-dot">.</span></h1>
+        </div>
+      </div>
+      <p class="tagline">크기를 바꾸고,<br><strong>길을 만들다.</strong></p>
+      <div class="build-stamp"><span class="live-dot" aria-hidden="true"></span><span>PLAYABLE PROTOTYPE<br><strong>6 ROOMS · 하나의 작은 세계</strong></span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="game-window" aria-label="새 폴더 게임">
+        <div class="window-titlebar">
+          <div class="window-path"><span class="mini-folder" aria-hidden="true"></span><span>내 컴퓨터</span><span class="path-divider">/</span><strong>새 폴더</strong><span class="path-divider">/</span><span class="path-current">play</span></div>
+          <div class="window-controls" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
+        </div>
+        <div class="game-toolbar">
+          <label class="room-picker"><span class="sr-only">플레이할 방 선택</span><select id="level-select" aria-label="플레이할 방 선택"><option value="0">01 · 몸의 크기</option></select></label>
+          <div class="toolbar-actions">
+            <button type="button" id="undo-button" class="tool-button" title="퍼즐 행동 되돌리기 (Z)"><span aria-hidden="true">↶</span><span>되돌리기</span><kbd>Z</kbd></button>
+            <button type="button" id="reset-button" class="tool-button" title="현재 방 다시 시작 (R)"><span aria-hidden="true">↻</span><span>다시 시작</span><kbd>R</kbd></button>
+            <button type="button" id="hint-button" class="tool-button hint-tool" title="단계별 힌트 (F1)"><span aria-hidden="true">?</span><span>힌트</span><kbd>F1</kbd></button>
+          </div>
+        </div>
+        <div class="room-heading">
+          <div><span class="section-eyebrow">CURRENT ROOM</span><h2 id="room-title">몸의 크기</h2></div>
+          <p id="room-objective">창을 늘려 무거운 버튼을 누르고 출구로 가세요.</p>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="game-canvas" width="1152" height="528" tabindex="0" aria-label="새 폴더 퍼즐 게임. 방향키 또는 A와 D로 이동, 스페이스로 점프합니다.">이 게임을 플레이하려면 Canvas를 지원하는 브라우저가 필요합니다.</canvas>
+          <div id="completion" class="completion" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
+            <div class="completion-paper">
+              <span class="completion-folder" aria-hidden="true"><span>✓</span></span>
+              <div class="section-eyebrow">FOLDER RESTORED</div>
+              <h2 id="completion-title">길을 찾았어요.</h2>
+              <p id="completion-text">한 가지 규칙으로 새로운 길이 열렸어요.</p>
+              <div class="completion-actions"><button type="button" id="next-button" class="primary-button">다음 방으로 <span aria-hidden="true">→</span></button><button type="button" id="replay-button" class="secondary-button">이 방 다시 해보기</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="game-status" aria-label="현재 캐릭터 상태">
+          <div><span class="status-label">창 크기</span><strong id="size-status">2 × 2</strong></div>
+          <div><span class="status-label">파일 슬롯</span><strong id="slot-status">0 / 2</strong></div>
+          <div><span class="status-label">복사본</span><strong id="clone-status">없음</strong></div>
+          <span class="status-ready"><span aria-hidden="true"></span>READY</span>
+        </div>
+        <div class="message-strip"><span class="message-icon" aria-hidden="true">i</span><p id="message" role="status" aria-live="polite">방향키로 움직여 보세요. 새로운 길은 작은 실험에서 시작됩니다.</p></div>
+      </section>
+
+      <aside class="explorer" aria-label="파일과 플레이 안내">
+        <section class="file-panel">
+          <div class="panel-title"><span class="section-eyebrow">FILE EXPLORER</span><span class="panel-index">01</span></div>
+          <div class="file-panel-heading"><h2>담은 파일</h2><span id="capacity-text" class="capacity-badge">0 / 2</span></div>
+          <p class="panel-intro">담은 파일이 곧 나의 능력.</p>
+          <div id="inventory" class="inventory" aria-label="현재 가지고 있는 파일"><p class="empty-state">아직 담은 파일이 없어요.<br>지금은 몸의 크기를 바꿔 보세요.</p></div>
+          <p class="inventory-note">파일은 내려놓은 자리에서 다시 주울 수 있어요.</p>
+          <div class="nearby-section"><div class="nearby-title"><span class="tiny-square" aria-hidden="true"></span><h3>가까이 있는 파일</h3><kbd>F</kbd></div><div id="nearby-list" class="nearby-list"><p class="empty-nearby">주울 수 있는 파일이 없어요.</p></div></div>
+        </section>
+        <section class="lesson-panel">
+          <div class="panel-title"><span class="section-eyebrow">A SMALL DISCOVERY</span><span class="panel-index">02</span></div>
+          <h2>이 방의 발견</h2>
+          <p id="lesson">창의 크기가 바뀌면 몸의 크기와 무게도 달라져요.</p>
+          <div class="rule-note"><span class="rule-mark" aria-hidden="true">↔</span><span>작은 몸은 <strong>3칸</strong><br>보통·큰 몸은 <strong>2칸</strong></span></div>
+          <div id="hint-panel" class="hint-panel" hidden><div class="hint-label"><span aria-hidden="true">?</span>탐색기 도움말</div><p id="hint-text"></p><button type="button" id="next-hint-button" class="hint-next">조금 더 알려줘 <span aria-hidden="true">→</span></button></div>
+        </section>
+        <section class="controls-panel">
+          <div class="controls-heading"><h2>손에 익히기</h2><span class="section-eyebrow">KEYBOARD</span></div>
+          <div id="controls" class="controls"><div class="control-item"><span><kbd>←</kbd> <kbd>→</kbd></span><span>이동</span></div><div class="control-item"><kbd>Space</kbd><span>점프</span></div><div class="control-item"><span><kbd>Q</kbd> <kbd>E</kbd></span><span>축소 / 확대</span></div></div>
+          <p class="controls-footnote">게임 화면을 한 번 누르면<br>키보드로 바로 플레이할 수 있어요.</p>
+        </section>
+      </aside>
+    </main>
+
+    <nav class="touch-controls" aria-label="화면 조작 버튼">
+      <div class="touch-movement"><button type="button" data-hold="left" aria-label="왼쪽으로 이동">←</button><button type="button" data-hold="right" aria-label="오른쪽으로 이동">→</button><button type="button" data-action="jump">점프</button></div>
+      <div class="touch-abilities"><button type="button" data-action="shrink">축소</button><button type="button" data-action="grow">확대</button><button type="button" data-action="zip">압축</button><button type="button" data-action="clone">복사</button><button type="button" data-action="dash">대시</button><button type="button" data-action="interact">줍기</button><button type="button" data-action="lnk">귀환</button><button type="button" data-action="swap">교환</button></div>
+    </nav>
+    <footer class="page-footer"><p>정답을 외우는 대신, <strong>규칙을 시험해 보세요.</strong></p><span>NEW FOLDER / INTERACTIVE STUDY 001</span></footer>
+  </div>
+  <script src="levels.js"></script>
+  <script src="render.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

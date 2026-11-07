@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4817c76eafa64525b0982b0543530905, type: 3}
+  m_Name: StorageFolderDefineSO
+  m_EditorClassIdentifier: Assembly-CSharp::FolderDefineSO
+  folderName: Storage
+  folderType: 6
+  folderIcon: {fileID: -4573439601898285407, guid: 8e4e1dd073a1de84d8eb1a74c730ce63, type: 3}

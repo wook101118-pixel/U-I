@@ -25,6 +25,10 @@ namespace sung_wook
         private bool interactionHeld;
 
         private Coroutine blinkRoutine;
+        
+        // private CameraFollowObject cameraFollowObject;
+        // [SerializeField]
+        // private GameObject         cameraFollowGO;
 
         protected override void Awake()
         {

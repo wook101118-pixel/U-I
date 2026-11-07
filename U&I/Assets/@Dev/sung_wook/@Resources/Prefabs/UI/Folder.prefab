@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3573911692296011859}
   - component: {fileID: 8486077928174892627}
   - component: {fileID: 8922484485309900848}
-  - component: {fileID: 4630945616112948159}
   - component: {fileID: 8860854369945916336}
   - component: {fileID: 5524776085082698515}
   m_Layer: 5
@@ -140,20 +139,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FolderDropTarget
   browser: {fileID: 0}
   folderId: World
---- !u!114 &4630945616112948159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2130291879555397484}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1123dad8e134509b587ec2ad4e14a8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FolderSidebarButton
-  label: {fileID: 2926536404510211965}
-  iconImage: {fileID: 9144351439429655286}
 --- !u!114 &8860854369945916336
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -11,10 +11,13 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
     private RectTransform          ghost;
     private CanvasGroup            canvasGroup;
 
-    private float originalAlpha;
-    private bool originalBlocksRaycasts;
+    private float                  originalAlpha;
+    private bool                   riginalBlocksRaycasts;
 
-    public bool IsDragging { get; private set; }
+    public bool                    IsDragging { get; private set; }
+    
+    private bool                   originalBlocksRaycasts;
+    private Vector2                ghostGrabOffset;
 
     private void Awake()
     {
@@ -31,31 +34,69 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left || browser == null || itemView == null || 
-            dragLayer == null || IsDragging || !browser.BeginItemDrag())
+            dragLayer == null || IsDragging || itemView.transform is not RectTransform source)
+        {
+            return; 
+        }
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                dragLayer, eventData.position, eventData.pressEventCamera, out Vector2 pointerPosition))
         {
             return;
         }
 
+        if (!browser.BeginItemDrag())
+        {
+            return;
+        }
+            
         IsDragging = true;
 
         originalAlpha = canvasGroup.alpha;
         originalBlocksRaycasts = canvasGroup.blocksRaycasts;
+
+        Vector2 rowSize = source.rect.size;
+        Vector2 rowPivot = (Vector2)dragLayer.InverseTransformPoint(source.position);
+        
+        ghost = Instantiate(source, dragLayer, false);
+        ghost.name = "FileDragGhost";
+        ghost.SetAsLastSibling();
+
+        ghost.anchorMin = dragLayer.pivot;
+        ghost.anchorMax = dragLayer.pivot;
+        ghost.sizeDelta = rowSize;
+        
+        var ghostGroup = ghost.GetComponent<CanvasGroup>();
+        ghostGroup.alpha = originalAlpha * 0.85f;
+        ghostGroup.blocksRaycasts = false;
+        ghostGroup.interactable = false;
+
+        ghost.GetComponent<FileItemView>().enabled = false;
+        ghost.GetComponent<FileItemDragHandler>().enabled = false;
+
+        if (ghost.TryGetComponent(out FolderDropTarget dropTarget))
+        {
+            dropTarget.enabled = false;
+        }
+
+        ghostGrabOffset = rowPivot - pointerPosition;
+        ghost.anchoredPosition = pointerPosition + ghostGrabOffset;
         
         canvasGroup.alpha = originalAlpha * 0.5f;
         canvasGroup.blocksRaycasts = false;
 
-        var ghostObject = new GameObject("FileDragGhost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-
-        ghost = ghostObject.GetComponent<RectTransform>();
-        ghost.SetParent(dragLayer, false);
-        ghost.sizeDelta = new Vector2(32f, 32f);
-
-        var image = ghostObject.GetComponent<Image>();
-        image.sprite = itemView.Icon;
-        image.preserveAspect = true;
-        image.raycastTarget = false;
-
-        MoveGhost(eventData);
+        // var ghostObject = new GameObject("FileDragGhost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        //
+        // ghost = ghostObject.GetComponent<RectTransform>();
+        // ghost.SetParent(dragLayer, false);
+        // ghost.sizeDelta = new Vector2(32f, 32f);
+        //
+        // var image = ghostObject.GetComponent<Image>();
+        // image.sprite = itemView.Icon;
+        // image.preserveAspect = true;
+        // image.raycastTarget = false;
+        //
+        // MoveGhost(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -81,9 +122,10 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
             return;
         }
 
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(dragLayer, eventData.position, eventData.pressEventCamera, out var localPoint))
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                dragLayer, eventData.position, eventData.pressEventCamera, out Vector2 pointerPosition))
         {
-            ghost.localPosition = new Vector3(localPoint.x, localPoint.y, 0f);
+            ghost.localPosition = pointerPosition + ghostGrabOffset;
         }
     }
 

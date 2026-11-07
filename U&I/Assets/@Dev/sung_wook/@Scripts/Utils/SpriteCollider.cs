@@ -4,14 +4,16 @@ namespace sung_wook.Utils
 {
     public class SpriteCollider : MonoBehaviour
     {
+        [SerializeField]
         private SpriteRenderer spriteRenderer;
+        [SerializeField]
         private Collider2D collider2D;
 
-        private void Awake()
-        {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            collider2D = GetComponent<Collider2D>();
-        }
+        // private void Awake()
+        // {
+        //     spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        //     collider2D = GetComponent<Collider2D>();
+        // }
 
         private void Update()
         {

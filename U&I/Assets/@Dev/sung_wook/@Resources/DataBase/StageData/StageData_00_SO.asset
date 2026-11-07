@@ -20,3 +20,6 @@ MonoBehaviour:
   - instanceID: World
     defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
     parentFolderID: root
+  - instanceID: Storage
+    defineSO: {fileID: 11400000, guid: 58c407297b454960bfa12d35c2ddb51a, type: 2}
+    parentFolderID: root

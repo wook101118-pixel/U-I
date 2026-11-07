@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using sung_wook.Utils;
@@ -12,15 +11,17 @@ public enum FileType
 public class FileSystemState : MonoSingleton<FileSystemState>
 {
     [SerializeField]
-    private StageDataSO stageData;
+    private StageDataSO                                 stageData;
 
-    public FileSystemService Service { get; private set; }
+    public FileSystemService                            Service { get; private set; }
 
-    public bool IsInitialized => Service != null;
+    public bool                                         IsInitialized => Service != null;
     
-    public IReadOnlyDictionary<string, FolderDefineSO> FolderDefines { get; private set; } = new Dictionary<string, FolderDefineSO>();
+    public IReadOnlyDictionary<string, FolderDefineSO>  FolderDefines { get; private set; } = 
+        new Dictionary<string, FolderDefineSO>();
 
-    public IReadOnlyDictionary<string, FileDefineSO> FileDefines { get; private set; } = new Dictionary<string, FileDefineSO>();
+    public IReadOnlyDictionary<string, FileDefineSO>    FileDefines { get; private set; } =
+        new Dictionary<string, FileDefineSO>();
 
     protected override void Awake()
     {
