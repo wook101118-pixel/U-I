@@ -53,6 +53,9 @@ TagManager:
   - name: Decoration
     uniqueID: 806200661
     locked: 0
+  - name: Afterimage
+    uniqueID: 3442319097
+    locked: 0
   - name: Agent
     uniqueID: 1535651139
     locked: 0

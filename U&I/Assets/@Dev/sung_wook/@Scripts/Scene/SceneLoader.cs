@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-public enum SceneNames { Dev_Intro, Dev_Lobby}
+public enum SceneNames { Intro, GameStage_00}
 
 namespace sung_wook.Scene
 {
