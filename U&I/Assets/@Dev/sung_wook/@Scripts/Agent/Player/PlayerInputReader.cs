@@ -6,17 +6,18 @@ namespace sung_wook
 {
     public class PlayerInputReader : MonoBehaviour
     {
-        public Vector2                              moveInput { get; private set; }
+        public Vector2                              moveInput      { get; private set; }
         
-        public event Action                         OnJumpPressed; 
-        public event Action                         OnJumpReleased; 
-        public event Action<bool>                   OnInteraction;
-        public event Action                         OnDashPressed;
+        public event Action                         OnJumpKeyPressed; 
+        public event Action                         OnJumpKeyReleased; 
+        public event Action<bool>                   OnInteractionKeyPressed;
+        public event Action                         OnDashKeyPressed;
+        public event Action                         OnLinkerKeyPressed;
         
         private void OnDisable()
         {
             moveInput = Vector2.zero;
-            OnInteraction?.Invoke(false);
+            OnInteractionKeyPressed?.Invoke(false);
         }
 
         public void OnMove(InputAction.CallbackContext context)
@@ -33,11 +34,11 @@ namespace sung_wook
         {
             if (context.started || context.performed)
             {
-                OnInteraction?.Invoke(true);
+                OnInteractionKeyPressed?.Invoke(true);
             }
             else if  (context.canceled)
             {
-                OnInteraction?.Invoke(false);
+                OnInteractionKeyPressed?.Invoke(false);
             }
         }
 
@@ -45,12 +46,12 @@ namespace sung_wook
         {
             if (context.started)
             {
-                OnJumpPressed?.Invoke();
+                OnJumpKeyPressed?.Invoke();
             }
             
             if (context.canceled)
             {
-                OnJumpReleased?.Invoke();
+                OnJumpKeyReleased?.Invoke();
             }
         }
 
@@ -59,7 +60,16 @@ namespace sung_wook
             if (context.started)
             {
                 Debug.Log("Sprint");
-                OnDashPressed?.Invoke();
+                OnDashKeyPressed?.Invoke();
+            }
+        }
+
+        public void OnLinker(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                Debug.Log("Linker");
+                OnLinkerKeyPressed?.Invoke();
             }
         }
     }   

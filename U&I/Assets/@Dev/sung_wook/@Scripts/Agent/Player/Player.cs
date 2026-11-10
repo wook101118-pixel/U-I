@@ -7,28 +7,21 @@ namespace sung_wook
     {
         public PlayerInputReader InputReader { get; private set; }
         public AgentInteraction Interaction { get; private set; }
+        public PlayerJumpEffectAnimation EffectAnimation { get; private set; }
+
+        [field: SerializeField] public Linker Linker { get; private set; }
         public bool CanControl { get; private set; } = true;
 
         [Header("Jump Input")]
-        [SerializeField] private float coyoteTime = 0.12f;
         [SerializeField] private float jumpBufferTime = 0.2f;
         [SerializeField] private float jumpCutMultiplier = 0.65f;
 
-        private float coyoteTimeCounter;
         private float jumpBufferTimeCounter;
-
         private bool jumpHeld;
-        private bool jumpConsumed;
-        private bool wasGrounded;
         private bool jumpReleaseRequested;
         private bool dashRequested;
         private bool interactionHeld;
-
         private Coroutine blinkRoutine;
-        
-        // private CameraFollowObject cameraFollowObject;
-        // [SerializeField]
-        // private GameObject         cameraFollowGO;
 
         protected override void Awake()
         {
@@ -36,29 +29,33 @@ namespace sung_wook
 
             InputReader = GetComponent<PlayerInputReader>();
             Interaction = GetComponent<AgentInteraction>();
+            EffectAnimation = GetComponentInChildren<PlayerJumpEffectAnimation>();
         }
 
         protected override void OnEnable()
         {
             base.OnEnable();
 
-            InputReader.OnJumpPressed += HandleJumpPressed;
-            InputReader.OnJumpReleased += HandleJumpReleased;
-            InputReader.OnDashPressed += HandleDashPressed;
-            InputReader.OnInteraction += HandleInteraction;
+            InputReader.OnJumpKeyPressed += HandleJumpKeyPressed;
+            InputReader.OnJumpKeyReleased += HandleJumpKeyReleased;
+            InputReader.OnDashKeyPressed += HandleDashKeyPressed;
+            InputReader.OnInteractionKeyPressed += HandleInteractionKeyPressed;
+            InputReader.OnLinkerKeyPressed += HandleLinkerKeyPressed;
 
+            Movement.OnLandingGround += HandlerOnLading;
             Movement.OnPhysicsStep += HandlePhysicsStep;
 
             if (blinkRoutine == null)
+            {
                 blinkRoutine = StartCoroutine(SetBlinkAnim());
+            }
         }
 
         protected override void Update()
         {
             base.Update();
-            
-            Interaction.SetIsInteraction(CanControl && interactionHeld);
 
+            Interaction.SetIsInteraction(CanControl && interactionHeld);
             SetEffect();
 
             if (!Dash.isDashing)
@@ -70,11 +67,13 @@ namespace sung_wook
 
         protected override void OnDisable()
         {
-            InputReader.OnJumpPressed -= HandleJumpPressed;
-            InputReader.OnJumpReleased -= HandleJumpReleased;
-            InputReader.OnDashPressed -= HandleDashPressed;
-            InputReader.OnInteraction -= HandleInteraction;
+            InputReader.OnJumpKeyPressed -= HandleJumpKeyPressed;
+            InputReader.OnJumpKeyReleased -= HandleJumpKeyReleased;
+            InputReader.OnDashKeyPressed -= HandleDashKeyPressed;
+            InputReader.OnInteractionKeyPressed -= HandleInteractionKeyPressed;
+            InputReader.OnLinkerKeyPressed -= HandleLinkerKeyPressed;
 
+            Movement.OnLandingGround -= HandlerOnLading;
             Movement.OnPhysicsStep -= HandlePhysicsStep;
 
             if (blinkRoutine != null)
@@ -84,8 +83,6 @@ namespace sung_wook
             }
 
             ClearActionRequests();
-            coyoteTimeCounter = 0f;
-            
             Dash.CancelDash();
 
             Movement.SetMoveDir(Vector2.zero);
@@ -97,100 +94,97 @@ namespace sung_wook
             base.OnDisable();
         }
 
+        private void HandlerOnLading()
+        {
+            if (CanControl)
+            {
+                EffectAnimation.LandingHandler(Movement.GroundPoint);
+            }
+        }
+
         private void HandlePhysicsStep()
         {
             Movement.SetMoveDir(CanControl ? InputReader.moveInput : Vector2.zero);
 
-            UpdateJumpTiming(Time.fixedDeltaTime);
-            
             if (Movement.IsGrounded.Value && !Dash.isDashing)
+            {
                 Dash.SetMaxDashCount();
+            }
 
             if (!CanControl)
             {
                 ClearActionRequests();
-                coyoteTimeCounter = 0f;
                 return;
             }
 
-            TryStartDash();
-            TryBufferedJump();
-            ApplyJumpRelease();
+            if (!Movement.HasGroundSample) return;
 
+            if (TryBufferedJump())
+            {
+                dashRequested = false;
+            }
+            else
+            {
+                TryStartDash();
+            }
+
+            ApplyJumpRelease();
             jumpBufferTimeCounter = Mathf.Max(0f, jumpBufferTimeCounter - Time.fixedDeltaTime);
         }
 
-        private void HandleInteraction(bool held)
+        private void HandleInteractionKeyPressed(bool held)
         {
             interactionHeld = CanControl && held;
-            
             Interaction.SetIsInteraction(interactionHeld);
         }
 
-        private void HandleJumpPressed()
+        private void HandleJumpKeyPressed()
         {
-            if (!CanControl)
-                return;
+            if (!CanControl) return;
 
             jumpHeld = true;
             jumpReleaseRequested = false;
-            jumpBufferTimeCounter = jumpBufferTime;
+            jumpBufferTimeCounter = Mathf.Max(jumpBufferTime, Time.fixedDeltaTime);
         }
 
-        private void HandleJumpReleased()
+        private void HandleJumpKeyReleased()
         {
             jumpHeld = false;
 
             if (CanControl)
+            {
                 jumpReleaseRequested = true;
-        }
-
-        private void UpdateJumpTiming(float deltaTime)
-        {
-            bool grounded = Movement.IsGrounded.Value;
-
-            if (grounded && !wasGrounded)
-                jumpConsumed = false;
-
-            wasGrounded = grounded;
-            
-            if (grounded && !jumpConsumed)
-            {
-                coyoteTimeCounter = coyoteTime;
-            }
-            else
-            {
-                coyoteTimeCounter = Mathf.Max(0f, coyoteTimeCounter - deltaTime);
             }
         }
 
-        private void TryBufferedJump()
+        private bool TryBufferedJump()
         {
-            if (jumpConsumed || jumpBufferTimeCounter <= 0f)
-                return;
+            if (jumpBufferTimeCounter <= 0f) return false;
 
-            bool allowCoyoteJump = coyoteTimeCounter > 0f;
+            bool wasGrounded = Movement.IsGrounded.Value;
+            Vector3 groundPoint = Movement.GroundPoint;
+            bool jumped = Movement.TryJump(Movement.JumpForce, ForceMode2D.Impulse);
 
-            if (!Movement.IsGrounded.Value && !allowCoyoteJump)
-                return;
+            if (!jumped) return false;
 
-            bool jumped = Movement.TryJump(Movement.JumpForce, ForceMode2D.Impulse, allowCoyoteJump);
-
-            if (!jumped)
-                return;
+            if (wasGrounded)
+            {
+                EffectAnimation.JumpHandler(groundPoint);
+            }
 
             jumpBufferTimeCounter = 0f;
-            coyoteTimeCounter = 0f;
-            jumpConsumed = true;
-            
+
             if (!jumpHeld)
+            {
                 jumpReleaseRequested = true;
+            }
+
+            return true;
         }
 
         private void ApplyJumpRelease()
         {
-            if (!jumpReleaseRequested)
-                return;
+            if (!jumpReleaseRequested) return;
 
             if (Dash.isDashing)
             {
@@ -204,23 +198,23 @@ namespace sung_wook
                 return;
             }
 
-            if (Movement.IsGrounded.Value ||
-                Movement.Rigid2D.linearVelocityY < 0f)
+            if (Movement.IsGrounded.Value || Movement.Rigid2D.linearVelocityY <= 0f)
             {
                 jumpReleaseRequested = false;
             }
         }
 
-        private void HandleDashPressed()
+        private void HandleDashKeyPressed()
         {
             if (CanControl)
+            {
                 dashRequested = true;
+            }
         }
 
         private void TryStartDash()
         {
-            if (!dashRequested)
-                return;
+            if (!dashRequested) return;
 
             dashRequested = false;
             Dash.StartDash();
@@ -239,21 +233,33 @@ namespace sung_wook
         {
             CanControl = enabled;
 
-            if (enabled)
-                return;
+            if (enabled) return;
 
             ClearActionRequests();
-            coyoteTimeCounter = 0f;
 
             Movement.SetMoveDir(Vector2.zero);
             Interaction.SetIsInteraction(false);
             Effect.OnFootStepEffect(false);
-            
+
             if (cancelDash)
+            {
                 Dash.CancelDash();
+            }
 
             if (!Dash.isDashing)
+            {
                 Movement.StopImmediately(true, false);
+            }
+        }
+
+        private void HandleLinkerKeyPressed()
+        {
+            if (!CanControl || Linker == null || Linker.IsLinking) return;
+
+            if (Linker.HasLinker)
+                Linker.MoveToLinker();
+            else
+                Linker.InstallLinker();
         }
 
         private void SetEffect()
