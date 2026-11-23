@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &793207068659065654
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4782173910829245716, guid: b174d082539faec04162738495061728, type: 3}
+      propertyPath: m_Name
+      value: WorldZipFile_Blue
+      objectReference: {fileID: 0}
+    - target: {fileID: 8269206410996500217, guid: b174d082539faec04162738495061728, type: 3}
+      propertyPath: fileObjectData
+      value: 
+      objectReference: {fileID: 11400000, guid: e93cb9bfb60c43eabacd89096abf9cdd, type: 2}
+    - target: {fileID: 1313751577233152857, guid: b174d082539faec04162738495061728, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4c55afb7ed2a46143ac51f2afff5f23f, type: 2}
+    - target: {fileID: 7660557209467600714, guid: b174d082539faec04162738495061728, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7402485973652665201, guid: 6ddddd520fd8d9e4eb90a6188745d692, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b174d082539faec04162738495061728, type: 3}

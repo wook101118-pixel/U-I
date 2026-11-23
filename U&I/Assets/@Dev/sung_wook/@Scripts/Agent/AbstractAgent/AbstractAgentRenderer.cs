@@ -17,22 +17,22 @@ namespace sung_wook
         {
             float signX = agent.Movement.MoveDir.x;
 
-            if (Mathf.Approximately(signX, 0f)) return;
+            if (Mathf.Approximately(signX, 0f))
+            {
+                return;
+            }
 
             bool facingRight = signX > 0f;
 
-            if (IsFacingRight == facingRight) return;
+            if (IsFacingRight == facingRight) 
+            {
+                return;
+            }
 
             IsFacingRight = facingRight;
 
-            if (cameraFollowObject != null)
-            {
-                cameraFollowObject.CallTurn();
-            }
-            else
-            {
-                _rootTrm.eulerAngles = new Vector3(0f, facingRight ? 0f : 180f, 0f);
-            }
+            _rootTrm.eulerAngles = new Vector3(0f, facingRight ? 0f : 180f, 0f);
+            if (cameraFollowObject != null) cameraFollowObject.CallTurn();
         }
     }
 }

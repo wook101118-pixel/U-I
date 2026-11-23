@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4876cd4c92eda4b92beea11b7e0848, type: 3}
+  m_Name: StageData_S16_SO
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  fileDefines:
+  - instanceID: pack
+    defineSO: {fileID: 11400000, guid: c25ffef0566e4831b15eb2949787f1cb, type: 2}
+    parentFolderID: Storage
+    corrupted: 0
+    lockKey: {fileID: 0}
+    zipID: 
+  - instanceID: dummy
+    defineSO: {fileID: 11400000, guid: 4af6039f3b7341ce9fa6f3b9d315e921, type: 2}
+    parentFolderID: Storage
+    corrupted: 0
+    lockKey: {fileID: 0}
+    zipID: pack
+  - instanceID: skill_linker
+    defineSO: {fileID: 11400000, guid: cec77cad89d74fe6b5c0a9d1904c8c5c, type: 2}
+    parentFolderID: skill
+    corrupted: 0
+    lockKey: {fileID: 0}
+    zipID: 
+  folderDefines:
+  - instanceID: World
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    parentFolderID: root
+  - instanceID: Storage
+    defineSO: {fileID: 11400000, guid: 58c407297b454960bfa12d35c2ddb51a, type: 2}
+    displayName: Downloads
+    parentFolderID: root
+  - instanceID: agent
+    defineSO: {fileID: 11400000, guid: 8e9ebb8d593a4c66bc63f82f107600c6, type: 2}
+    displayName: Agent
+    parentFolderID: root
+  - instanceID: skill
+    defineSO: {fileID: 11400000, guid: 8e9ebb8d593a4c66bc63f82f107600c6, type: 2}
+    displayName: Skill
+    parentFolderID: agent
+    capacity: 3
+  driveCapacity: 0

@@ -7,6 +7,7 @@ namespace sung_wook
     public class Door : MonoBehaviour, IInteractableHold
     {
         [SerializeField] private float holdDuration = 0.5f;
+        [SerializeField] private Collider2D blocker;
 
         private Animator animator;
         private bool isOpen;
@@ -26,6 +27,11 @@ namespace sung_wook
 
             Debug.Log("OpenDOOR");
             isOpen = true;
+
+            if (blocker != null)
+            {
+                blocker.enabled = false;
+            }
 
             animator.SetTrigger("DoorOpen");
             Debug.Log("문이 열렸습니다.");

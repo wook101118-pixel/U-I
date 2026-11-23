@@ -7,4 +7,9 @@ namespace sung_wook
 
         void Interact();
     }
+
+    public interface IInteractableCharge
+    {
+        void SetCharging(bool held);
+    }
 }

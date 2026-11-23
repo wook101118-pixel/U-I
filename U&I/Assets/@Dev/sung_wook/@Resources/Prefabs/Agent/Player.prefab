@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2934738684869357316, guid: 2b0ecbffc850de748a2edd5fc16cae13, type: 3}
+  m_Sprite: {fileID: 1538349746579932738, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -104,7 +104,7 @@ Animator:
   m_GameObject: {fileID: 335764349592196891}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 19b0e459198af2543a19b24a67e1e5c5, type: 2}
+  m_Controller: {fileID: 9100000, guid: b8416a0e95f441bb8c795578b7db0a38, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -127,16 +127,62 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c90948e384f54dd41b419a44ac642b68, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.AgentAnimation
-  VELOCITY_X: {fileID: 11400000, guid: b2a804d964f51c5408b04a9a75e00d18, type: 2}
-  VELOCITY_Y: {fileID: 11400000, guid: add72d65330c3de4ea3ca931dcb5f3b1, type: 2}
-  BLINK: {fileID: 11400000, guid: 22cb4d431c08a484c97630c9bc036ea2, type: 2}
-  OPEN: {fileID: 11400000, guid: 1e91ee54760ce1a45a76c2bd5886c9ff, type: 2}
-  CLOSE: {fileID: 11400000, guid: 0a428fb9204f5cc40b5e2aff1bae7c46, type: 2}
-  DASH: {fileID: 11400000, guid: 6295924d5288ca14a9c0957294efaa43, type: 2}
-  DEAD: {fileID: 11400000, guid: 99843a3d17863ed4bb2824de38439d6b, type: 2}
-  STARTLINKER: {fileID: 11400000, guid: 4831137f8a869e942895339dce1ecfb3, type: 2}
-  ENDLINKER: {fileID: 11400000, guid: b506d9f4fb4528947a3303990a32841d, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerAnimation
+  states:
+    idle:
+      hash: {fileID: 11400000, guid: ab06b788eeb24406ab09bba9f6b4d777, type: 2}
+      clip: {fileID: 7400000, guid: 20a7c5e1557d4ef2a84cdfdf9d9cd70f, type: 2}
+    blink:
+      hash: {fileID: 11400000, guid: 0a181634d1b94916bf1cb7bb7e2ce394, type: 2}
+      clip: {fileID: 7400000, guid: 2acb21d2f03046f1b124f83d83ca0587, type: 2}
+    dontBlink:
+      hash: {fileID: 11400000, guid: 1628421321074813804acbeff87266f1, type: 2}
+      clip: {fileID: 7400000, guid: 4275b10b4e3040949d5819358c7d6b5a, type: 2}
+    run:
+      hash: {fileID: 11400000, guid: dfc9d42d222e4158900b72768c766c68, type: 2}
+      clip: {fileID: 7400000, guid: 422937b7b65a41e0a44443f01be6cb9e, type: 2}
+    up:
+      hash: {fileID: 11400000, guid: 63cbef33567b44f38f5253dbf76d00fb, type: 2}
+      clip: {fileID: 7400000, guid: c78377ae53bc466d86012d0e8f7104a9, type: 2}
+    down:
+      hash: {fileID: 11400000, guid: d164030874ee420fb4087286e854d253, type: 2}
+      clip: {fileID: 7400000, guid: cab4617f34bc43c0affdc0bc3e5b2652, type: 2}
+    open:
+      hash: {fileID: 11400000, guid: 0d753965d63a4fca940f1da65f81ef85, type: 2}
+      clip: {fileID: 7400000, guid: eefc2be6ed1a433ea795f35d17e5f5cf, type: 2}
+    openIdle:
+      hash: {fileID: 11400000, guid: 2cf88a63d14346b7a1d671e0218ab423, type: 2}
+      clip: {fileID: 7400000, guid: 4a6ebc5440dc4fe3b3fe8a04b87b632c, type: 2}
+    openRun:
+      hash: {fileID: 11400000, guid: ad70aa5c414f4e82a7fa32de240c82d0, type: 2}
+      clip: {fileID: 7400000, guid: 1451b00683b24b18bab22b24061c9231, type: 2}
+    fileFire:
+      hash: {fileID: 11400000, guid: b51b8d8805e64d69a8104daa574c7853, type: 2}
+      clip: {fileID: 7400000, guid: 8e4df8bf45f84d2497df9c33814294eb, type: 2}
+    close:
+      hash: {fileID: 11400000, guid: 326134c5a07c4a7f8c3f7c7b0e6c31c3, type: 2}
+      clip: {fileID: 7400000, guid: bfb78d3b4a4042df80698a9b39d6e45d, type: 2}
+    lookUp:
+      hash: {fileID: 11400000, guid: 392f3b77131a42a0be5b83d59f998b78, type: 2}
+      clip: {fileID: 7400000, guid: 4afb43fd4ea64867913025eec6c69b20, type: 2}
+    lookUpIdle:
+      hash: {fileID: 11400000, guid: 74f8a2dbe0284f8ba8ec0917dcbdd99d, type: 2}
+      clip: {fileID: 7400000, guid: d40d59ec04a7491db5d9a5c1e94eaceb, type: 2}
+    dash:
+      hash: {fileID: 11400000, guid: 48006a9e1ce5444ba5678948d6ad32fa, type: 2}
+      clip: {fileID: 7400000, guid: 61b0464ed3f449579d95de5b58be5310, type: 2}
+    die:
+      hash: {fileID: 11400000, guid: 0abd318db5c54dcb91f8f2c86cdf201c, type: 2}
+      clip: {fileID: 7400000, guid: 1d2b3ba75fdf4b09b9f075135ae1d93b, type: 2}
+    linkStart:
+      hash: {fileID: 11400000, guid: bd01c5bc8725427e8c4f315757f5a057, type: 2}
+      clip: {fileID: 7400000, guid: 95c2da118b1f4399b52a916915ad1934, type: 2}
+    linkEnd:
+      hash: {fileID: 11400000, guid: c6b692f7a1804beea8e350526f72e6ff, type: 2}
+      clip: {fileID: 7400000, guid: a809642bd1c84179905919708d9184bd, type: 2}
+  moveThreshold: 0.1
+  upThreshold: 0.4
+  downThreshold: -0.1
 --- !u!114 &3524577533202575940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,7 +283,7 @@ Transform:
   m_GameObject: {fileID: 4479104181588943294}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.55, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0.55, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5110,6 +5156,8 @@ GameObject:
   - component: {fileID: 8019519163478156257}
   - component: {fileID: 6477981273049077107}
   - component: {fileID: 1903009422971046380}
+  - component: {fileID: 7316205846113294011}
+  - component: {fileID: 3897261648395636375}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5149,9 +5197,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e930e6bc6bd470db831686b3939906c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.Agent
-  <Linker>k__BackingField: {fileID: 0}
+  weight: 1
   jumpBufferTime: 0.2
   jumpCutMultiplier: 0.65
+  <Linker>k__BackingField: {fileID: 0}
+  followObject: {fileID: 0}
+  cameraFollowObjectTransform: {fileID: 5431592424849453665}
 --- !u!114 &5926160299069966950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5189,15 +5240,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.AgentMovement
   moveSpeed: 5
-  <JumpForce>k__BackingField: 8
+  <JumpForce>k__BackingField: 12
   <JumpChance>k__BackingField: 0
   maxJumpChance: 1
   bodyCollider: {fileID: 8109229723410755129}
   groundMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 832
   maxGroundAngle: 50
   minLandingAirTime: 0.08
+  groundSnapDistance: 0.08
+  groundSnapSkin: 0.005
+  bridgeMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!50 &1629770451683193089
 Rigidbody2D:
   serializedVersion: 5
@@ -5213,7 +5269,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 2.5
   m_Material: {fileID: 6200000, guid: 49e6c4bce4bd61e4d983f14b36b59a7c, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -5444,9 +5500,89 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: b2d456e5-0e7c-4a41-b360-2d2dd7f86547
     m_ActionName: 'Player/Linker[/Keyboard/c]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5926160299069966950}
+        m_TargetAssemblyTypeName: sung_wook.PlayerInputReader, Assembly-CSharp
+        m_MethodName: OnExplorer
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 0f8f6f4d-856f-42a6-9348-0cb2b0538aa8
+    m_ActionName: 'Player/Explorer[/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5926160299069966950}
+        m_TargetAssemblyTypeName: sung_wook.PlayerInputReader, Assembly-CSharp
+        m_MethodName: OnGravity
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 75f20c05-6dc1-4605-b04c-e633831bc96f
+    m_ActionName: 'Player/Gravity[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5926160299069966950}
+        m_TargetAssemblyTypeName: sung_wook.PlayerInputReader, Assembly-CSharp
+        m_MethodName: OnCopy
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3b6f1c2e-8a4d-4f57-9c1e-5d2a7b90e4c1
+    m_ActionName: 'Player/Copy[/Keyboard/v]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5926160299069966950}
+        m_TargetAssemblyTypeName: sung_wook.PlayerInputReader, Assembly-CSharp
+        m_MethodName: OnCopyClear
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: a94e07d3-2c5b-4e86-b3f1-6e8d1c40a7b2
+    m_ActionName: 'Player/CopyClear[/Keyboard/x]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 0ca320f0-b1ac-4c67-8b4d-b9a970d7b07a
+    m_ActionName: 'Player/Skill1[/Keyboard/1]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 409f97ec-75fb-4a2a-bd2c-5e256da1e78e
+    m_ActionName: 'Player/Skill2[/Keyboard/2]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 09e4a324-5ac9-4b98-a852-0214f93d6fef
+    m_ActionName: 'Player/Skill3[/Keyboard/3]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c879ec77-ffd2-4cd2-a1c1-a6db7c890e0f
+    m_ActionName: 'Player/Skill4[/Keyboard/4]'
   m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: 
+  m_DefaultControlScheme: Keyboard&Mouse
+  m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &6477981273049077107
@@ -5471,7 +5607,7 @@ MonoBehaviour:
   - {fileID: -5079965156034791710, guid: 478368dea76ec8d42829df5f05b87c3f, type: 3}
   sourceTransform: {fileID: 6823721193440284750}
   dashAgent: {fileID: 4070478558388536657}
-  interval: 0.03
+  interval: 0.01
   lifeTime: 0.25
   restartColorOnDash: 1
   afterimageSortingLayer: Afterimage
@@ -5497,6 +5633,32 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0, z: 0}
   JUMP: {fileID: 11400000, guid: 83b172baa4496dd4c8e5007c5ae7567d, type: 2}
   LANDING: {fileID: 11400000, guid: 56b6b1d18b8aa81458d1bd6dc156090f, type: 2}
+--- !u!114 &7316205846113294011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6843228549421349762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e11dcdfe444949f287fd149435240da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerGravity
+  cooldown: 0.5
+--- !u!114 &3897261648395636375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6843228549421349762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 165bb76b98d155c4ebf5b12ed534a38a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerCopy
+  clonePrefab: {fileID: 5818483058410887229, guid: e92b5f5591f5af72a137221e7b15b963, type: 3}
 --- !u!1 &6928366364718027864
 GameObject:
   m_ObjectHideFlags: 0
@@ -5506,7 +5668,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6652073002798920804}
-  - component: {fileID: 809818477622719030}
   - component: {fileID: 4070478558388536657}
   m_Layer: 0
   m_Name: DashEffect
@@ -5530,125 +5691,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7599251973624891035}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!96 &809818477622719030
-TrailRenderer:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6928366364718027864}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 0
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1535651139
-  m_SortingLayer: 6
-  m_SortingOrder: -1
-  m_MaskInteraction: 0
-  m_Time: 0.5
-  m_PreviewTimeScale: 1
-  m_Parameters:
-    serializedVersion: 3
-    widthMultiplier: 1
-    widthCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0.5
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    colorGradient:
-      serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 0}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: 0
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    numCornerVertices: 0
-    numCapVertices: 0
-    alignment: 0
-    textureMode: 0
-    textureScale: {x: 1, y: 1}
-    shadowBias: 0.5
-    generateLightingData: 0
-  m_MinVertexDistance: 0.1
-  m_Autodestruct: 0
-  m_Emitting: 0
-  m_ApplyActiveColorSpace: 1
 --- !u!114 &4070478558388536657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5663,6 +5705,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerDash
   <dashingPower>k__BackingField: 25
   <dashingTime>k__BackingField: 0.12
-  <dashingCooldown>k__BackingField: 0.2
+  <dashingCooldown>k__BackingField: 2
   dashEndSlowdownTime: 0.04
   maxDashCount: 1

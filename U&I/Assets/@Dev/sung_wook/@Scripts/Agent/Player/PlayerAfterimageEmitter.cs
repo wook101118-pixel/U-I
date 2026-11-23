@@ -13,12 +13,7 @@ namespace sung_wook
         [SerializeField] private string afterimageSortingLayer = "Afterimage";
         [SerializeField] private int afterimageSortingOrder;
 
-        [SerializeField] private Color[] afterimageColors =
-        {
-            new Color(0.2f, 0.85f, 1f, 0.65f),
-            new Color(0.05f, 0.55f, 1f, 0.55f),
-            new Color(0.1f, 0.25f, 1f, 0.45f)
-        };
+        [SerializeField] private Color[] afterimageColors;
 
         private float timer;
         private int colorIndex;

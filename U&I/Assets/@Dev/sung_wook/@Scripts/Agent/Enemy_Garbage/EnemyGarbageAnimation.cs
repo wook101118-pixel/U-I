@@ -11,8 +11,6 @@ namespace sung_wook
         private AnimatorHashDataSO  VELOCITY_Y;
         [SerializeField]
         private AnimatorHashDataSO  BLINK;
-        [SerializeField]
-        private AnimatorHashDataSO  ATTACK;
 
 
         public override void SetAnimatorParameter(AbstractAgent agent)

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PoolItemSO", menuName = "SO/PoolItemSO")]
+[CreateAssetMenu(fileName = "PoolItemSO", menuName = "PoolData/PoolItemSO", order = 1)]
 public class PoolItemSO : ScriptableObject
 {
     public string poolableItemName;

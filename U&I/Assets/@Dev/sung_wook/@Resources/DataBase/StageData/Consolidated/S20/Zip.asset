@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ad5b642a9a5e745bac7287fec4e720, type: 3}
+  m_Name: Zip
+  m_EditorClassIdentifier: Assembly-CSharp::FileDefineSO
+  defineID: s20_zip
+  fileName: pack.zip
+  fileType: 0
+  fileIcon: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  referencePrefab: {fileID: 0}
+  worldObjectData: {fileID: 11400000, guid: 0ea4845cc5ed416198e70bc7e44e74c1, type: 2}
+  executable: 0
+  isZip: 1
+  zipCapacity: 3
+  activeFolderTypes:
+  includeSubfolders: 1

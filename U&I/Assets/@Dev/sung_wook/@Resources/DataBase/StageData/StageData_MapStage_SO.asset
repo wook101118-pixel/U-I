@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4876cd4c92eda4b92beea11b7e0848, type: 3}
+  m_Name: StageData_MapStage_SO
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  fileDefines:
+  - instanceID: bs_bridge_01
+    defineSO: {fileID: 11400000, guid: 49a09febe4b042b1a46e48cda6fc07a4, type: 2}
+    parentFolderID: Storage
+  - instanceID: bs_wall_01
+    defineSO: {fileID: 11400000, guid: d10bbb77c257434d8c532c44ab406fc2, type: 2}
+    parentFolderID: World
+  - instanceID: bs_step_01
+    defineSO: {fileID: 11400000, guid: dbc6f6b1d16b4bfdaf42bbc61e89ad88, type: 2}
+    parentFolderID: Storage
+  - instanceID: bs_bridge_02
+    defineSO: {fileID: 11400000, guid: ea4b50a70e4f4326aedfb88554f66ec3, type: 2}
+    parentFolderID: Storage
+  - instanceID: bs_bridge_03
+    defineSO: {fileID: 11400000, guid: 3bd7f86884434a40a2a5027a317cdedb, type: 2}
+    parentFolderID: World
+  - instanceID: bs_bridge_04
+    defineSO: {fileID: 11400000, guid: a11bb07a472b41fb86ca9e5b80c45b04, type: 2}
+    parentFolderID: Storage
+  - instanceID: bs_bridge_05
+    defineSO: {fileID: 11400000, guid: 92fff56e594f4f048e8c5b262b195f1e, type: 2}
+    parentFolderID: Storage
+  - instanceID: bs_lift_01
+    defineSO: {fileID: 11400000, guid: 85f34edfcab4425e9a0759e20fe0e8bd, type: 2}
+    parentFolderID: Storage
+  folderDefines:
+  - instanceID: World
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    parentFolderID: root
+  - instanceID: Storage
+    defineSO: {fileID: 11400000, guid: 58c407297b454960bfa12d35c2ddb51a, type: 2}
+    parentFolderID: root

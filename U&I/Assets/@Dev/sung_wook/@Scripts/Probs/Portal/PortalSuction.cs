@@ -11,6 +11,8 @@ namespace sung_wook
         [SerializeField] private float pullDuration = 0.6f;
         [SerializeField] private UnityEvent onAbsorbed = new();
 
+        public UnityEvent OnAbsorbed => onAbsorbed;
+
         private Player target;
         private Transform visual;
         private Animator animator;
@@ -19,7 +21,6 @@ namespace sung_wook
         private bool wasSimulated;
         private bool wasMovementEnabled;
         private bool wasAnimatorEnabled;
-        private bool isAbsorbing;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -31,7 +32,6 @@ namespace sung_wook
 
         private IEnumerator Absorb(Player player)
         {
-            isAbsorbing = true;
             target = player;
             visual = player.Renderer.transform;
             animator = player.GetComponentInChildren<Animator>();
@@ -88,7 +88,6 @@ namespace sung_wook
         {
             StopAllCoroutines();
             RestorePlayer(true);
-            isAbsorbing = false;
         }
     }
 }

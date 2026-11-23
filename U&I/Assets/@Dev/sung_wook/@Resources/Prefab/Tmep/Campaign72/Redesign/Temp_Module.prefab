@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1790887727852573782
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1621002117891395881, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1621002117891395881, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2ce957762c6b4bd3bb5acb280fa278ce, type: 3}
+    - target: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Color.b
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Color.g
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Color.r
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5303673511240930493, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Name
+      value: Temp_Module
+      objectReference: {fileID: 0}
+    - target: {fileID: 6875394755213763852, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: 75ed8abfa6224d3dbf142cb02c293f61, type: 2}
+    m_RemovedComponents:
+    - {fileID: 5449565494655177924, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5303673511240930493, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5643167571505975148}
+  m_SourcePrefab: {fileID: 100100000, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+--- !u!61 &1055098161683547519 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1621002117891395881, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 1790887727852573782}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &3276647421750659675 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 1790887727852573782}
+  m_PrefabAsset: {fileID: 0}
+--- !u!50 &5165855256291832154 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 6875394755213763852, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 1790887727852573782}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5854939082893312235 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5303673511240930493, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 1790887727852573782}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5643167571505975148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5854939082893312235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 618405b1724a433f8e6e01f231ae4b23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.TempPuzzle.Campaign72.Redesign.Temp_PuzzleProp
+  Spec:
+    id: module
+    kind: module
+    socket: 
+    channel: 
+    text: 
+    hint: 
+    marker: 
+    target: 
+    railAxis: 
+    x: 0
+    y: 0
+    w: 1
+    h: 1
+    value: 1
+    speed: 30
+    angle: 0
+    railMin: 0
+    railMax: 0
+    polarity: 1
+    openWhenInvalid: 0
+    labelAbove: 0
+  Visual: {fileID: 3276647421750659675}
+  Shape: {fileID: 1055098161683547519}
+  Body: {fileID: 5165855256291832154}
+  RotorArm: {fileID: 0}

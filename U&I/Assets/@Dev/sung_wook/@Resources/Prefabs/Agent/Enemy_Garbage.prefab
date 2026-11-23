@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 3954669115766656399}
   - component: {fileID: 4146464493739499325}
   - component: {fileID: 5706415127915980943}
+  - component: {fileID: 7400000000000009001}
   m_Layer: 0
   m_Name: Enemy_Garbage
   m_TagString: Untagged
@@ -5201,3 +5202,16 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3081018297975462233}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7400000000000009001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6215776113616828413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5404a6eb2eda417fb3eb4dca35d6b040, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.WeightSource
+  weight: 1

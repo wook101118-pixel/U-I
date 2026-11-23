@@ -17,5 +17,6 @@ MonoBehaviour:
   fileType: 0
   fileIcon: {fileID: 4100318865070712442, guid: 110124117f227e04a9fcfba828c75255, type: 3}
   referencePrefab: {fileID: 0}
+  worldObjectData: {fileID: 11400000, guid: 35a538bf981c4ee7abb7de66309ff638, type: 2}
   activeFolderTypes: 00000000
   includeSubfolders: 1

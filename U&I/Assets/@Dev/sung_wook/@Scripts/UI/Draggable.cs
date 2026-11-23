@@ -1,15 +1,20 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [SerializeField] private float returnDuration = 0.35f;
+
     private Transform        canvas;
     private RectTransform    canvasRect;
-    private Transform        previousParent;
     private RectTransform    rect;
     private CanvasGroup      canvasGroup;
     private Vector2          dragOffset;
     private float            originalAlpha;
+    private Coroutine        returning;
+    private bool             dragging;
+    private Vector3          dragStartPosition;
 
     private void Awake()
     {
@@ -19,22 +24,61 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
         rect               = GetComponent<RectTransform>();
         canvasGroup        = GetComponent<CanvasGroup>();
+
+        foreach (var scroll in GetComponentsInChildren<UnityEngine.UI.ScrollRect>(true))
+        {
+            if (!scroll.TryGetComponent(out DragClickFallback _)) scroll.gameObject.AddComponent<DragClickFallback>();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (returning != null)
+        {
+            StopCoroutine(returning);
+            returning = null;
+        }
+
+        RestoreRaycasts();
+    }
+
+    private void RestoreRaycasts()
+    {
+        if (!dragging) return;
+
+        dragging = false;
+        if (canvasGroup != null)
+        {
+            canvasGroup.alpha = originalAlpha;
+            canvasGroup.blocksRaycasts = true;
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        previousParent = transform.parent;
+        if (returning != null)
+        {
+            StopCoroutine(returning);
+            returning = null;
+        }
+
+        if (TryGetComponent(out ExplorerWindow window)) window.FinishAnimation();
 
         transform.SetParent(canvas);
         transform.SetAsLastSibling();
-        
+        dragStartPosition = rect.localPosition;
+
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect, eventData.position, eventData.pressEventCamera, out Vector2 localPoint);
         dragOffset = (Vector2)rect.localPosition - localPoint;
 
-        originalAlpha =  canvasGroup.alpha;
-        canvasGroup.alpha = originalAlpha * 0.99f;
-        canvasGroup.blocksRaycasts = false;
+        if (canvasGroup != null)
+        {
+            originalAlpha = canvasGroup.alpha;
+            canvasGroup.alpha = originalAlpha * 0.99f;
+            canvasGroup.blocksRaycasts = false;
+        }
+        dragging = true;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -42,28 +86,44 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect, eventData.position, eventData.pressEventCamera, out Vector2 localPoint);
 
-        rect.localPosition = ClampToCanvas(localPoint + dragOffset);
+        rect.localPosition = localPoint + dragOffset;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.alpha = originalAlpha;
-        canvasGroup.blocksRaycasts = true;
+        RestoreRaycasts();
+
+        if (ClickFallback.TryClick(eventData))
+        {
+            rect.localPosition = dragStartPosition;
+            return;
+        }
+
+        ReturnInsideCanvas();
     }
 
-    private Vector2 ClampToCanvas(Vector2 pos)
+    public void ReturnInsideCanvas()
     {
-        Vector2 canvasSize = canvasRect.rect.size;
-        Vector2 panelSize = rect.rect.size;
-        Vector2 pivot = rect.pivot;
-        
-        float minX = -canvasSize.x * 0.5f + panelSize.x * pivot.x;
-        float maxX =  canvasSize.x * 0.5f - panelSize.x * (1f - pivot.x);
-        float minY = -canvasSize.y * 0.5f + panelSize.y * pivot.y;
-        float maxY =  canvasSize.y * 0.5f - panelSize.y * (1f - pivot.y);
+        Vector3 fix = UIBounds.GetWorldFix(rect, canvasRect);
+        if (fix.sqrMagnitude < 0.0001f || !isActiveAndEnabled) return;
 
-        pos.x = Mathf.Clamp(pos.x, minX, maxX);
-        pos.y = Mathf.Clamp(pos.y, minY, maxY);
-        return pos;
+        if (returning != null) StopCoroutine(returning);
+        returning = StartCoroutine(MoveBy(fix));
+    }
+
+    private IEnumerator MoveBy(Vector3 worldDelta)
+    {
+        Vector3 start    = rect.position;
+        Vector3 target   = start + worldDelta;
+        float   duration = Mathf.Max(0.01f, returnDuration);
+
+        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+        {
+            rect.position = Vector3.LerpUnclamped(start, target, Easing.OutQuart(t / duration));
+            yield return null;
+        }
+
+        rect.position = target;
+        returning = null;
     }
 }

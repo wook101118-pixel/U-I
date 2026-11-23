@@ -1,27 +1,29 @@
-using System.Collections;
 using UnityEngine;
 
 namespace sung_wook
 {
-    public class Player : AbstractAgent
+    public class Player : PlayerAgent
     {
-        public PlayerInputReader InputReader { get; private set; }
-        public AgentInteraction Interaction { get; private set; }
-        public PlayerJumpEffectAnimation EffectAnimation { get; private set; }
+        public AgentInteraction          Interaction     { get; private set; }
 
-        [field: SerializeField] public Linker Linker { get; private set; }
-        public bool CanControl { get; private set; } = true;
+        [field: SerializeField]
+        public Linker                    Linker          { get; private set; }
+        public PlayerGravity             Gravity         { get; private set; }
+        public PlayerCopy                Copy            { get; private set; }
 
-        [Header("Jump Input")]
-        [SerializeField] private float jumpBufferTime = 0.2f;
-        [SerializeField] private float jumpCutMultiplier = 0.65f;
+        public override bool             CanControl => canControl;
 
-        private float jumpBufferTimeCounter;
-        private bool jumpHeld;
-        private bool jumpReleaseRequested;
-        private bool dashRequested;
-        private bool interactionHeld;
-        private Coroutine blinkRoutine;
+        protected override bool          IsLinking => Linker != null && Linker.IsLinking;
+
+        private bool                     canControl = true;
+        private bool                     interactionHeld;
+
+        [SerializeField]
+        private GameObject               followObject;
+
+        public Transform                 cameraFollowObjectTransform;
+
+        private float                    fallSpeedYDampingChangeThreshold;
 
         protected override void Awake()
         {
@@ -29,26 +31,23 @@ namespace sung_wook
 
             InputReader = GetComponent<PlayerInputReader>();
             Interaction = GetComponent<AgentInteraction>();
-            EffectAnimation = GetComponentInChildren<PlayerJumpEffectAnimation>();
+            Gravity = GetComponentInChildren<PlayerGravity>();
+            Copy = GetComponentInChildren<PlayerCopy>();
+
+            cameraFollowObject = followObject.GetComponent<CameraFollowObject>();
+
+            fallSpeedYDampingChangeThreshold = CameraManager.Instance.fallSpeedYDampingChangeThreshold;
         }
 
         protected override void OnEnable()
         {
             base.OnEnable();
 
-            InputReader.OnJumpKeyPressed += HandleJumpKeyPressed;
-            InputReader.OnJumpKeyReleased += HandleJumpKeyReleased;
-            InputReader.OnDashKeyPressed += HandleDashKeyPressed;
             InputReader.OnInteractionKeyPressed += HandleInteractionKeyPressed;
             InputReader.OnLinkerKeyPressed += HandleLinkerKeyPressed;
-
-            Movement.OnLandingGround += HandlerOnLading;
-            Movement.OnPhysicsStep += HandlePhysicsStep;
-
-            if (blinkRoutine == null)
-            {
-                blinkRoutine = StartCoroutine(SetBlinkAnim());
-            }
+            InputReader.OnGravityKeyPressed += HandleGravityKeyPressed;
+            InputReader.OnCopyKeyPressed += HandleCopyKeyPressed;
+            InputReader.OnCopyClearKeyPressed += HandleCopyClearKeyPressed;
         }
 
         protected override void Update()
@@ -56,182 +55,54 @@ namespace sung_wook
             base.Update();
 
             Interaction.SetIsInteraction(CanControl && interactionHeld);
-            SetEffect();
 
-            if (!Dash.isDashing)
+            CameraManager cameraManager = CameraManager.Instance;
+
+            if (cameraManager.IsLerpingYDamping)
+                return;
+
+            float velocityY = Movement.Rigid2D.linearVelocityY * Movement.GravitySign;
+
+            if (velocityY < fallSpeedYDampingChangeThreshold &&
+                !cameraManager.LerpedFormPlayerFalling)
             {
-                Animation.SetAnimatorParameter(this);
-                Renderer.FlipX(this);
+                cameraManager.LerpYDamping(true);
+            }
+            else if (velocityY >= 0f &&
+                     cameraManager.LerpedFormPlayerFalling)
+            {
+                cameraManager.LerpYDamping(false);
             }
         }
 
         protected override void OnDisable()
         {
-            InputReader.OnJumpKeyPressed -= HandleJumpKeyPressed;
-            InputReader.OnJumpKeyReleased -= HandleJumpKeyReleased;
-            InputReader.OnDashKeyPressed -= HandleDashKeyPressed;
             InputReader.OnInteractionKeyPressed -= HandleInteractionKeyPressed;
             InputReader.OnLinkerKeyPressed -= HandleLinkerKeyPressed;
-
-            Movement.OnLandingGround -= HandlerOnLading;
-            Movement.OnPhysicsStep -= HandlePhysicsStep;
-
-            if (blinkRoutine != null)
-            {
-                StopCoroutine(blinkRoutine);
-                blinkRoutine = null;
-            }
-
-            ClearActionRequests();
-            Dash.CancelDash();
-
-            Movement.SetMoveDir(Vector2.zero);
-            Movement.StopImmediately(true, false);
+            InputReader.OnGravityKeyPressed -= HandleGravityKeyPressed;
+            InputReader.OnCopyKeyPressed -= HandleCopyKeyPressed;
+            InputReader.OnCopyClearKeyPressed -= HandleCopyClearKeyPressed;
 
             Interaction.SetIsInteraction(false);
-            Effect.OnFootStepEffect(false);
 
             base.OnDisable();
         }
 
-        private void HandlerOnLading()
-        {
-            if (CanControl)
-            {
-                EffectAnimation.LandingHandler(Movement.GroundPoint);
-            }
-        }
-
-        private void HandlePhysicsStep()
-        {
-            Movement.SetMoveDir(CanControl ? InputReader.moveInput : Vector2.zero);
-
-            if (Movement.IsGrounded.Value && !Dash.isDashing)
-            {
-                Dash.SetMaxDashCount();
-            }
-
-            if (!CanControl)
-            {
-                ClearActionRequests();
-                return;
-            }
-
-            if (!Movement.HasGroundSample) return;
-
-            if (TryBufferedJump())
-            {
-                dashRequested = false;
-            }
-            else
-            {
-                TryStartDash();
-            }
-
-            ApplyJumpRelease();
-            jumpBufferTimeCounter = Mathf.Max(0f, jumpBufferTimeCounter - Time.fixedDeltaTime);
-        }
-
         private void HandleInteractionKeyPressed(bool held)
         {
-            interactionHeld = CanControl && held;
+            interactionHeld = CanControl && held && !IsLinking;
             Interaction.SetIsInteraction(interactionHeld);
         }
 
-        private void HandleJumpKeyPressed()
+        protected override void ClearActionRequests()
         {
-            if (!CanControl) return;
-
-            jumpHeld = true;
-            jumpReleaseRequested = false;
-            jumpBufferTimeCounter = Mathf.Max(jumpBufferTime, Time.fixedDeltaTime);
-        }
-
-        private void HandleJumpKeyReleased()
-        {
-            jumpHeld = false;
-
-            if (CanControl)
-            {
-                jumpReleaseRequested = true;
-            }
-        }
-
-        private bool TryBufferedJump()
-        {
-            if (jumpBufferTimeCounter <= 0f) return false;
-
-            bool wasGrounded = Movement.IsGrounded.Value;
-            Vector3 groundPoint = Movement.GroundPoint;
-            bool jumped = Movement.TryJump(Movement.JumpForce, ForceMode2D.Impulse);
-
-            if (!jumped) return false;
-
-            if (wasGrounded)
-            {
-                EffectAnimation.JumpHandler(groundPoint);
-            }
-
-            jumpBufferTimeCounter = 0f;
-
-            if (!jumpHeld)
-            {
-                jumpReleaseRequested = true;
-            }
-
-            return true;
-        }
-
-        private void ApplyJumpRelease()
-        {
-            if (!jumpReleaseRequested) return;
-
-            if (Dash.isDashing)
-            {
-                jumpReleaseRequested = false;
-                return;
-            }
-
-            if (Movement.TryCutJump(jumpCutMultiplier))
-            {
-                jumpReleaseRequested = false;
-                return;
-            }
-
-            if (Movement.IsGrounded.Value || Movement.Rigid2D.linearVelocityY <= 0f)
-            {
-                jumpReleaseRequested = false;
-            }
-        }
-
-        private void HandleDashKeyPressed()
-        {
-            if (CanControl)
-            {
-                dashRequested = true;
-            }
-        }
-
-        private void TryStartDash()
-        {
-            if (!dashRequested) return;
-
-            dashRequested = false;
-            Dash.StartDash();
-        }
-
-        private void ClearActionRequests()
-        {
-            jumpBufferTimeCounter = 0f;
-            jumpReleaseRequested = false;
-            dashRequested = false;
+            base.ClearActionRequests();
             interactionHeld = false;
-            jumpHeld = false;
         }
 
         public void SetControlEnabled(bool enabled, bool cancelDash = false)
         {
-            CanControl = enabled;
+            canControl = enabled;
 
             if (enabled) return;
 
@@ -254,34 +125,37 @@ namespace sung_wook
 
         private void HandleLinkerKeyPressed()
         {
-            if (!CanControl || Linker == null || Linker.IsLinking) return;
+            UseLinker();
+        }
+
+        public bool UseLinker()
+        {
+            if (!CanControl || Linker == null || Linker.IsLinking) return false;
+            if (!SkillFileBinding.IsEnabled(SkillType.Linker)) return false;
 
             if (Linker.HasLinker)
-                Linker.MoveToLinker();
-            else
-                Linker.InstallLinker();
-        }
-
-        private void SetEffect()
-        {
-            bool showFootstep =
-                CanControl &&
-                Movement.MoveDir.x != 0f &&
-                Movement.IsGrounded.Value &&
-                !Dash.isDashing;
-
-            Effect.OnFootStepEffect(showFootstep);
-        }
-
-        private IEnumerator SetBlinkAnim()
-        {
-            var wait = new WaitForSeconds(2f);
-
-            while (true)
             {
-                yield return wait;
-                Animation.SetBlink();
+                Linker.MoveToLinker();
+                return Linker.IsLinking;
             }
+
+            Linker.InstallLinker();
+            return Linker.HasLinker;
+        }
+
+        private void HandleGravityKeyPressed()
+        {
+            if (Gravity != null) Gravity.TryUse();
+        }
+
+        private void HandleCopyKeyPressed()
+        {
+            if (Copy != null) Copy.TryUse();
+        }
+
+        private void HandleCopyClearKeyPressed()
+        {
+            if (Copy != null && CanControl) Copy.RemoveClone();
         }
     }
 }

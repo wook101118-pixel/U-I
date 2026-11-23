@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7411583791403205836
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 05eb3879c8e79864786d21e0727d692c, type: 3}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5041270429001945064, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5303673511240930493, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Name
+      value: Temp_Bridge
+      objectReference: {fileID: 0}
+    - target: {fileID: 6875394755213763852, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: 400a6d525c5afdf40b01464ddd20bc4a, type: 2}
+    m_RemovedComponents:
+    - {fileID: 5449565494655177924, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5303673511240930493, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8444473528417126752}
+  m_SourcePrefab: {fileID: 100100000, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+--- !u!1 &3405093803618177137 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5303673511240930493, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 7411583791403205836}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8444473528417126752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3405093803618177137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c1faaa571b4291b48da31fc50e8aae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.TempPuzzle.Expansion25.Temp_PuzzleProp
+  Spec:
+    id: bridge
+    kind: bridge
+    socket: 
+    channel: 
+    text: 
+    hint: 
+    x: 0
+    y: 0
+    w: 4
+    h: 1
+    value: 1
+    speed: 30
+    angle: 0
+    polarity: 1
+  Visual: {fileID: 6014913196182608577}
+  Shape: {fileID: 8117114797275944421}
+  Body: {fileID: 4157230557928366528}
+  RotorArm: {fileID: 0}
+--- !u!50 &4157230557928366528 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 6875394755213763852, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 7411583791403205836}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &6014913196182608577 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3864791748310441485, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 7411583791403205836}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &8117114797275944421 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1621002117891395881, guid: 6eb94726c8dbb4440800477c3ddb5103, type: 3}
+  m_PrefabInstance: {fileID: 7411583791403205836}
+  m_PrefabAsset: {fileID: 0}

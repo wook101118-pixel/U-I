@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -12,7 +11,6 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
     private CanvasGroup            canvasGroup;
 
     private float                  originalAlpha;
-    private bool                   riginalBlocksRaycasts;
 
     public bool                    IsDragging { get; private set; }
     
@@ -26,8 +24,8 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
 
     public void Initialize(FileBrowserController browser, FileItemView itemView, RectTransform dragLayer)
     {
-        this.browser = browser;
-        this.itemView = itemView;
+        this.browser   = browser;
+        this.itemView  = itemView;
         this.dragLayer = dragLayer;
     }
 
@@ -51,6 +49,7 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
         }
             
         IsDragging = true;
+        DragAutoScroll.ActiveDrags++;
 
         originalAlpha = canvasGroup.alpha;
         originalBlocksRaycasts = canvasGroup.blocksRaycasts;
@@ -65,6 +64,13 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
         ghost.anchorMin = dragLayer.pivot;
         ghost.anchorMax = dragLayer.pivot;
         ghost.sizeDelta = rowSize;
+
+        Vector3 sourceScale = source.lossyScale;
+        Vector3 layerScale  = dragLayer.lossyScale;
+        ghost.localScale = new Vector3(
+            layerScale.x != 0f ? sourceScale.x / layerScale.x : 1f,
+            layerScale.y != 0f ? sourceScale.y / layerScale.y : 1f,
+            1f);
         
         var ghostGroup = ghost.GetComponent<CanvasGroup>();
         ghostGroup.alpha = originalAlpha * 0.85f;
@@ -84,30 +90,26 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
         
         canvasGroup.alpha = originalAlpha * 0.5f;
         canvasGroup.blocksRaycasts = false;
-
-        // var ghostObject = new GameObject("FileDragGhost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        //
-        // ghost = ghostObject.GetComponent<RectTransform>();
-        // ghost.SetParent(dragLayer, false);
-        // ghost.sizeDelta = new Vector2(32f, 32f);
-        //
-        // var image = ghostObject.GetComponent<Image>();
-        // image.sprite = itemView.Icon;
-        // image.preserveAspect = true;
-        // image.raycastTarget = false;
-        //
-        // MoveGhost(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         if (IsDragging)
+        {
             MoveGhost(eventData);
+        }
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        bool dropToWorld = IsDragging && browser != null && itemView != null &&
+                           browser.IsOutsideWindow(eventData.position, eventData.pressEventCamera);
+        string nodeId = itemView != null ? itemView.NodeId : null;
+
         EndDrag();
+
+        if (dropToWorld) browser.DropToWorld(nodeId);
+        else             ClickFallback.TryClick(eventData);
     }
 
     private void OnDisable()
@@ -135,6 +137,8 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
         {
             return;
         }
+
+        DragAutoScroll.ActiveDrags = Mathf.Max(0, DragAutoScroll.ActiveDrags - 1);
 
         IsDragging = false;
 

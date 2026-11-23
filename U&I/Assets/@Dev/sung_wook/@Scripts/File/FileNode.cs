@@ -7,8 +7,8 @@ public class FileNode
 
     public FileNode(string id, string name, bool isFolder, string parentId)
     {
-        Id = id;
-        Name = name;
+        Id       = id;
+        Name     = name;
         IsFolder = isFolder;
         ParentId = parentId;
     }

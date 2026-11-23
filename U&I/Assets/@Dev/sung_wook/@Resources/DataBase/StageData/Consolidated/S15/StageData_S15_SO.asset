@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4876cd4c92eda4b92beea11b7e0848, type: 3}
+  m_Name: StageData_S15_SO
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  fileDefines:
+  - instanceID: bridge_a
+    defineSO: {fileID: 11400000, guid: a2a5cb711f4d455db6a5d1418b92dc4c, type: 2}
+    parentFolderID: Storage
+    corrupted: 0
+    lockKey: {fileID: 0}
+    zipID: 
+  - instanceID: bridge_b
+    defineSO: {fileID: 11400000, guid: 0611eda30c234b989a8027935ebb48c3, type: 2}
+    parentFolderID: Storage
+    corrupted: 0
+    lockKey: {fileID: 0}
+    zipID: 
+  - instanceID: pack
+    defineSO: {fileID: 11400000, guid: 9f55e88c7d284c87a85a00b8b52564ef, type: 2}
+    parentFolderID: Storage
+    corrupted: 0
+    lockKey: {fileID: 0}
+    zipID: 
+  folderDefines:
+  - instanceID: World
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    parentFolderID: root
+  - instanceID: Storage
+    defineSO: {fileID: 11400000, guid: 58c407297b454960bfa12d35c2ddb51a, type: 2}
+    displayName: Downloads
+    parentFolderID: root
+  - instanceID: slot_gap
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    displayName: GapA
+    parentFolderID: World
+    capacity: 1
+  - instanceID: slot_anchor_a
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    displayName: GapB
+    parentFolderID: World
+    capacity: 1
+  driveCapacity: 3

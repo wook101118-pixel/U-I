@@ -12,13 +12,13 @@ namespace sung_wook.Utils
              {
                  if (_instance is null)
                  {
-                     _instance = FindFirstObjectByType<T>();
+                    _instance = FindFirstObjectByType<T>();
                  }
 
                  if (_instance is null)
                  {
-                     GameObject go = new GameObject(typeof(T).Name);
-                     _instance = go.AddComponent<T>();
+                    GameObject go = new GameObject(typeof(T).Name);
+                    _instance = go.AddComponent<T>();
                  }
                  return _instance;
              }
@@ -26,13 +26,22 @@ namespace sung_wook.Utils
 
          protected virtual void Awake()
          {
-             var managers = FindObjectsByType<T>(FindObjectsSortMode.None);
-             
-             if  (managers.Length > 1)
-             {
-                 Destroy(gameObject);
-             }
-         }
+            if (_instance == null)
+            {
+                _instance = this as T;
+
+                if (transform.parent != null)
+                {
+                    transform.SetParent(null);
+                }
+
+                DontDestroyOnLoad(gameObject);
+            }
+            else if (_instance != this)
+            {
+                Destroy(gameObject);
+            }
+        }
 
          protected virtual void OnDestroy()
          {
