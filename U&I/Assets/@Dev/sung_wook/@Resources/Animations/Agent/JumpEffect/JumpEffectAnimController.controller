@@ -100,19 +100,19 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: -6589526943990982864}
-    m_Position: {x: 300, y: 30, z: 0}
+    m_Position: {x: 420, y: -120, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2620183029820795047}
-    m_Position: {x: 300, y: 170, z: 0}
+    m_Position: {x: 420, y: 120, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 50, y: 20, z: 0}
-  m_EntryPosition: {x: 40, y: 30, z: 0}
-  m_ExitPosition: {x: 570, y: 100, z: 0}
-  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_AnyStatePosition: {x: 70, y: -10, z: 0}
+  m_EntryPosition: {x: 70, y: -110, z: 0}
+  m_ExitPosition: {x: 790, y: 0, z: 0}
+  m_ParentStateMachinePosition: {x: 670, y: 200, z: 0}
   m_DefaultState: {fileID: -6589526943990982864}
 --- !u!1102 &-1021822091546183794
 AnimatorState:
@@ -169,7 +169,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: JumpEffect (1)
+  m_Name: JumpEffectAnimController
   serializedVersion: 5
   m_AnimatorParameters:
   - m_Name: JUMP
@@ -300,11 +300,11 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: -1021822091546183794}
-    m_Position: {x: 260, y: 120, z: 0}
+    m_Position: {x: 300, y: 120, z: 0}
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: -1131369083026781356}
-    m_Position: {x: 500, y: 120, z: 0}
+    m_Position: {x: 590, y: 120, z: 0}
   m_AnyStateTransitions:
   - {fileID: -4668855212578656286}
   - {fileID: 4910657188190119952}
@@ -314,8 +314,8 @@ AnimatorStateMachine:
     second:
     - {fileID: -2165943850085676907}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 260, y: -40, z: 0}
+  m_AnyStatePosition: {x: 220, y: -50, z: 0}
   m_EntryPosition: {x: 30, y: 120, z: 0}
-  m_ExitPosition: {x: 780, y: 120, z: 0}
+  m_ExitPosition: {x: 220, y: -90, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: -1021822091546183794}

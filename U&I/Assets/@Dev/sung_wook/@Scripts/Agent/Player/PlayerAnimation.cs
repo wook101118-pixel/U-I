@@ -34,8 +34,11 @@ namespace sung_wook
             public StateClip linkStart;
             public StateClip linkEnd;
 
-            public StateClip[] All => new[] { idle, blink, dontBlink, run, up, down, open, openIdle, openRun, fileFire, close,
-                                              lookUp, lookUpIdle, dash, die, linkStart, linkEnd };
+            public StateClip[] All => new[] 
+            { 
+                idle, blink, dontBlink, run, up, down, open, openIdle, openRun, fileFire, 
+                close, lookUp, lookUpIdle, dash, die, linkStart, linkEnd 
+            };
         }
 
         [SerializeField] private States states;
@@ -52,7 +55,7 @@ namespace sung_wook
         private float     velocityY;
         private bool      blinkNext;
         private bool      explorerOpen;
-        private bool      openPlayed;
+        public  bool      OpenPlayed { get; private set; }
         private bool      closePending;
         private bool      fireRequested;
         private bool      cutscene;
@@ -82,6 +85,10 @@ namespace sung_wook
 
         private void Update()
         {
+            if (OpenPlayed)
+            {
+                print("열리고 있음");
+            }
             if (_animator == null || !_animator.isActiveAndEnabled) return;
 
             NotifyLinkerFinished();
@@ -120,9 +127,9 @@ namespace sung_wook
                 }
                 if (Is(states.fileFire) && !Finished()) return states.fileFire;
 
-                if (!openPlayed)
+                if (!OpenPlayed)
                 {
-                    openPlayed = true;
+                    OpenPlayed = true;
                     return states.open;
                 }
                 if (Is(states.open) && !Finished()) return states.open;
@@ -237,12 +244,12 @@ namespace sung_wook
             explorerOpen = open;
             if (open)
             {
-                openPlayed   = false;
+                OpenPlayed   = false;
                 closePending = false;
             }
             else
             {
-                closePending  = openPlayed;
+                closePending  = OpenPlayed;
                 fireRequested = false;
             }
         }
