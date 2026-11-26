@@ -5160,8 +5160,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 966b3ceeae4a7f97dc70ffdf7be08a90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerClone
+  weight: 1
   jumpBufferTime: 0.2
   jumpCutMultiplier: 0.65
+  color: {r: 0.22, g: 1, b: 0, a: 0.55}
+  pulseSpeed: 3
+  pulseAmount: 0.15
 --- !u!114 &8820751748450511466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5174,7 +5178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b672c289d0890dc087e5841d26251dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerCloneMovement
-  moveSpeed: 5
+  moveSpeed: 10
   <JumpForce>k__BackingField: 12
   <JumpChance>k__BackingField: 0
   maxJumpChance: 1

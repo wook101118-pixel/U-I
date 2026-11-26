@@ -38,7 +38,7 @@ public class ExplorerFileActions
         recoveryFolder  = settings.recoveryFolder;
     }
 
-    #region 안내
+    #region guaid
 
     public string KeyName(string fileId)
     {

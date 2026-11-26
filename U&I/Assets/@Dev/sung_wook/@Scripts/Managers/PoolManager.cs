@@ -11,6 +11,8 @@ public class PoolManager : MonoSingleton<PoolManager>
 
     protected override void Awake()
     {
+        base.Awake();
+        
         foreach (var poolItem in poolListSO.poolList)
         {
             CreatePool(poolItem.prefab, poolItem.count);

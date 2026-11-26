@@ -2436,9 +2436,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 16
-        y: 64
-        width: 288
-        height: 240
+        y: 63
+        width: 352
+        height: 241
       spriteId: fd35606efc486e6429cb3d9796a66a1c
     linkedCells: []
     tileCells: []
@@ -2545,5 +2545,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 320, y: 320}
+  canvasSize: {x: 375, y: 320}
   previousTextureSize: {x: 512, y: 256}
