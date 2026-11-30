@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4876cd4c92eda4b92beea11b7e0848, type: 3}
+  m_Name: StageData_GameStage_06_SO
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  fileDefines:
+  - instanceID: skill_dash
+    defineSO: {fileID: 11400000, guid: 032f4ae97a314f11a207a53b051ba39b, type: 2}
+    parentFolderID: Skill
+  folderDefines:
+  - instanceID: World
+    defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}
+    displayName: World
+    parentFolderID: root
+  - instanceID: Download
+    defineSO: {fileID: 11400000, guid: 58c407297b454960bfa12d35c2ddb51a, type: 2}
+    displayName: Downloads
+    parentFolderID: root
+  - instanceID: Agent
+    defineSO: {fileID: 11400000, guid: 8e9ebb8d593a4c66bc63f82f107600c6, type: 2}
+    displayName: Agent
+    parentFolderID: root
+  - instanceID: Skill
+    defineSO: {fileID: 11400000, guid: 89b72bc5d06369a49aeda53175e76f32, type: 2}
+    displayName: Skill
+    parentFolderID: Agent

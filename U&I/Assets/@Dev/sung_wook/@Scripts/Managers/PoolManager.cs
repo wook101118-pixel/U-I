@@ -9,6 +9,8 @@ public class PoolManager : MonoSingleton<PoolManager>
     
     public Dictionary<string, Pool> poolDictionary = new Dictionary<string, Pool>();
 
+    protected override bool Persistent => false;
+
     protected override void Awake()
     {
         base.Awake();

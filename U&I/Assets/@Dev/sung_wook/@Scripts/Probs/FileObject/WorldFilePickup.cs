@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,23 +7,13 @@ using UnityEngine.UI;
 namespace sung_wook
 {
     [RequireComponent(typeof(Collider2D))]
-    public class WorldFilePickup : MonoBehaviour, IInteractableHold, IInteractableCharge, IWeightProvider
+    public class WorldFilePickup : MonoBehaviour, IInteractableHold, IInteractableCharge
     {
         [Header("File")]
         [SerializeField] private FileDefineSO   file;
         [SerializeField] private string         instanceId;
         [SerializeField] private string         targetFolderId = FileSystemState.DefaultPickupFolderId;
-        [SerializeField] private bool           corrupted;
-        [SerializeField] private FileDefineSO   lockKey;
         [SerializeField] private FileSystemState state;
-        [SerializeField] private ZipContent[]   zipContents = Array.Empty<ZipContent>();
-
-        [Serializable]
-        private struct ZipContent
-        {
-            public string       instanceId;
-            public FileDefineSO file;
-        }
 
         [Header("Charge")]
         [SerializeField] private float          holdDuration  = 1f;
@@ -42,6 +30,7 @@ namespace sung_wook
         [SerializeField] private CanvasGroup    chargeGroup;
         [SerializeField] private Image          chargeFill;
         [SerializeField] private float          fadeTime = 0.2f;
+        [SerializeField] private NoticePulse    promptNotice;
 
         [Header("Visual")]
         [SerializeField] private SpriteRenderer fileRenderer;
@@ -53,7 +42,6 @@ namespace sung_wook
         [SerializeField] private float          tossDuration = 0.8f;
         [SerializeField] private float          riseRatio    = 0.3f;
         [SerializeField] private LayerMask      groundLayers = GameLayers.GroundMask;
-        [SerializeField] private bool           snapToPlates = true;
 
 
         private FileSystemState _state;
@@ -64,33 +52,12 @@ namespace sung_wook
         private bool            _inRange;
         private bool            _picked;
         private bool            _tossing;
-        private bool            _statusApplied;
 
         public FileDefineSO File       => file;
         public string       InstanceId => instanceId;
 
         public bool  CanInteract  => !_picked && !_tossing && file != null && State != null;
 
-        public int Weight =>
-            !_picked && file != null && file.isZip && State != null ? State.GetZipContents(instanceId).Count : 0;
-
-        public int GetWeightIn(Bounds area)
-        {
-            if (_tossing || fileRenderer == null) return 0;
-
-            int weight = Weight;
-            return weight > 0 && fileRenderer.bounds.Intersects(area) ? weight : 0;
-        }
-
-        private void OnEnable()
-        {
-            WeightProviders.Register(this);
-        }
-
-        private void OnDisable()
-        {
-            WeightProviders.Unregister(this);
-        }
         public float HoldDuration => holdDuration;
 
         private FileSystemState State
@@ -120,7 +87,6 @@ namespace sung_wook
                 fileObject.SetFileObjectData(file.worldObjectData);
             }
 
-            ApplyInitialStatus();
             UpdateKeyLabel();
         }
 
@@ -131,27 +97,10 @@ namespace sung_wook
             file            = define;
             instanceId      = id;
             targetFolderId  = returnFolderId;
-            _statusApplied  = true;
 
             if (fileObject != null && define != null && define.worldObjectData != null)
             {
                 fileObject.SetFileObjectData(define.worldObjectData);
-            }
-        }
-
-        private void ApplyInitialStatus()
-        {
-            if (_statusApplied || State == null || string.IsNullOrEmpty(instanceId)) return;
-
-            _statusApplied = true;
-            State.SetStatus(instanceId, corrupted, lockKey);
-
-            if (file != null && file.isZip && zipContents != null)
-            {
-                foreach (var content in zipContents)
-                {
-                    State.RegisterZipContent(instanceId, content.instanceId, content.file);
-                }
             }
         }
 
@@ -201,6 +150,8 @@ namespace sung_wook
 
             FadeTo(chargeGroup, _progress > 0f ? 1f : 0f);
             FadeTo(promptGroup, _inRange && CanInteract ? 1f : 0f);
+
+            if (promptNotice != null) promptNotice.Visible = _inRange && CanInteract;
 
             if (_progress >= 1f) TryPickup();
         }
@@ -298,12 +249,6 @@ namespace sung_wook
             float direction = UnityEngine.Random.value < 0.5f ? -1f : 1f;
             float distance  = UnityEngine.Random.Range(Mathf.Min(tossDistance.x, tossDistance.y), Mathf.Max(tossDistance.x, tossDistance.y));
 
-            if (snapToPlates && Weight > 0 && TryFindPlate(origin, out float plateX))
-            {
-                direction = plateX >= origin.x ? 1f : -1f;
-                distance  = Mathf.Abs(plateX - origin.x);
-            }
-
             var wall = Physics2D.Raycast(origin, Vector2.right * direction, distance, groundLayers);
             if (wall.collider != null) distance = Mathf.Max(0f, wall.distance - 0.5f);
 
@@ -327,27 +272,6 @@ namespace sung_wook
 
             transform.position = new Vector3(targetX, landY, origin.z);
             _tossing = false;
-        }
-
-        private bool TryFindPlate(Vector3 origin, out float plateX)
-        {
-            plateX = 0f;
-            float best = float.MaxValue;
-            float reach = Mathf.Max(tossDistance.x, tossDistance.y);
-
-            foreach (var plate in PressurePlate.All)
-            {
-                Vector3 p = plate.transform.position;
-                float dx = Mathf.Abs(p.x - origin.x);
-                if (dx > reach || Mathf.Abs(p.y - origin.y) > 2f || dx >= best) continue;
-
-                var wall = Physics2D.Raycast(origin, Vector2.right * Mathf.Sign(p.x - origin.x), dx, groundLayers);
-                if (wall.collider != null) continue;
-
-                best   = dx;
-                plateX = p.x;
-            }
-            return best < float.MaxValue;
         }
 
         private float FindLandingY(float targetX, float originY)

@@ -25,6 +25,8 @@ namespace sung_wook
             public StateClip open;
             public StateClip openIdle;
             public StateClip openRun;
+            public StateClip openJumpUp;
+            public StateClip openJumpDown;
             public StateClip fileFire;
             public StateClip close;
             public StateClip lookUp;
@@ -36,7 +38,7 @@ namespace sung_wook
 
             public StateClip[] All => new[] 
             { 
-                idle, blink, dontBlink, run, up, down, open, openIdle, openRun, fileFire, 
+                idle, blink, dontBlink, run, up, down, open, openIdle, openRun, openJumpUp, openJumpDown, fileFire, 
                 close, lookUp, lookUpIdle, dash, die, linkStart, linkEnd 
             };
         }
@@ -60,6 +62,7 @@ namespace sung_wook
         private bool      fireRequested;
         private bool      cutscene;
         private bool      dead;
+        private bool      deathNotified;
         private LinkPhase linkPhase;
         private bool      linkNotified;
 
@@ -78,7 +81,7 @@ namespace sung_wook
             {
                 if (s == null || s.hash == null || s.clip == null) continue;
                 if (s.clip.name != s.hash.AssetName)
-                    Debug.LogWarning($"[PlayerAnimation] 클립 '{s.clip.name}' 과 상태 '{s.hash.AssetName}' 이름이 다릅니다.", this);
+                    Debug.LogWarning($"[PlayerAnimation] 클립이 '{s.clip.name}' 과 상태 '{s.hash.AssetName}' 이름이 다름", this);
             }
         }
 #endif
@@ -89,9 +92,11 @@ namespace sung_wook
             {
                 print("열리고 있음");
             }
+            
             if (_animator == null || !_animator.isActiveAndEnabled) return;
 
             NotifyLinkerFinished();
+            NotifyDeathFinished();
 
             var next = Resolve();
             if (next != null && next != current && next.hash != null)
@@ -134,6 +139,9 @@ namespace sung_wook
                 }
                 if (Is(states.open) && !Finished()) return states.open;
 
+                if (velocityY > upThreshold   && Has(states.openJumpUp))   return states.openJumpUp;
+                if (velocityY < downThreshold && Has(states.openJumpDown)) return states.openJumpDown;
+
                 return Moving() ? states.openRun : states.openIdle;
             }
 
@@ -161,6 +169,8 @@ namespace sung_wook
 
         private bool Is(StateClip state) => state != null && current == state;
 
+        private bool Has(StateClip state) => state != null && state.hash != null;
+
         private bool Finished()
         {
             if (current == null || current.hash == null) return true;
@@ -187,6 +197,15 @@ namespace sung_wook
                 linkNotified = true;
                 OnEndLinkerFinished();
             }
+        }
+
+        private void NotifyDeathFinished()
+        {
+            if (!dead || deathNotified) return;
+            if (Has(states.die) && (!Is(states.die) || !Finished())) return;
+
+            deathNotified = true;
+            if (owner is Player player) player.FinishDeath();
         }
 
         public override void SetAnimatorParameter(AbstractAgent agent)
@@ -267,6 +286,7 @@ namespace sung_wook
         public void SetDead(bool value)
         {
             dead = value;
+            if (!value) deathNotified = false;
         }
     }
 }

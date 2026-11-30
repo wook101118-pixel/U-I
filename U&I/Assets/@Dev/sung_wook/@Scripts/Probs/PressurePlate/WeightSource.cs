@@ -32,6 +32,8 @@ namespace sung_wook
 
         public int GetWeightIn(Bounds area)
         {
+            if (body == null || !body.enabled) return 0;
+
             Bounds b = body.bounds;
             bool inside = b.min.x <= area.max.x && b.max.x >= area.min.x &&
                           b.min.y <= area.max.y && b.max.y >= area.min.y;

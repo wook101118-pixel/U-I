@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public partial class FileSystemState : MonoBehaviour
+public class FileSystemState : MonoBehaviour
 {
     public const string DefaultPickupFolderId = "Download";
 
@@ -13,6 +13,9 @@ public partial class FileSystemState : MonoBehaviour
     public IReadOnlyDictionary<string, FileDefineSO>    FileDefines   { get; private set; } = new Dictionary<string, FileDefineSO>();
 
     private Dictionary<string, FileDefineSO>            fileDefines;
+    private readonly HashSet<string>                    newFiles = new();
+
+    public bool                                         PickupNotice { get; private set; }
 
     private void Awake()
     {
@@ -44,7 +47,6 @@ public partial class FileSystemState : MonoBehaviour
                     ? placement.defineSO.folderName
                     : placement.displayName;
                 service.AddNode(placement.instanceID, folderName, true, parentId);
-                service.SetCapacity(placement.instanceID, placement.capacity);
 
                 folderDefines.Add(placement.instanceID, placement.defineSO);
 
@@ -64,18 +66,8 @@ public partial class FileSystemState : MonoBehaviour
         foreach (FilePlacement placement in stageData.fileDefines)
         {
             fileDefines.Add(placement.instanceID, placement.defineSO);
-            SetStatus(placement.instanceID, placement.corrupted, placement.lockKey);
-
-            if (!string.IsNullOrWhiteSpace(placement.zipID))
-            {
-                AddZipEntry(placement.zipID, placement.instanceID);
-                continue;
-            }
-
             service.AddNode(placement.instanceID, placement.defineSO.fileName, false, GetParentId(placement.parentFolderID));
         }
-
-        service.AddMoveRule((file, _) => !IsLocked(file.Id) || IsZip(file.Id));
 
         FolderDefines = folderDefines;
         FileDefines   = fileDefines;
@@ -87,20 +79,6 @@ public partial class FileSystemState : MonoBehaviour
         return string.IsNullOrWhiteSpace(parentFolderId) ? FileSystemService.RootId : parentFolderId;
     }
 
-    #region Drive
-
-    public int DriveCapacity => stageData != null ? Mathf.Max(0, stageData.driveCapacity) : 0;
-
-    
-    public int DriveUsed => Service != null ? Service.GetTotalFileCount() : 0;
-
-    public bool HasDriveSpace(int count)
-    {
-        return DriveCapacity <= 0 || DriveUsed + count <= DriveCapacity;
-    }
-
-    #endregion
-
     #region Runtime Files
     public bool RegisterFile(string instanceId, FileDefineSO define, string parentFolderId)
     {
@@ -109,16 +87,41 @@ public partial class FileSystemState : MonoBehaviour
 
         string parentId = GetParentId(parentFolderId);
         if (!Service.TryGetNode(parentId, out var parent) || !parent.IsFolder) return false;
-        if (Service.IsFull(parentId)) return false;
-        if (!HasDriveSpace(1)) return false;
 
         fileDefines[instanceId] = define;
         Service.AddNode(instanceId, define.fileName, false, parentId);
+
+        newFiles.Add(instanceId);
+        PickupNotice = true;
         return true;
     }
     public bool RemoveFile(string instanceId)
     {
         return Service != null && Service.RemoveNode(instanceId);
+    }
+
+    public void ClearPickupNotice()
+    {
+        PickupNotice = false;
+    }
+
+    public bool HasNewFileIn(string folderId)
+    {
+        if (Service == null || newFiles.Count == 0) return false;
+
+        foreach (string fileId in newFiles)
+        {
+            if (Service.TryGetNode(fileId, out var node) && node.ParentId == folderId) return true;
+        }
+
+        return false;
+    }
+
+    public void MarkFolderSeen(string folderId)
+    {
+        if (Service == null || newFiles.Count == 0) return;
+
+        newFiles.RemoveWhere(fileId => !Service.TryGetNode(fileId, out var node) || node.ParentId == folderId);
     }
 
     #endregion

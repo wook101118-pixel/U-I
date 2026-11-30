@@ -17,6 +17,8 @@ public class FolderItemView : MonoBehaviour, sung_wook.ITooltipSource
     private Color rejectedColor = Color.red;
     [SerializeField]
     private float rejectedFlashTime = 0.35f;
+    [SerializeField]
+    private sung_wook.NoticePulse newFileNotice;
 
     [Header("Tree")]
     [SerializeField]
@@ -57,15 +59,20 @@ public class FolderItemView : MonoBehaviour, sung_wook.ITooltipSource
 
         if (service != null)
         {
-            service.Changed += UpdateLabel;
             service.MoveRejectedByRule += HandleMoveRejectedByRule;
         }
 
-        browserController.MoveRejectedByCapacity += HandleMoveRejected;
-
         if (foldoutButton != null) foldoutButton.gameObject.SetActive(false);
 
-        UpdateLabel();
+        folderNameText.text = folderName;
+    }
+
+    private void Update()
+    {
+        if (newFileNotice == null) return;
+
+        var state = browserController != null ? browserController.State : null;
+        newFileNotice.Visible = service != null && state != null && state.HasNewFileIn(folderId);
     }
 
     public void OpenFolder()
@@ -103,12 +110,6 @@ public class FolderItemView : MonoBehaviour, sung_wook.ITooltipSource
         if (service == null || !service.TryGetNode(folderId, out var node)) return folderName;
 
         var lines = new List<string> { node.Name };
-
-        int capacity = service.GetCapacity(folderId);
-        if (capacity > 0)
-        {
-            lines.Add($"파일: {service.GetFileCount(folderId)}/{capacity}");
-        }
 
         var slot = WorldSlot.Find(folderId);
         if (slot != null)
@@ -185,14 +186,6 @@ public class FolderItemView : MonoBehaviour, sung_wook.ITooltipSource
     }
 
     #endregion
-    private void UpdateLabel()
-    {
-        int capacity = service != null ? service.GetCapacity(folderId) : 0;
-
-        folderNameText.text = capacity > 0
-            ? $"{folderName} {service.GetFileCount(folderId)}/{capacity}"
-            : folderName;
-    }
 
     private string GetDisplayName(FolderDefineSO define)
     {
@@ -248,13 +241,7 @@ public class FolderItemView : MonoBehaviour, sung_wook.ITooltipSource
     {
         if (service != null)
         {
-            service.Changed -= UpdateLabel;
             service.MoveRejectedByRule -= HandleMoveRejectedByRule;
-        }
-
-        if (browserController != null)
-        {
-            browserController.MoveRejectedByCapacity -= HandleMoveRejected;
         }
 
         if (foldoutButton != null)

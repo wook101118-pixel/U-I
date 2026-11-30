@@ -19,7 +19,9 @@ namespace sung_wook
         private CinemachinePositionComposer positionComposer;
         private float normYPanAmount;
 
-        protected virtual void Awake()
+        protected override bool Persistent => false;
+
+        protected override void Awake()
         {
             base.Awake();
             
@@ -36,11 +38,6 @@ namespace sung_wook
                 normYPanAmount = positionComposer.Damping.y;
                 break;
             }
-        }
-
-        private void OnDestroy()
-        {
-            
         }
 
         public void LerpYDamping(bool isPlayerFalling)

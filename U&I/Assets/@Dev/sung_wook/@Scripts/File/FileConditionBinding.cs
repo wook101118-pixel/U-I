@@ -43,7 +43,7 @@ public class FileConditionBinding : MonoBehaviour
 
         service = candidate;
 
-        evaluator = new FileActivationEvaluator(service, state.FileDefines, state.FolderDefines, state.IsUsable);
+        evaluator = new FileActivationEvaluator(service, state.FileDefines, state.FolderDefines);
 
         SubscribeAndRefresh();
     }

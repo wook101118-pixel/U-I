@@ -5,5 +5,4 @@ public class FolderPlacement
     public FolderDefineSO defineSO;
     public string displayName;
     public string parentFolderID;
-    public int capacity;
 }
