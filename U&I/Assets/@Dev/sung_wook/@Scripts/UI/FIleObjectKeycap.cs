@@ -8,6 +8,8 @@ public class FIleObjectKeycap : MonoBehaviour
     private Image[] images;
     [SerializeField]
     private float timeOffset;
+    [SerializeField]
+    private RectTransform label;
 
     private int currentIndex;
 
@@ -16,7 +18,7 @@ public class FIleObjectKeycap : MonoBehaviour
         get => currentIndex;
         set
         {
-            if (value < imageCount - 1)
+            if (value < imageCount)
             {
                 currentIndex = value;
             }
@@ -24,29 +26,59 @@ public class FIleObjectKeycap : MonoBehaviour
             {
                 currentIndex = 0;
             }
+
+            Refresh();
         }
     }
     private int imageCount;
+    private Vector2 labelOffset;
+
+    private void Awake()
+    {
+        if (label != null && images.Length > 0)
+        {
+            labelOffset = label.anchoredPosition - images[0].rectTransform.anchoredPosition;
+        }
+    }
 
     private void OnEnable()
     {
-        StartCoroutine(nameof(Process));
         imageCount = images.Length;
         CurrentIndex = 0;
+        StartCoroutine(nameof(Process));
     }
 
     private void OnDisable()
     {
         StopCoroutine(nameof(Process));
-        imageCount = 0;
-        CurrentIndex = 0;
     }
 
     private IEnumerator Process()
     {
+        var wait = new WaitForSeconds(timeOffset);
+
         while (true)
         {
+            yield return wait;
+            CurrentIndex++;
+        }
+    }
 
+    private void Refresh()
+    {
+        if (imageCount == 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < imageCount; i++)
+        {
+            images[i].enabled = i == currentIndex;
+        }
+
+        if (label != null)
+        {
+            label.anchoredPosition = images[currentIndex].rectTransform.anchoredPosition + labelOffset;
         }
     }
 }

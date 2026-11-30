@@ -110,7 +110,8 @@ namespace sung_wook
 
             var action = interactAction != null ? interactAction.action : null;
             string text = action != null ? action.GetBindingDisplayString() : string.Empty;
-            keyLabel.text = string.IsNullOrEmpty(text) ? "E" : text;
+            //keyLabel.text = string.IsNullOrEmpty(text) ? "E" : text;
+            keyLabel.text = "E";
         }
 
         #region Charge

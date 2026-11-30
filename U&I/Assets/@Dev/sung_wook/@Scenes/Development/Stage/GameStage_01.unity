@@ -19957,62 +19957,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4252537198336003639, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4252537198336003639, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 52
-      objectReference: {fileID: 0}
     - target: {fileID: 4782173910829245716, guid: b174d082539faec04162738495061728, type: 3}
       propertyPath: m_Name
       value: BoxFile
       objectReference: {fileID: 0}
     - target: {fileID: 5580079866886796153, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: file
-      value: 
-      objectReference: {fileID: 11400000, guid: d65a3ec3360f4ffd97757f2ed687589b, type: 2}
-    - target: {fileID: 5580079866886796153, guid: b174d082539faec04162738495061728, type: 3}
       propertyPath: state
       value: 
       objectReference: {fileID: 363788685}
-    - target: {fileID: 5580079866886796153, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: instanceId
-      value: GreenBox
-      objectReference: {fileID: 0}
-    - target: {fileID: 5580079866886796153, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: targetFolderId
-      value: Download
-      objectReference: {fileID: 0}
-    - target: {fileID: 6898345944183485033, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_Alpha
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7193236504023915909, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_Alpha
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7219215914478375157, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 52
-      objectReference: {fileID: 0}
-    - target: {fileID: 7219215914478375157, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 52
-      objectReference: {fileID: 0}
-    - target: {fileID: 7219215914478375157, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7219215914478375157, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8269206410996500217, guid: b174d082539faec04162738495061728, type: 3}
-      propertyPath: fileObjectData
-      value: 
-      objectReference: {fileID: 11400000, guid: 35a538bf981c4ee7abb7de66309ff638, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
