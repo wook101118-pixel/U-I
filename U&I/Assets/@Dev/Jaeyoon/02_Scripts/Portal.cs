@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +15,7 @@ public class Portal : MonoBehaviour
     private void Start()
     {
         StartCoroutine(PortalSequence());
+        StartCoroutine(PortalSequence1());
     }
 
     IEnumerator PortalSequence()
@@ -28,6 +30,20 @@ public class Portal : MonoBehaviour
             Instantiate(portal, transform.position, Quaternion.identity);
         }
     }
+    IEnumerator PortalSequence1()
+    {
+        yield return new WaitForSeconds(0.32f);
+        SoundManager.Instance.PlaySound(SoundType.SFX,0);
+        yield return new WaitForSeconds(0.99f);
+        SoundManager.Instance.PlaySound(SoundType.SFX,0);
+        yield return new WaitForSeconds(0.92f);
+        SoundManager.Instance.PlaySound(SoundType.SFX,0);
+        yield return new WaitForSeconds(0.23f);
+        SoundManager.Instance.PlaySound(SoundType.SFX,0);
+        yield return new WaitForSeconds(0.08f);
+        SoundManager.Instance.PlaySound(SoundType.SFX,1);
+    }
+
 
     private void OnDrawGizmos()
     {
