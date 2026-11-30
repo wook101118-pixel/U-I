@@ -1,23 +1,12 @@
 using System.Collections;
+using sung_wook.Utils;
 using UnityEngine;
 using Unity.Cinemachine;
 
 namespace sung_wook
 {
-    public class CameraManager : MonoBehaviour
+    public class CameraManager : MonoSingleton<CameraManager>
     {
-        private static CameraManager instance;
-
-        public static CameraManager Instance
-        {
-            get
-            {
-                if (instance == null)
-                    instance = FindFirstObjectByType<CameraManager>();
-                return instance;
-            }
-        }
-
         [SerializeField] private CinemachineCamera[] allVirtualCameras;
         [SerializeField] private float fallPanAmount = 0.25f;
         [SerializeField] private float fallYPanTime = 0.35f;
@@ -30,15 +19,12 @@ namespace sung_wook
         private CinemachinePositionComposer positionComposer;
         private float normYPanAmount;
 
-        private void Awake()
-        {
-            if (instance != null && instance != this && instance.gameObject.scene == gameObject.scene)
-            {
-                Destroy(gameObject);
-                return;
-            }
-            instance = this;
+        protected override bool Persistent => false;
 
+        protected override void Awake()
+        {
+            base.Awake();
+            
             foreach (CinemachineCamera camera in allVirtualCameras)
             {
                 if (!camera.enabled || !camera.gameObject.activeInHierarchy)
@@ -52,12 +38,6 @@ namespace sung_wook
                 normYPanAmount = positionComposer.Damping.y;
                 break;
             }
-        }
-
-        private void OnDestroy()
-        {
-            if (instance == this)
-                instance = null;
         }
 
         public void LerpYDamping(bool isPlayerFalling)

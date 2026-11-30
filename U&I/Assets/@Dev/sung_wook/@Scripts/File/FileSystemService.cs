@@ -7,7 +7,6 @@ public class FileSystemService
     public const string RootId = "root";
 
     private readonly Dictionary<string, FileNode> nodeDict = new();
-    private readonly Dictionary<string, int> capacityDict = new();
 
     public delegate bool MoveRule(FileNode file, string targetFolderId);
     private readonly List<MoveRule> moveRules = new();
@@ -37,42 +36,6 @@ public class FileSystemService
     {
         nodeDict.Add(nodeId, new FileNode(nodeId, name, isFolder, parentFolderId));
         Changed?.Invoke();
-    }
-
-    public void SetCapacity(string folderId, int capacity)
-    {
-        if (capacity > 0)
-        {
-            capacityDict[folderId] = capacity;
-        }
-        else
-        {
-            capacityDict.Remove(folderId);
-        }
-
-        Changed?.Invoke();
-    }
-
-    public int GetCapacity(string folderId)
-    {
-        return folderId != null && capacityDict.TryGetValue(folderId, out int capacity) ? capacity : 0;
-    }
-
-    public int GetFileCount(string folderId)
-    {
-        return nodeDict.Values.Count(n => n.ParentId == folderId && !n.IsFolder);
-    }
-
-    public int GetTotalFileCount()
-    {
-        return nodeDict.Values.Count(n => !n.IsFolder);
-    }
-
-    public bool IsFull(string folderId)
-    {
-        int capacity = GetCapacity(folderId);
-
-        return capacity > 0 && GetFileCount(folderId) >= capacity;
     }
 
     public string GetPath(string nodeId)
@@ -126,11 +89,6 @@ public class FileSystemService
         bool duplicateName = nodeDict.Values.Any(n => n.ParentId == targetFolderId && n.Name == node.Name);
 
         if (duplicateName)
-        {
-            return false;
-        }
-
-        if (!node.IsFolder && IsFull(targetFolderId))
         {
             return false;
         }

@@ -17,8 +17,8 @@ namespace sung_wook
 
         [Header("Events")]
         [SerializeField] private UnityEvent<bool> onStateChanged = new();
-        [SerializeField] private UnityEvent       onPressed      = new();
-        [SerializeField] private UnityEvent       onReleased     = new();
+        [SerializeField] private UnityEvent<bool>       onPressed      = new();
+        [SerializeField] private UnityEvent<bool>       onReleased     = new();
 
         public bool IsPressed     { get; private set; }
         public int  CurrentWeight { get; private set; }
@@ -78,8 +78,22 @@ namespace sung_wook
             IsPressed    = pressed;
 
             onStateChanged.Invoke(pressed);
-            if (pressed) onPressed.Invoke();
-            else         onReleased.Invoke();
+            if (pressed)
+            {
+                onPressed.Invoke(true);
+            }
+            
+            else         onReleased.Invoke(false);
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            
+        }
+
+        private void OnTriggerExit2D(Collider2D collision)
+        {
+            
         }
 
         private void StepAnimation()

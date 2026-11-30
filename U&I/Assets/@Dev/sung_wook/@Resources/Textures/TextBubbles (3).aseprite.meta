@@ -230,10 +230,10 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 17
-        y: 18
-        width: 87
-        height: 42
+        x: 16
+        y: 17
+        width: 88
+        height: 44
       spriteId: 859d655a9dd2b174294bda4f0f94c269
     linkedCells: []
     tileCells: []

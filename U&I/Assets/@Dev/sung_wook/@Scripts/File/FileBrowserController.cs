@@ -42,8 +42,6 @@ using System.Collections.Generic;
     private Sprite                      driveIcon;
     [SerializeField]
     private Sprite                      usersIcon;
-    [SerializeField]
-    private DriveStorageView            driveElementPrefab;
 
     [Header("World File")]
     [SerializeField]
@@ -54,22 +52,15 @@ using System.Collections.Generic;
     private FileObjectDataSO            defaultWorldObjectData;
     [SerializeField]
     private string                      pickupFolderId = FileSystemState.DefaultPickupFolderId;
-    [SerializeField]
-    private UacDialog                   uacDialogPrefab;
 
     [SerializeField]
     private ExplorerContextMenu         contextMenuPrefab;
-    [SerializeField]
-    private ZipExtractDialog            zipExtractDialogPrefab;
-    [SerializeField]
-    private RecoveryFolder              recoveryFolder;
 
     private ExplorerContextMenu         contextMenu;
     private ExplorerFileActions         actions;
 
     private readonly List<FileItemView>   items       = new();
     private readonly List<FolderItemView> folderItems = new();
-    private DriveStorageView              driveElement;
 
     private readonly Dictionary<string, FolderItemView> treeItems        = new();
     private readonly Dictionary<string, string>         treeParents      = new();
@@ -84,19 +75,14 @@ using System.Collections.Generic;
     public FileSystemService            Service => service;
     public FileSystemState              State   => state;
 
-    public ExplorerFileActions          Actions => actions ??= new ExplorerFileActions(state, MoveTo, new ExplorerFileActions.Settings
+    public ExplorerFileActions          Actions => actions ??= new ExplorerFileActions(state, new ExplorerFileActions.Settings
     {
         explorerWindow         = explorerWindow,
         worldFilePrefab        = worldFilePrefab,
         defaultWorldObjectData = defaultWorldObjectData,
         pickupFolderId         = pickupFolderId,
-        uacDialogPrefab        = uacDialogPrefab,
-        zipExtractDialogPrefab = zipExtractDialogPrefab,
-        recoveryFolder         = recoveryFolder,
         fallbackParent         = transform,
     });
-
-    public event System.Action<string>  MoveRejectedByCapacity;
 
     private void Start()
     {
@@ -252,12 +238,6 @@ using System.Collections.Generic;
 
         bool moved = service.Move(nodeId, folderId);
 
-        if (!moved && service.IsFull(folderId) &&
-            service.TryGetNode(nodeId, out var node) && node.ParentId != folderId)
-        {
-            MoveRejectedByCapacity?.Invoke(folderId);
-        }
-
         if (!moved) Actions.ExplainRejectedMove(nodeId, folderId);
 
         return moved;
@@ -270,6 +250,12 @@ using System.Collections.Generic;
 
     private void LateUpdate()
     {
+        if (service != null && explorerWindow != null && explorerWindow.gameObject.activeInHierarchy)
+        {
+            state.ClearPickupNotice();
+            state.MarkFolderSeen(currentFolderId);
+        }
+
         if (service == null || !refreshRequested || IsDragging)
         {
             return;
@@ -288,11 +274,6 @@ using System.Collections.Generic;
 
     public bool IsOutsideWindow(Vector2 screenPosition, Camera eventCamera) => Actions.IsOutsideWindow(screenPosition, eventCamera);
     public bool DropToWorld(string fileId)                                => Actions.DropToWorld(fileId);
-    public bool AddToZip(string fileId, string zipId)                      => Actions.AddToZip(fileId, zipId);
-    public bool Unlock(string fileId, string keyFileId)                    => Actions.Unlock(fileId, keyFileId);
-    public bool SendToRecovery(string fileId)                              => Actions.SendToRecovery(fileId);
-    public bool TryExecute(string fileId)                                  => Actions.TryExecute(fileId);
-    public bool OpenExtractDialog(string zipId)                            => Actions.OpenExtractDialog(zipId);
 
     public void ShowContextMenu(string fileId, Vector2 screenPosition)
     {
@@ -303,11 +284,6 @@ using System.Collections.Generic;
 
         if (contextMenu == null) contextMenu = Instantiate(contextMenuPrefab, Actions.DialogParent);
         contextMenu.Show(screenPosition, options);
-    }
-
-    private void OnDisable()
-    {
-        actions?.CloseDialogs();
     }
 
     #endregion
@@ -336,9 +312,13 @@ using System.Collections.Generic;
             id = node.ParentId;
         }
 
-        chain.Add((FileSystemService.RootId, "Users"));
-        chain.Add((showDriveRoot ? DriveFolderId : FileSystemService.RootId, "C"));
-        if (showDriveRoot) chain.Add((PcFolderId, pcLabel));
+        if (showDriveRoot)
+        {
+            chain.Add((FileSystemService.RootId, "Users"));
+            chain.Add((DriveFolderId, "C"));
+            chain.Add((PcFolderId, pcLabel));
+        }
+
         chain.Reverse();
         return chain;
     }
@@ -361,13 +341,6 @@ using System.Collections.Generic;
 
         folderItems.Clear();
 
-        if (driveElement != null)
-        {
-            driveElement.gameObject.SetActive(false);
-            Destroy(driveElement.gameObject);
-            driveElement = null;
-        }
-
         if (breadcrumb != null)
         {
             breadcrumb.SetPath(GetBreadcrumb(currentFolderId));
@@ -382,13 +355,6 @@ using System.Collections.Generic;
             bool atPc = IsPc(currentFolderId);
             parentButton.interactable = !atPc;
             currentFolderDropTarget.enabled = false;
-
-            if (atPc && driveElementPrefab != null)
-            {
-                driveElement = Instantiate(driveElementPrefab, content);
-                driveElement.Bind(this, DriveFolderId, driveIcon);
-                return;
-            }
 
             var child = Instantiate(childFolderPrefab != null ? childFolderPrefab : folderPrefab, content);
             if (atPc) child.BindVirtual(this, DriveFolderId, "C", driveIcon);

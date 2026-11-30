@@ -17,8 +17,8 @@ namespace sung_wook.Scene
         private Sprite[]         loadingSprites;
         [SerializeField]
         private Slider           loadingProgress;
-        [SerializeField]
-        private TextMeshProUGUI  textProgress;
+        //[SerializeField]
+        //private TextMeshProUGUI  textProgress;
 
         private WaitForSeconds   waitChangeDelay;
 
@@ -59,7 +59,7 @@ namespace sung_wook.Scene
             {
                 percent += Time.deltaTime / loadingTime;
                 loadingProgress.value = percent;
-                textProgress.text = $"{Mathf.RoundToInt(percent * 100)}%";
+                //textProgress.text = $"{Mathf.RoundToInt(percent * 100)}%";
                 
                 yield return null;
             }

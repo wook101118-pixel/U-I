@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 public class FileActivationEvaluator
@@ -7,26 +6,19 @@ public class FileActivationEvaluator
 
     private readonly IReadOnlyDictionary<string, FileDefineSO>   fileDefinitions;
     private readonly IReadOnlyDictionary<string, FolderDefineSO> folderDefinitions;
-    private readonly Func<string, bool>                          isUsable;
 
     public FileActivationEvaluator(FileSystemService service, IReadOnlyDictionary<string, FileDefineSO> fileDefinitions,
-        IReadOnlyDictionary<string, FolderDefineSO> folderDefinitions, Func<string, bool> isUsable = null)
+        IReadOnlyDictionary<string, FolderDefineSO> folderDefinitions)
     {
         this.service           = service;
         this.fileDefinitions   = fileDefinitions;
         this.folderDefinitions = folderDefinitions;
-        this.isUsable          = isUsable;
     }
 
     public bool Evaluate(string fileInstanceId)
     {
         if (!service.TryGetNode(fileInstanceId, out FileNode file) || file.IsFolder ||
             !fileDefinitions.TryGetValue(fileInstanceId, out FileDefineSO definition) || definition == null)
-        {
-            return false;
-        }
-
-        if (isUsable != null && !isUsable(fileInstanceId))
         {
             return false;
         }

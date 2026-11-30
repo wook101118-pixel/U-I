@@ -9,8 +9,12 @@ public class PoolManager : MonoSingleton<PoolManager>
     
     public Dictionary<string, Pool> poolDictionary = new Dictionary<string, Pool>();
 
+    protected override bool Persistent => false;
+
     protected override void Awake()
     {
+        base.Awake();
+        
         foreach (var poolItem in poolListSO.poolList)
         {
             CreatePool(poolItem.prefab, poolItem.count);

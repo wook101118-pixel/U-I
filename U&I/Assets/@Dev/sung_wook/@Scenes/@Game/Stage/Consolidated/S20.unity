@@ -2241,6 +2241,8 @@ Tilemap:
     m_Data: {fileID: -4936297309007981864, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -3807986167813162767, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 90
     m_Data:
@@ -13063,9 +13065,37 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5589886737732367809, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589886737732367809, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589886737732367809, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589886737732367809, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589886737732367809, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589886737732367809, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7778675857403612541, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
       propertyPath: m_Name
       value: PlayerHUD_Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7778675857403612541, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8805453346596822007, guid: 578e286609a8f8447a43a514552ac2c7, type: 3}
       propertyPath: m_AnchorMax.y

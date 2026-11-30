@@ -15,6 +15,7 @@ public class WorldSlot : MonoBehaviour
     [SerializeField] private string          slotFolderId;
     [SerializeField] private SlotEntry[]     entries = Array.Empty<SlotEntry>();
     [SerializeField] private LayerMask       blockingLayers = ~0;
+    [SerializeField] private bool            showPreview = true;
 
     [Header("Mirror Slot")]
     [SerializeField] private WorldSlot mirrorOf;
@@ -57,7 +58,7 @@ public class WorldSlot : MonoBehaviour
             return;
         }
 
-        BuildMirrorEntries();
+        foreach (var slot in Slots) slot.BuildMirrorEntries();
 
         _service        = state.Service;
         _parentFolderId = folder.ParentId;
@@ -72,6 +73,8 @@ public class WorldSlot : MonoBehaviour
         for (int i = 0; i < entries.Length; i++)
         {
             if (entries[i].result == null) continue;
+
+            entries[i].result.PreviewWhenDemolished = showPreview;
 
             _lastContains[i] = ContainsFile(entries[i].file);
             entries[i].result.SetBuilt(_lastContains[i]);
@@ -108,7 +111,7 @@ public class WorldSlot : MonoBehaviour
     {
         foreach (var node in _service.GetChildren(slotFolderId))
         {
-            if (!node.IsFolder && state.IsUsable(node.Id) && FileDefineSO.IsSameKind(GetDefine(node.Id), file)) return true;
+            if (!node.IsFolder && FileDefineSO.IsSameKind(GetDefine(node.Id), file)) return true;
         }
         return false;
     }
@@ -151,8 +154,6 @@ public class WorldSlot : MonoBehaviour
     private bool CanEnterSlot(FileNode file, string targetFolderId)
     {
         if (targetFolderId != slotFolderId) return true;
-
-        if (state.IsCorrupted(file.Id)) return false;
 
         if (!TryGetEntry(GetDefine(file.Id), out var entry))
         {
@@ -205,6 +206,11 @@ public class WorldSlot : MonoBehaviour
     public bool Accepts(FileDefineSO file)
     {
         return TryGetEntry(file, out _);
+    }
+
+    public bool IsPlaceBlocked(FileDefineSO file)
+    {
+        return TryGetEntry(file, out var entry) && IsBlocked(entry);
     }
 
     public IEnumerable<FileDefineSO> AcceptedFiles

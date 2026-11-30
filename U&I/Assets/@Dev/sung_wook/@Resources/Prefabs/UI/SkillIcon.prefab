@@ -149,8 +149,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -304,11 +304,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89748d4d8f98913418d1400241edcd91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skill
+  skillType: 0
   skillName: 
   maxCooldownTime: 0
   textSkillData: {fileID: 0}
   textCooldownTime: {fileID: 667561041922652901}
   imageCooldownTime: {fileID: 1520712170632945445}
+  textCharges: {fileID: 0}
 --- !u!225 &4417305520983361207
 CanvasGroup:
   m_ObjectHideFlags: 0
