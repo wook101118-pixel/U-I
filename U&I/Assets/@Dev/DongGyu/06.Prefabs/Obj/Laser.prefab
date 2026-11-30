@@ -104,7 +104,7 @@ Animator:
   m_GameObject: {fileID: 6595162366878325661}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 4652309624273629082, guid: c69a9101a6d24ba478590e21ff33ba50, type: 3}
+  m_Controller: {fileID: 9100000, guid: 5c6ff06ab8d84acb9b93c1d596aec7a3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -171,6 +171,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6595162366878325661}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 295e3276eccbaa048988a0bcf6f63a44, type: 3}
+  m_Script: {fileID: 11500000, guid: 5d3b8f0e2c7a4b61a9e4f1c08d72b6a3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Sdg_Laser
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.KillZone
+  passWhileDashing: 1

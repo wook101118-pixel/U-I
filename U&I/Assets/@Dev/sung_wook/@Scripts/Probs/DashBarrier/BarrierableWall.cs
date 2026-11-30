@@ -1,55 +1,59 @@
 ﻿using sung_wook;
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(Collider2D))]
 public class BarrierableWall : MonoBehaviour, IDashBarrierable
 {
-    private BoxCollider2D triggerCollider2D;
-    private Player        player;
+    private Collider2D wallCollider;
+    private Player     player;
+    private Collider2D playerCollider;
+    private bool       passable;
 
     private void Awake()
     {
-        triggerCollider2D = GetComponent<BoxCollider2D>();
+        wallCollider = GetComponent<Collider2D>();
+    }
 
-        if (triggerCollider2D.isTrigger == false)
+    private void Start()
+    {
+        player = FindFirstObjectByType<Player>();
+
+        if (player == null || !player.TryGetComponent(out playerCollider))
         {
-            triggerCollider2D.isTrigger = true;
+            enabled = false;
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void FixedUpdate()
     {
-        if (collision.TryGetComponent(out Player player))
-        {
-            this.player = player;
-        }
+        bool inside = wallCollider.bounds.Intersects(playerCollider.bounds);
+
+        if (player.Dash.isDashing || (passable && inside)) Passable();
+        else                                              Impassable();
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
+    private void OnDisable()
     {
-        if (player != null && player.Dash.isDashing)
-        {
-            Passable();
-        }
-        else
-        {
-            Impassable();
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        this.player = null;
         Impassable();
-    }
-
-    public void Impassable()
-    {
-        
     }
 
     public void Passable()
     {
-        
+        if (passable) return;
+
+        passable = true;
+        Physics2D.IgnoreCollision(playerCollider, wallCollider, true);
+    }
+
+    public void Impassable()
+    {
+        if (!passable) return;
+
+        passable = false;
+
+        if (playerCollider != null && wallCollider != null)
+        {
+            Physics2D.IgnoreCollision(playerCollider, wallCollider, false);
+        }
     }
 }

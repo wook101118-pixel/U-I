@@ -44,7 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a9f48a8b9ac3f4469c99401c93d5281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Portal
-  GlassEffect: {fileID: 1325248612316083853, guid: 06aade7f67095044087b131e3d91d2c5, type: 3}
+  GlassEffect: {fileID: 3722046077083737049, guid: a9f366dda7d5bf748a3a5a3d44c79a45, type: 3}
   portal: {fileID: 8810456813831739511, guid: 498d47dbb933da442b134b88f4da2866, type: 3}
   Max: {x: 1, y: 1}
   Boom: {fileID: 1527230419552271451, guid: a731e8bd6031f8c448ebf54f52a6152d, type: 3}
+  Crack: {fileID: -7820981371749018210, guid: ba0d5b37d12735d43b78c56131c538de, type: 3}
