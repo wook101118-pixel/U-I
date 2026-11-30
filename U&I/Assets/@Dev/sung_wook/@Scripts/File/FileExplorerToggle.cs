@@ -51,6 +51,7 @@ public class FileExplorerToggle : MonoBehaviour
         inputReader     = player.GetComponent<PlayerInputReader>();
         playerAnimation = player.GetComponentInChildren<PlayerAnimation>();
         inputReader.OnExplorerKeyPressed += HandleExplorerKey;
+        player.Died += HandlePlayerDied;
     }
 
     private void OnDestroy()
@@ -59,6 +60,16 @@ public class FileExplorerToggle : MonoBehaviour
         {
             inputReader.OnExplorerKeyPressed -= HandleExplorerKey;
         }
+
+        if (player != null)
+        {
+            player.Died -= HandlePlayerDied;
+        }
+    }
+
+    private void HandlePlayerDied()
+    {
+        Block(true);
     }
 
     private void HandleExplorerKey()

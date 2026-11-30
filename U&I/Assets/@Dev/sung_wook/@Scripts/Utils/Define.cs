@@ -26,7 +26,8 @@ public static class Define
     public enum SceneNames
     {
         Intro,
-        Level_01
+        Level_01,
+        GameStage_01
     }
 
     #endregion

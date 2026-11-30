@@ -6,7 +6,7 @@ namespace sung_wook.Scene
     {
         public void GameStartEvent()
         {
-            SceneLoadManager.Instance.LoadScene(Define.SceneNames.Level_01);
+            SceneLoadManager.Instance.LoadScene(Define.SceneNames.GameStage_01);
         }
 
         public void GameExitEvent()

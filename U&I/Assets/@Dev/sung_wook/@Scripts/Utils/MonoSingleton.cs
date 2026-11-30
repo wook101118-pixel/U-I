@@ -24,11 +24,15 @@ namespace sung_wook.Utils
              }
          }
 
+         protected virtual bool Persistent => true;
+
          protected virtual void Awake()
          {
             if (_instance == null)
             {
                 _instance = this as T;
+
+                if (!Persistent) return;
 
                 if (transform.parent != null)
                 {

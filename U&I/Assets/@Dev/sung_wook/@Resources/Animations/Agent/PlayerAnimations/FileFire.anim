@@ -21,25 +21,25 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -7126501418438413319, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -6133227973131973580, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.1
-      value: {fileID: -8346030177405395576, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: 4186482596141424358, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.2
-      value: {fileID: -4555926049354659974, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -158966004978368066, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.3
-      value: {fileID: -4120941512395891622, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: 6456506359227451228, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.4
-      value: {fileID: -4872222852931899885, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -2657119839934521251, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.5
-      value: {fileID: 5068915566454622288, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -6622554690870026618, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.6
-      value: {fileID: 8022896285011898936, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -1718221407135840297, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.7
-      value: {fileID: 1774405862646270187, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -9043139994383585376, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.8
-      value: {fileID: 3380500683839671481, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -8534038127966770131, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     - time: 0.89
-      value: {fileID: 3380500683839671481, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+      value: {fileID: -8534038127966770131, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
     attribute: m_Sprite
     path:
     classID: 212
@@ -62,16 +62,16 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -7126501418438413319, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: -8346030177405395576, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: -4555926049354659974, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: -4120941512395891622, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: -4872222852931899885, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: 5068915566454622288, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: 8022896285011898936, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: 1774405862646270187, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: 3380500683839671481, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
-    - {fileID: 3380500683839671481, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+    - {fileID: -6133227973131973580, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: 4186482596141424358, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -158966004978368066, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: 6456506359227451228, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -2657119839934521251, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -6622554690870026618, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -1718221407135840297, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -9043139994383585376, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -8534038127966770131, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
+    - {fileID: -8534038127966770131, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

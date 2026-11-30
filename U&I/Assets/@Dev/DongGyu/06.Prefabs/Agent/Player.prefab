@@ -133,7 +133,7 @@ SpriteRenderer:
   m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1538349746579932738, guid: 9fef36ea58c6097459bc6f0ea1f631d8, type: 3}
+  m_Sprite: {fileID: 2417991740651289522, guid: 6acb659d19a09484784e00242a8fbe07, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -205,6 +205,12 @@ MonoBehaviour:
     openRun:
       hash: {fileID: 11400000, guid: ad70aa5c414f4e82a7fa32de240c82d0, type: 2}
       clip: {fileID: 7400000, guid: 1451b00683b24b18bab22b24061c9231, type: 2}
+    openJumpUp:
+      hash: {fileID: 11400000, guid: 1e896a6f1b3541ecb93858320cb329b9, type: 2}
+      clip: {fileID: 7400000, guid: 8afca868e57d4a3e82a1c31633abb95c, type: 2}
+    openJumpDown:
+      hash: {fileID: 11400000, guid: 725081884f354fe7b143b27495e07e69, type: 2}
+      clip: {fileID: 7400000, guid: e6dc60b211964f778a7194963d29329e, type: 2}
     fileFire:
       hash: {fileID: 11400000, guid: b51b8d8805e64d69a8104daa574c7853, type: 2}
       clip: {fileID: 7400000, guid: 8e4df8bf45f84d2497df9c33814294eb, type: 2}

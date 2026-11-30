@@ -9,8 +9,15 @@ public class StageController : MonoBehaviour
     private string          nextScenePath;
     [SerializeField]
     private PortalSuction   portal;
+    [SerializeField]
+    private float           restartHoldTime = 1f;
 
+    private Player          player;
     private bool            isLoading;
+    private float           restartHeld;
+
+    public bool             CanRestart      => !isLoading;
+    public float            RestartProgress => restartHoldTime > 0f ? Mathf.Clamp01(restartHeld / restartHoldTime) : 0f;
 
     private void Start()
     {
@@ -23,6 +30,13 @@ public class StageController : MonoBehaviour
         {
             portal.OnAbsorbed.AddListener(LoadNextStage);
         }
+
+        player = FindFirstObjectByType<Player>();
+
+        if (player != null)
+        {
+            player.DeathFinished += Restart;
+        }
     }
 
     private void OnDestroy()
@@ -31,11 +45,21 @@ public class StageController : MonoBehaviour
         {
             portal.OnAbsorbed.RemoveListener(LoadNextStage);
         }
+
+        if (player != null)
+        {
+            player.DeathFinished -= Restart;
+        }
     }
 
     private void Update()
     {
-        if (!isLoading && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+        if (isLoading) return;
+
+        bool held = Keyboard.current != null && Keyboard.current.rKey.isPressed;
+        restartHeld = held ? restartHeld + Time.unscaledDeltaTime : 0f;
+
+        if (held && restartHeld >= restartHoldTime)
         {
             Restart();
         }

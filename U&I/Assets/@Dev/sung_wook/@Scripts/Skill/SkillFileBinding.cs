@@ -120,7 +120,7 @@ public class SkillFileBinding : MonoBehaviour
 
         foreach (var node in service.GetChildren(skillFolderId))
         {
-            if (node.IsFolder || !state.IsUsable(node.Id)) continue;
+            if (node.IsFolder) continue;
             if (state.FileDefines.TryGetValue(node.Id, out var define) && FileDefineSO.IsSameKind(define, file)) return true;
         }
 

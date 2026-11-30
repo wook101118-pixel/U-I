@@ -10,9 +10,6 @@ public class FileDefineSO : ScriptableObject
     public Sprite               fileIcon;
     public GameObject           referencePrefab;
     public FileObjectDataSO     worldObjectData;
-    public bool                 executable;
-    public bool                 isZip;
-    public int                  zipCapacity = 3;
 
     [Header("Activation Rules")] 
     public Define.FolderType[]  activeFolderTypes = Array.Empty<Define.FolderType>();
