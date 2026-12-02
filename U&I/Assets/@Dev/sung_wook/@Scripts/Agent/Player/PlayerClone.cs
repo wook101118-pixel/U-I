@@ -10,8 +10,6 @@ namespace sung_wook
 
         private Player         owner;
         private SpriteRenderer sprite;
-        private Collider2D     body;
-        private float          gravitySign = 1f;
 
         public override bool CanControl => owner.CanControl;
 
@@ -22,7 +20,6 @@ namespace sung_wook
             owner       = FindFirstObjectByType<Player>();
             InputReader = owner.InputReader;
             sprite      = Renderer.GetComponent<SpriteRenderer>();
-            body        = GetComponent<Collider2D>();
 
             Dash.CopyStats(owner.Dash);
             EffectAnimation.CopyAnimators(owner.EffectAnimation);
@@ -37,32 +34,11 @@ namespace sung_wook
             }
         }
 
-        protected override void Update()
-        {
-            base.Update();
-
-            if (Movement.GravitySign != gravitySign) FlipBody();
-        }
-
         private void LateUpdate()
         {
             Color c = color;
             c.a += Mathf.Sin(Time.time * pulseSpeed) * pulseAmount;
             sprite.color = c;
-        }
-
-        private void FlipBody()
-        {
-            gravitySign = Movement.GravitySign;
-
-            float   centerY  = body.bounds.center.y;
-            Vector3 scale    = transform.localScale;
-            Vector3 position = transform.position;
-
-            transform.localScale = new Vector3(scale.x, -scale.y, scale.z);
-            transform.position   = new Vector3(position.x, 2f * centerY - position.y, position.z);
-
-            Movement.ResetAfterTeleport();
         }
     }
 }

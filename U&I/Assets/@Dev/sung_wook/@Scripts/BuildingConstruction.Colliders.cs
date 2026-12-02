@@ -9,10 +9,10 @@ public partial class BuildingConstruction
 
     private class TileColliderState
     {
-        public Tilemap                                  Tilemap;
+        public Tilemap                                            Tilemap;
         public readonly Dictionary<Vector3Int, Tile.ColliderType> Original = new();
-        public readonly HashSet<Vector3Int>             Solid    = new();
-        public bool                                     PerTileUnsupported;
+        public readonly HashSet<Vector3Int>                       Solid    = new();
+        public bool                                               PerTileUnsupported;
     }
 
     private class BoxColliderState

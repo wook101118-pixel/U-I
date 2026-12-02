@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace sung_wook
 {
@@ -12,8 +13,8 @@ namespace sung_wook
         public PlayerCopy                Copy            { get; private set; }
         public bool                      IsDead          { get; private set; }
 
-        public event System.Action       Died;
-        public event System.Action       DeathFinished;
+        public event Action              Died;
+        public event Action              DeathFinished;
 
         public override bool             CanControl => canControl && !IsDead;
 
@@ -35,8 +36,8 @@ namespace sung_wook
 
             InputReader = GetComponent<PlayerInputReader>();
             Interaction = GetComponent<AgentInteraction>();
-            Gravity = GetComponentInChildren<PlayerGravity>();
-            Copy = GetComponentInChildren<PlayerCopy>();
+            Gravity     = GetComponentInChildren<PlayerGravity>();
+            Copy        = GetComponentInChildren<PlayerCopy>();
 
             cameraFollowObject = followObject.GetComponent<CameraFollowObject>();
 

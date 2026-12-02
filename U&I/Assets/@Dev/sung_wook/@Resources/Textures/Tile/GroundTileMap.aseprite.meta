@@ -1157,27 +1157,6 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
-  - name: GreenGroundTIles_1
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 100
-      y: 101
-      width: 16
-      height: 16
-    spriteID: 7a59d686c7a8a3f43bd1a3e9d595f017
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
   - name: HalfYellowGroundTIles_00
     originalName: 
     pivot: {x: 0.5, y: 0}
@@ -1523,7 +1502,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 100
-      y: 100
+      y: 101
       width: 16
       height: 16
     spriteID: f42dae8f6fd153c41bebe40ffb69328a
@@ -2388,6 +2367,69 @@ ScriptedImporter:
       width: 16
       height: 16
     spriteID: c211ea53b71cbdf4193949bae9267389
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: GroundTileMap_24
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 228
+      y: 197
+      width: 16
+      height: 16
+    spriteID: 2acf1f055d7927e468ee3e1f365ae48d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: GroundTileMap_25
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 244
+      y: 197
+      width: 16
+      height: 16
+    spriteID: dc872533b4cd7704fbe5a37ac7196180
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: GroundTileMap_26
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 276
+      y: 213
+      width: 16
+      height: 16
+    spriteID: f54d79c0a14e7a74a8ced4aebadc300a
     spriteBone: []
     spriteOutline: []
     vertices: []

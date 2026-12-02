@@ -15,7 +15,7 @@ MonoBehaviour:
   defineID: box
   fileName: Box.world
   fileType: 0
-  fileIcon: {fileID: 6669236607175515485, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
+  fileIcon: {fileID: 3655761676939427498, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
   referencePrefab: {fileID: 0}
   worldObjectData: {fileID: 11400000, guid: 35a538bf981c4ee7abb7de66309ff638, type: 2}
   executable: 0

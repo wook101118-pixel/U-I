@@ -16,6 +16,9 @@ MonoBehaviour:
   - instanceID: skill_dash
     defineSO: {fileID: 11400000, guid: 032f4ae97a314f11a207a53b051ba39b, type: 2}
     parentFolderID: Skill
+  - instanceID: skill_gravity
+    defineSO: {fileID: 11400000, guid: f98a5956b71042ee9adda91728fa9ad1, type: 2}
+    parentFolderID: Skill
   folderDefines:
   - instanceID: World
     defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}

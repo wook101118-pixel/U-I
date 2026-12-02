@@ -4,7 +4,7 @@ namespace sung_wook
 {
     public class PlayerAfterimageEmitter : MonoBehaviour
     {
-        [SerializeField] private Sprite[] afterimageSprites = new Sprite[7];
+        [SerializeField] private Sprite[] afterimageSprites;
         [SerializeField] private Transform sourceTransform;
         [SerializeField] private AbstractAgentDash dashAgent;
         [SerializeField] private float interval = 0.03f;
