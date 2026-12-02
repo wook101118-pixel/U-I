@@ -43,8 +43,17 @@ namespace sung_wook
         {
             if (!CanUse) return false;
 
-            clone = Instantiate(clonePrefab, player.transform.position, player.transform.rotation);
+            clone = Instantiate(clonePrefab, GetSpawnPosition(), player.transform.rotation);
             return true;
+        }
+
+        private Vector3 GetSpawnPosition()
+        {
+            Vector3 position = player.transform.position;
+            if (player.Movement.GravitySign > 0f) return position;
+
+            float centerY = player.GetComponent<Collider2D>().bounds.center.y;
+            return new Vector3(position.x, 2f * centerY - position.y, position.z);
         }
 
         public void RemoveClone()

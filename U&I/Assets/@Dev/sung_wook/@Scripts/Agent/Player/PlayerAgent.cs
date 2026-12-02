@@ -24,6 +24,8 @@ namespace sung_wook
         private bool                     jumpReleaseRequested;
         private bool                     dashRequested;
         private Coroutine                blinkRoutine;
+        private Collider2D               body;
+        private float                    gravitySign = 1f;
 
         protected CameraFollowObject     cameraFollowObject;
 
@@ -34,6 +36,7 @@ namespace sung_wook
             base.Awake();
 
             EffectAnimation = GetComponentInChildren<PlayerJumpEffectAnimation>();
+            body            = GetComponent<Collider2D>();
 
             gameObject.AddComponent<WeightSource>().Weight = weight;
         }
@@ -58,6 +61,8 @@ namespace sung_wook
         protected override void Update()
         {
             base.Update();
+
+            if (Movement.GravitySign != gravitySign) FlipBody();
 
             SetEffect();
 
@@ -92,6 +97,20 @@ namespace sung_wook
             Effect.OnFootStepEffect(false);
 
             base.OnDisable();
+        }
+
+        private void FlipBody()
+        {
+            gravitySign = Movement.GravitySign;
+
+            float   centerY  = body.bounds.center.y;
+            Vector3 scale    = transform.localScale;
+            Vector3 position = transform.position;
+
+            transform.localScale = new Vector3(scale.x, -scale.y, scale.z);
+            transform.position   = new Vector3(position.x, 2f * centerY - position.y, position.z);
+
+            Movement.ResetAfterTeleport();
         }
 
         private void HandlerOnLading()

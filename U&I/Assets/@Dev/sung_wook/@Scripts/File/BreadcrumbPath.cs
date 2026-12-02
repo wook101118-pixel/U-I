@@ -13,7 +13,10 @@ public class BreadcrumbPath : MonoBehaviour
     {
         foreach (var s in _spawned)
         {
-            if (s != null) Destroy(s.gameObject);
+            if (s != null)
+            {
+                Destroy(s.gameObject);
+            }
         }
         _spawned.Clear();
 

@@ -88,11 +88,6 @@ namespace sung_wook
 
         private void Update()
         {
-            if (OpenPlayed)
-            {
-                print("열리고 있음");
-            }
-            
             if (_animator == null || !_animator.isActiveAndEnabled) return;
 
             NotifyLinkerFinished();
