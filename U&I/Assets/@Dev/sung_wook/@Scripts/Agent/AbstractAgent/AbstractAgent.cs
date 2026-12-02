@@ -19,19 +19,10 @@ namespace sung_wook
             Dash       = GetComponentInChildren<AbstractAgentDash>();
         }
 
-        protected virtual void OnEnable()
-        {
+        protected virtual void OnEnable()  {}
 
-        }
+        protected virtual void Update()    {}
 
-        protected virtual void Update()
-        {
-
-        }
-
-        protected virtual void OnDisable()
-        {
-
-        }
+        protected virtual void OnDisable() {}
     }
 }

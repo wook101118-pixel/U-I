@@ -33,6 +33,9 @@ public partial class BuildingConstruction : MonoBehaviour
     [SerializeField] private bool skipFirstAnimation       = true;
     [SerializeField] private bool deactivateWhenDemolished = true;
 
+    [Header("Preview")]
+    [SerializeField] private float previewAlpha = 0.4f;
+
     [Header("Targets")]
     [SerializeField] private Renderer[]   targetRenderers;
     [SerializeField] private Collider2D[] targetColliders;
@@ -55,6 +58,8 @@ public partial class BuildingConstruction : MonoBehaviour
     public bool  IsAnimating => _routine != null;
     public float Progress    => _progress;
 
+    public bool  PreviewWhenDemolished { get; set; }
+
     private Material     _runtimeMaterial;
     private Material[][] _originalMaterials;
     private Coroutine    _routine;
@@ -62,6 +67,13 @@ public partial class BuildingConstruction : MonoBehaviour
     private bool         _targetBuilt;
     private bool         _initialized;
     private bool         _hasReceivedState;
+
+    private Rigidbody2D[] _bodies;
+    private Vector3       _homePosition;
+    private Quaternion    _homeRotation;
+
+    private Color[] _previewColors;
+    private bool    _previewShown;
 
     private GameObject               _frontEffect;
     private IConstructionFrontEffect _frontEffectHandler;
@@ -169,6 +181,7 @@ public partial class BuildingConstruction : MonoBehaviour
 
         _targetBuilt = true;
         gameObject.SetActive(true);
+        HidePreview();
 
         if (!CanAnimate())
         {
@@ -194,6 +207,7 @@ public partial class BuildingConstruction : MonoBehaviour
         if (!_targetBuilt) return;
 
         _targetBuilt = false;
+        SetBodiesSimulated(false);
 
         if (!progressiveColliders) SetCollidersEnabled(false);
 
@@ -257,6 +271,11 @@ public partial class BuildingConstruction : MonoBehaviour
         {
             targetColliders = GetComponentsInChildren<Collider2D>(true);
         }
+
+        _bodies        = GetComponentsInChildren<Rigidbody2D>(true);
+        _homePosition  = transform.localPosition;
+        _homeRotation  = transform.localRotation;
+        _previewColors = new Color[targetRenderers.Length];
 
         _originalMaterials = new Material[targetRenderers.Length][];
         for (int i = 0; i < targetRenderers.Length; i++)
@@ -374,6 +393,7 @@ public partial class BuildingConstruction : MonoBehaviour
     private void FinishBuild()
     {
         RestoreOriginalMaterials();
+        HidePreview();
         SetRenderersEnabled(true);
 
         if (IsOccupiedByBlocker() && isActiveAndEnabled)
@@ -408,7 +428,14 @@ public partial class BuildingConstruction : MonoBehaviour
 
     private void FinishDemolish()
     {
-        if (deactivateWhenDemolished)
+        ReturnHome();
+
+        if (PreviewWhenDemolished)
+        {
+            RestoreOriginalMaterials();
+            ShowPreview();
+        }
+        else if (deactivateWhenDemolished)
         {
             RestoreOriginalMaterials();
             gameObject.SetActive(false);
@@ -525,6 +552,77 @@ public partial class BuildingConstruction : MonoBehaviour
         {
             if (c != null) c.enabled = isEnabled;
         }
+
+        SetBodiesSimulated(isEnabled);
+    }
+
+    private void SetBodiesSimulated(bool simulated)
+    {
+        foreach (var body in _bodies)
+        {
+            if (body != null && body.bodyType == RigidbodyType2D.Dynamic) body.simulated = simulated;
+        }
+    }
+
+    private void ReturnHome()
+    {
+        bool hasDynamicBody = false;
+
+        foreach (var body in _bodies)
+        {
+            if (body == null || body.bodyType != RigidbodyType2D.Dynamic) continue;
+
+            body.linearVelocity  = Vector2.zero;
+            body.angularVelocity = 0f;
+            hasDynamicBody       = true;
+        }
+
+        if (hasDynamicBody) transform.SetLocalPositionAndRotation(_homePosition, _homeRotation);
+    }
+
+    private void ShowPreview()
+    {
+        gameObject.SetActive(true);
+        SetRenderersEnabled(true);
+
+        if (_previewShown) return;
+        _previewShown = true;
+
+        for (int i = 0; i < targetRenderers.Length; i++)
+        {
+            if (targetRenderers[i] == null) continue;
+
+            _previewColors[i] = GetColor(targetRenderers[i]);
+
+            var faded = _previewColors[i];
+            faded.a *= Mathf.Clamp01(previewAlpha);
+            SetColor(targetRenderers[i], faded);
+        }
+    }
+
+    private void HidePreview()
+    {
+        if (!_previewShown) return;
+        _previewShown = false;
+
+        for (int i = 0; i < targetRenderers.Length; i++)
+        {
+            if (targetRenderers[i] != null) SetColor(targetRenderers[i], _previewColors[i]);
+        }
+    }
+
+    private static Color GetColor(Renderer r)
+    {
+        if (r is SpriteRenderer sr) return sr.color;
+        if (r is TilemapRenderer && r.TryGetComponent(out Tilemap tilemap)) return tilemap.color;
+
+        return Color.white;
+    }
+
+    private static void SetColor(Renderer r, Color color)
+    {
+        if (r is SpriteRenderer sr) sr.color = color;
+        else if (r is TilemapRenderer && r.TryGetComponent(out Tilemap tilemap)) tilemap.color = color;
     }
 
     private void SetRenderersEnabled(bool isEnabled)

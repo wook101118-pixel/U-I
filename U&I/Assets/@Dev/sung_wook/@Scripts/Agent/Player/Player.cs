@@ -10,8 +10,12 @@ namespace sung_wook
         public Linker                    Linker          { get; private set; }
         public PlayerGravity             Gravity         { get; private set; }
         public PlayerCopy                Copy            { get; private set; }
+        public bool                      IsDead          { get; private set; }
 
-        public override bool             CanControl => canControl;
+        public event System.Action       Died;
+        public event System.Action       DeathFinished;
+
+        public override bool             CanControl => canControl && !IsDead;
 
         protected override bool          IsLinking => Linker != null && Linker.IsLinking;
 
@@ -121,6 +125,29 @@ namespace sung_wook
             {
                 Movement.StopImmediately(true, false);
             }
+        }
+
+        public void Die()
+        {
+            if (IsDead) return;
+
+            if (Linker != null) Linker.CancelMove();
+
+            IsDead = true;
+
+            SetControlEnabled(false, true);
+
+            Movement.Rigid2D.linearVelocity = Vector2.zero;
+            Movement.Rigid2D.simulated      = false;
+
+            if (Animation is PlayerAnimation playerAnimation) playerAnimation.SetDead(true);
+
+            Died?.Invoke();
+        }
+
+        public void FinishDeath()
+        {
+            if (IsDead) DeathFinished?.Invoke();
         }
 
         private void HandleLinkerKeyPressed()

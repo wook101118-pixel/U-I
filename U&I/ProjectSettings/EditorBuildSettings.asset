@@ -6,290 +6,53 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Intro.unity
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Intro.unity
     guid: 1d81cc3a1f5bf6745ab643dce0a8dcc3
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@@GameStage_00.unity
-    guid: 981e55110a60eb34cb4ef18d8ba8a86c
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Level_01.unity
+    guid: 753cf6973df182f4bb2accd21243ae2f
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_01.unity
-    guid: 46962fc8f5553ff4cb5fce348a92113e
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_01.unity
+    guid: dd5331b22f9631345bbb4725387f6770
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_02.unity
-    guid: 2a9e85ad752730449b68efc93b0d1ca6
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_02.unity
+    guid: 8460bb749e9b2af459b9a064b96f4263
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_03.unity
-    guid: 11c78e07e789c4949befb901692238a2
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_03.unity
+    guid: b48451c9b8ff5ea42a0cbc56f7cf82dc
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_04.unity
-    guid: 3530626948150624daf8c2f4583eed65
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_04.unity
+    guid: ace82c96229f8404a9a2ddedb5009c30
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_05.unity
-    guid: 8763665d71e409f4eb586d67dbe79121
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_05.unity
+    guid: 122b062d3d632df43a4e2c3db823d9af
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_06.unity
-    guid: 135e36fff651437489727579216fa2ba
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_06.unity
+    guid: cf4c5169cb73bb343b555576c3084b1a
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_07.unity
-    guid: acc1c0623702e9a42a5a0d7ec4348acf
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_07.unity
+    guid: 3c378347fd5a0d54db81cee6cb2dbfc5
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_08.unity
-    guid: c9edf0dd6ed82ac46a25e7b03de0bf83
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_08.unity
+    guid: 3a1b485b6e5b73a4e9e1eb5abe036c34
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_09.unity
-    guid: 7a29202d7556b9148807505f1f78cdc3
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_09.unity
+    guid: a5fe996e451f64643aca8034c4874758
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_10.unity
-    guid: d3d411a6755cba64381f0fbbfabfce7d
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_10.unity
+    guid: d157860e530753a4dad70121094e3e6d
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_11.unity
-    guid: 2d1be6ba4b1ef7a43a60fa7c7503498e
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_11.unity
+    guid: fe8a95ab964aae1448b71ed15419b282
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_12.unity
-    guid: f0cab90a8e1664642b6e1bd127b899a0
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_12.unity
+    guid: ee985c013ea5d9544a596e800adabf43
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_13.unity
-    guid: c621e479ba8cf3942b222c8cc08075f2
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_13.unity
+    guid: 6d4fc67037a794a4c9b8467f6fd14068
   - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_14.unity
-    guid: 8ab022c982482244a855f25761f8ab58
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_15.unity
-    guid: 7b02bf90daa254f438e247e9e1e3e8fc
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_16.unity
-    guid: abd824e7cd4a1384982f62b5b3a297bc
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_17.unity
-    guid: a05bbb853c2e99c42914030607161acb
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_18.unity
-    guid: ef6575d5237306c498ea9f8695c714f2
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_19.unity
-    guid: 09c360df266bb9647b624be0e3c241ad
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_20.unity
-    guid: 40ed0e50f8f459545ac4873b656f9991
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_21.unity
-    guid: 98dee5a9138825e4eaa96fdedf11c7a7
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_22.unity
-    guid: 002d4bdffc2bde2418722fd893d2504a
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_23.unity
-    guid: ab99415e7fad3384b9dbb69df5d17863
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_24.unity
-    guid: aeed7476aed5103438b04210c7149125
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_34.unity
-    guid: 302f8d57a648d6248be4df39ad8645b8
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_25.unity
-    guid: 9f745fca350e7524c97c4961846d5333
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_26.unity
-    guid: 8d9ee61b53ec4484eba773ed05d89149
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_27.unity
-    guid: ef38a63b03e24cd43ba443b59678b25c
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_28.unity
-    guid: bcc86be658eb82e489af874928933776
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_35.unity
-    guid: d102652648197854182f9539f9cda1ab
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_36.unity
-    guid: ca7190301529c064f9a59970793a1f94
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_37.unity
-    guid: 49d77a44bb0692047ba90543f5dd06d8
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_38.unity
-    guid: 4aeeb27ef1ab4df4e83a0fc5ff97ec6a
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_39.unity
-    guid: c09d841cb7972bf4393739f2706bb023
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_42.unity
-    guid: f8d65c8a54e0e0b43afc8928805922da
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_44.unity
-    guid: 6d0045ea8e6104f4f88275cc720516fa
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_29.unity
-    guid: bc4467b11cd65f6479b39ae6c0a764f4
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_30.unity
-    guid: 6e2c38b0a954fc04883321ae2acc719c
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_31.unity
-    guid: 090d6ce4f97a6a44d9643c74c8d8863d
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_32.unity
-    guid: 8ac8580a60743014bb40e124fbc0d73f
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_33.unity
-    guid: 3544dae072a675340ade0ec635e84e8c
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_40.unity
-    guid: 2945e9180c8c2ec428b1c9594833db52
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_41.unity
-    guid: c69eb29485c07bf4bb84d427c26c2b1b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_43.unity
-    guid: 301b796699d05804283a1fa17be8fbd7
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_45.unity
-    guid: a36580b5734b24743ac7ee9c0aefacbe
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_46.unity
-    guid: 8fff5803401145742bf8965f9af8013c
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_47.unity
-    guid: 00eec8a31b3dec04180b53fd6671646f
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_48.unity
-    guid: 7109a25eba7de0e4cba5b83a7d9a121b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_49.unity
-    guid: 1581c97422178c444adc2f7b772343b6
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_50.unity
-    guid: 0985b47b7303cc24692febaa74ffc7dc
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_51.unity
-    guid: 68e94b97d3ab3924ca73ba1e100bce15
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_52.unity
-    guid: 8867f3c06a14adc4386a954559fa5f26
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_53.unity
-    guid: 268aafcce264aac4babcd32413fdaa09
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_54.unity
-    guid: ef622c547ef3a0949b753a347002ea65
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_55.unity
-    guid: a788cebc3a0d09943a09d2bb64ecaf00
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_56.unity
-    guid: 22927bb5c154eb243b4390c18af1fef1
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_57.unity
-    guid: 9df64c6cda58a394dbe5c9b3bd97ba5b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_58.unity
-    guid: 01509c3529db15d40a04321288169a4b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_59.unity
-    guid: e5874c7d30edc84479221e876a46ce7b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_60.unity
-    guid: 26d87b515be91be4a9b8e7b427074159
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_61.unity
-    guid: 122b2b172948fde46ae46142708218b0
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_62.unity
-    guid: 67c85c9d5f3228c48849da20fa766246
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_63.unity
-    guid: 3a42767582d4b1147b4daa8abaf30b67
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_64.unity
-    guid: 6f83065665c002a4c8591788d62a6613
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_65.unity
-    guid: 98812256aae9d08489c3a4aa1c7eee57
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_66.unity
-    guid: 87255740e45acc94baad5f90aff240b9
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/@GameStage_67.unity
-    guid: 14f96ef5e71567741815a8952b986ba9
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_68.unity
-    guid: cf7630e2f833203418d9145fabe6dbf6
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_69.unity
-    guid: cfb434532a61dcb47879ecf5d2a5f9b6
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_70.unity
-    guid: 176855a9878c58c47880fe3ece360efc
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_71.unity
-    guid: fe891b47518ed9e42aac2f07382d6cdd
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/GameStage_72.unity
-    guid: 1ac2288f593da7c4e8c2dc47b0cd532a
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/WorldTheme/World_01.unity
-    guid: 258b6b653cf765e48beefcf623fe1d31
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S01.unity
-    guid: c9c6fc3d252240b793e8dc96a298cf6d
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S02.unity
-    guid: 0e022a00b37f4a7ba9a3746aed38cd9b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S03.unity
-    guid: fc4b93af01e24782aa4846d0263d2438
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S04.unity
-    guid: 56e57c16ea304ddc9ac83e7da7b03182
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S05.unity
-    guid: 233ae2c6250343ffa3c2351f2a2d6f9b
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S06.unity
-    guid: 9ff3e884f40d499fa0deeee6c0b5fbfb
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S07.unity
-    guid: 12daacc36f9b4e93aea8bde6ef6fb99a
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S08.unity
-    guid: 2e7cd2d905ba4af5a4187df675648089
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S09.unity
-    guid: adde1a69039a4625873956bf5babf57f
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S10.unity
-    guid: 6d1d65b02e1347efa24f5c9b60d021cd
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S11.unity
-    guid: a69ae3dc50c741c092401895e2f43dd6
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S12.unity
-    guid: 815f2c2ba1ef4543b69b83c7bffa08e7
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S13.unity
-    guid: 0c5c96bcfb6d40acb0c7bcd4c2ec61d6
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S14.unity
-    guid: 82a0e452270f4fdea294cecd2ba199ab
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S15.unity
-    guid: 2e33733142c94f8097d27797ea21ef57
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S16.unity
-    guid: 49b9b9d1f5ee424ab61582d3d7d31817
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S17.unity
-    guid: db5b215a59534645994d6f8ef316dc3c
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S18.unity
-    guid: 6c21c15a2673494d843e123fcb9a9315
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S19.unity
-    guid: c11767b2100441c6854bc9c0df7b8103
-  - enabled: 1
-    path: Assets/@Dev/sung_wook/@Scenes/@Game/Stage/Consolidated/S20.unity
-    guid: 5fcee1d170274a72b4af012daba359a5
+    path: Assets/@Dev/sung_wook/@Scenes/Development/Stage/GameStage_14.unity
+    guid: ef39366aff72e0c4eaa53d0153c22139
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

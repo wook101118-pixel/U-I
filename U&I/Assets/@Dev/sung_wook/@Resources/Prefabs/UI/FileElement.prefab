@@ -52,7 +52,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1521824929825352334}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -416,11 +416,6 @@ MonoBehaviour:
   fileNameText: {fileID: 5868591213747651161}
   fileKindText: {fileID: 7514667431380902028}
   fileIcon: {fileID: 7835924931799011399}
-  statusBadge: {fileID: 7828462705063936561}
-  lockBadge: {fileID: -5737085244040560411, guid: 499b58afe2b43864c9fd2ca12f8df62c, type: 3}
-  zipBadge: {fileID: 21300000, guid: 6d5cb97d6d0345e387984bc43113460f, type: 3}
-  exeBadge: {fileID: 21300000, guid: 60b2a08858f74ac69a86b3fb1a4f6ca8, type: 3}
-  corruptBadge: {fileID: 21300000, guid: 5968524941164e4cbcaf48f40e086581, type: 3}
 --- !u!1 &3891935473447798946
 GameObject:
   m_ObjectHideFlags: 0

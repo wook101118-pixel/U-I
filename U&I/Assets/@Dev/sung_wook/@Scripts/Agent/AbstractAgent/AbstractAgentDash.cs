@@ -3,20 +3,21 @@ using UnityEngine;
 
 public abstract class AbstractAgentDash : MonoBehaviour
 {
-    public bool                      isDashing      { get; protected set; } = false;
+    #region  Fields
+    public    bool                   isDashing       { get; protected set; } = false;
     [field: SerializeField]
-    public float                     dashingPower    { get; protected set;}  = 25f; 
+    public    float                  dashingPower    { get; protected set;}  = 25f; 
     [field: SerializeField]
-    public float                     dashingTime     { get; protected set;}  = 0.12f; 
+    public    float                  dashingTime     { get; protected set;}  = 0.5f; 
     [field: SerializeField]
-    public float                     dashingCooldown { get; protected set;}  = 0.2f;
+    public    float                  dashingCooldown { get; protected set;}  = 0.2f;
     [SerializeField] 
     protected float                  dashEndSlowdownTime                     = 0.04f; 
     [SerializeField]
     protected int                    maxDashCount                            = 3;
     
     protected int                    currentDashCount;
-    public int                       CurrentDashCount
+    public    int                    CurrentDashCount
     {
         get => currentDashCount;
         set
@@ -24,39 +25,43 @@ public abstract class AbstractAgentDash : MonoBehaviour
             currentDashCount = Mathf.Clamp(value, 0, maxDashCount);
         }
     }
-
-    // protected TrailRenderer          trailRenderer;
-    protected AbstractAgentMovement  agentMovement;
-    private Rigidbody2D              rigid2D;
-
-    private float                    cooldownRemaining;
-    public float                     CooldownRemaining => cooldownRemaining;
     
-    private float                    elapsed;
-    private float                    duration;
-    private float                    slowdownDuration;
+    protected AbstractAgentMovement  agentMovement;
+    private   Rigidbody2D            rigid2D;
 
-    private float                    dashSpeed;
-    private float                    slowdownStartSpeed;
+    private   float                  cooldownRemaining;
+    public    float                  CooldownRemaining => cooldownRemaining;
+    
+    private   float                  elapsed;
+    private   float                  duration;
+    private   float                  slowdownDuration;
 
-    private bool                     slowdownStarted;
-    private bool                     gravitySaved;
+    private   float                  dashSpeed;
+    private   float                  slowdownStartSpeed;
 
+    private   bool                   slowdownStarted;
+    private   bool                   gravitySaved;
+    #endregion
+
+    #region UNITY_EVENT_METHOD
     protected virtual void Awake()
     {
-        //trailRenderer = GetComponent<TrailRenderer>();
-        agentMovement = GetComponentInParent<AbstractAgentMovement>();
-        rigid2D       = GetComponentInParent<Rigidbody2D>();
-        
-        // trailRenderer.emitting = false;
-        //trailRenderer.Clear();
+        ConfigureComponent();
         SetMaxDashCount();
     }
-    
+
     protected virtual void OnDisable()
     {
         CancelDash();
     }
+    #endregion
+    
+    private void ConfigureComponent()
+    {
+        agentMovement = GetComponentInParent<AbstractAgentMovement>();
+        rigid2D       = GetComponentInParent<Rigidbody2D>();
+    }
+    
     public void StartDash()
     {
         if (isDashing || cooldownRemaining > 0f || CurrentDashCount <= 0)
@@ -64,7 +69,7 @@ public abstract class AbstractAgentDash : MonoBehaviour
             return;
         }
 
-        CurrentDashCount--;
+        --CurrentDashCount;
         
         elapsed = 0f;
         duration = Mathf.Max(Time.fixedDeltaTime, dashingTime);
@@ -78,24 +83,27 @@ public abstract class AbstractAgentDash : MonoBehaviour
         isDashing = true;
         rigid2D.gravityScale = 0f;
         rigid2D.linearVelocity = new Vector2(dashSpeed, 0f);
-        
-        // trailRenderer.Clear();
-        // trailRenderer.emitting = true;
     }
 
     public void TickPhysics(float dt)
     {
-        if (!isActiveAndEnabled || dt <= 0f) return;
+        if (!isActiveAndEnabled || dt <= 0f)
+        {
+            return;
+        }
+        
         if (!isDashing)
         {
             cooldownRemaining = Mathf.Max(0f, cooldownRemaining - dt);
             return;
         }
+        
         if (elapsed >= duration || Mathf.Approximately(elapsed, duration))
         {
             FinishDash(false);
             return;
         }
+        
         float cruise = duration - slowdownDuration;
         float speed = dashSpeed;
         if (slowdownDuration > 0f && elapsed >= cruise)
@@ -134,12 +142,6 @@ public abstract class AbstractAgentDash : MonoBehaviour
         {
             rigid2D.linearVelocityX = interrupted || !agentMovement ? 0f : agentMovement.TargetHorizontalSpeed;
         }
-        
-        // if (trailRenderer)
-        // {
-        //     trailRenderer.emitting = false;
-        //     if (interrupted) trailRenderer.Clear();
-        // }
     }
     
     public void ResetDashState()
@@ -154,14 +156,6 @@ public abstract class AbstractAgentDash : MonoBehaviour
     public void CancelDash()
     {
         FinishDash(true);
-        
-        // if (!trailRenderer)
-        // {
-        //     return;
-        // }
-        //
-        // trailRenderer.emitting = false;
-        // trailRenderer.Clear();
     }
 
     public void SetMaxDashCount()
