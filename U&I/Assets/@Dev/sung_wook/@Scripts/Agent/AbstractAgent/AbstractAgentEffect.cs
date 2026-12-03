@@ -6,18 +6,18 @@ namespace sung_wook
     [RequireComponent(typeof(ParticleSystem))]
     public abstract class AbstractAgentEffect : MonoBehaviour
     {
-        protected ParticleSystem                 _footStepEffect;
-        protected ParticleSystem.EmissionModule  _footEmission;
+        protected ParticleSystem                 footStepEffect;
+        protected ParticleSystem.EmissionModule  footEmission;
 
         protected void Awake()
         {
-            _footStepEffect = GetComponent<ParticleSystem>();
-            _footEmission = _footStepEffect.emission;
+            footStepEffect = GetComponent<ParticleSystem>();
+            footEmission = footStepEffect.emission;
         }
         
         public void OnFootStepEffect(bool isMoved)
         {
-            _footEmission.rateOverTime = isMoved ? 20f : 0f;
+            footEmission.rateOverTime = isMoved ? 20f : 0f;
         }
     }
 }

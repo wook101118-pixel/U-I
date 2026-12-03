@@ -30,7 +30,7 @@ public class BarrierableWall : MonoBehaviour, IDashBarrierable
         bool inside = wallCollider.bounds.Intersects(playerCollider.bounds);
 
         if (player.Dash.isDashing || (passable && inside)) Passable();
-        else                                              Impassable();
+        else                                               Impassable();
 
         Bounds core = wallCollider.bounds;
         core.Expand(new Vector3(-0.2f, -0.2f, 0f));

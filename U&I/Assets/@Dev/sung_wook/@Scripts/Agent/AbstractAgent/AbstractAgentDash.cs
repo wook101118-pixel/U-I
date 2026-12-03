@@ -87,16 +87,16 @@ public abstract class AbstractAgentDash : MonoBehaviour
         return true;
     }
 
-    public void TickPhysics(float dt)
+    public void TickPhysics(float deltaTime)
     {
-        if (!isActiveAndEnabled || dt <= 0f)
+        if (!isActiveAndEnabled || deltaTime <= 0f)
         {
             return;
         }
         
         if (!isDashing)
         {
-            cooldownRemaining = Mathf.Max(0f, cooldownRemaining - dt);
+            cooldownRemaining = Mathf.Max(0f, cooldownRemaining - deltaTime);
             return;
         }
         
@@ -116,12 +116,11 @@ public abstract class AbstractAgentDash : MonoBehaviour
                 slowdownStartSpeed = rigid2D.linearVelocityX;
             }
             float t = Mathf.Clamp01((elapsed - cruise) / slowdownDuration);
-            speed = Mathf.Lerp(slowdownStartSpeed,
-                agentMovement.TargetHorizontalSpeed,
-                Mathf.SmoothStep(0f, 1f, t));
+            speed = Mathf.Lerp(slowdownStartSpeed, agentMovement.TargetHorizontalSpeed,Mathf.SmoothStep(0f, 1f, t));
         }
+        
         rigid2D.linearVelocity = new Vector2(speed, 0f);
-        elapsed += dt;
+        elapsed += deltaTime;
     }
     
     private void FinishDash(bool interrupted)

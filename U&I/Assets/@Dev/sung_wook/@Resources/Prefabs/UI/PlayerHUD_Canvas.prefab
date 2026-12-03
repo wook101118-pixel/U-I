@@ -278,8 +278,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 402.77887, y: 140.80887}
-  m_SizeDelta: {x: 805.55774, y: 281.61774}
+  m_AnchoredPosition: {x: 463.19568, y: 161.93018}
+  m_SizeDelta: {x: 926.39136, y: 323.86035}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2885155323136561257
 CanvasRenderer:
@@ -417,7 +417,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 505.84
+  m_PreferredWidth: 623.5
   m_PreferredHeight: 145
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -519,7 +519,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 30, y: 20}
+  m_AnchoredPosition: {x: 30.000183, y: 20}
   m_SizeDelta: {x: 574, y: 60}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &7300000000000015838
@@ -2112,7 +2112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e1c4a9d3b6f4c2e8a5d0f9b1c3e7a42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PlayerInputKeyView
-  key: 20
+  key: 3
   usage: 6
   graphics:
   - {fileID: 7310000000000087109}
@@ -2185,7 +2185,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: F
+  m_text: Tab
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69ec721e48738c142b549c3f2fd1e0f4, type: 2}
   m_sharedMaterial: {fileID: 3003927584626682307, guid: 69ec721e48738c142b549c3f2fd1e0f4, type: 2}
@@ -2635,7 +2635,7 @@ PrefabInstance:
     - target: {fileID: 7262855176474608856, guid: 8221986dee7607e4cb7da1ab8d422bac, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1012399884150722897, guid: 32f0da9249ebe34478d3b1734dc9ec62, type: 3}
+      objectReference: {fileID: -1115462652675875467, guid: d16a0f3a81e10d74e802950a7ce92975, type: 3}
     - target: {fileID: 7262855176474608856, guid: 8221986dee7607e4cb7da1ab8d422bac, type: 3}
       propertyPath: m_PreserveAspect
       value: 0
@@ -2766,6 +2766,10 @@ PrefabInstance:
       propertyPath: m_PreferredWidth
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 7262855176474608856, guid: 8221986dee7607e4cb7da1ab8d422bac, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2397808971111568859, guid: 39ce608032c3f1d4a9ea3d44b03b96e4, type: 3}
     - target: {fileID: 7262855176474608856, guid: 8221986dee7607e4cb7da1ab8d422bac, type: 3}
       propertyPath: m_PreserveAspect
       value: 0

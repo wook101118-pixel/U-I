@@ -20,7 +20,7 @@ namespace sung_wook
 
         [SerializeField] 
         private int                         maxJumpChance = 1;
-
+        
         [Header("Ground")]
         [SerializeField] 
         private Collider2D                  bodyCollider;

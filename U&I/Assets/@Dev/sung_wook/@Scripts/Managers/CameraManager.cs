@@ -8,16 +8,16 @@ namespace sung_wook
     public class CameraManager : MonoSingleton<CameraManager>
     {
         [SerializeField] private CinemachineCamera[] allVirtualCameras;
-        [SerializeField] private float fallPanAmount = 0.25f;
-        [SerializeField] private float fallYPanTime = 0.35f;
+        [SerializeField] private float               fallPanAmount = 0.25f;
+        [SerializeField] private float               fallYPanTime = 0.35f;
 
-        public float fallSpeedYDampingChangeThreshold = -15f;
+        public float                                 fallSpeedYDampingChangeThreshold = -15f;
 
-        public bool IsLerpingYDamping { get; private set; }
-        public bool LerpedFormPlayerFalling { get; set; }
+        public bool                                  IsLerpingYDamping { get; private set; }
+        public bool                                  LerpedFormPlayerFalling { get; set; }
 
-        private CinemachinePositionComposer positionComposer;
-        private float normYPanAmount;
+        private CinemachinePositionComposer          positionComposer;
+        private float                                normYPanAmount;
 
         protected override bool Persistent => false;
 
@@ -32,8 +32,7 @@ namespace sung_wook
                     continue;
                 }
 
-                positionComposer =
-                    camera.GetComponent<CinemachinePositionComposer>();
+                positionComposer = camera.GetComponent<CinemachinePositionComposer>();
 
                 normYPanAmount = positionComposer.Damping.y;
                 break;
@@ -60,9 +59,8 @@ namespace sung_wook
             while (elapsedTime < fallYPanTime)
             {
                 elapsedTime += Time.deltaTime;
-
-                positionComposer.Damping.y = Mathf.Lerp(startDamping, targetDamping,
-                    elapsedTime / fallYPanTime);
+                
+                positionComposer.Damping.y = Mathf.Lerp(startDamping, targetDamping,elapsedTime / fallYPanTime);
 
                 yield return null;
             }

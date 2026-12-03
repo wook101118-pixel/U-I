@@ -290,7 +290,7 @@ public partial class BuildingConstruction : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"[BuildingConstruction] '{name}' 에 constructionMaterial 이 없어 건설 연출 없이 즉시 켜고 끕니다.", this);
+            Debug.LogWarning($"[BuildingConstruction] '{name}' 에 constructionMaterial 이 없어 건설 연출 없이 즉시 켜고 RMa.", this);
         }
 
         _targetBuilt = gameObject.activeSelf;
@@ -305,9 +305,7 @@ public partial class BuildingConstruction : MonoBehaviour
         for (int m = 0; m < materials.Length; m++)
         {
             if (materials[m] == null || materials[m].shader != constructionMaterial.shader) continue;
-
-            Debug.LogWarning($"[BuildingConstruction] '{r.name}' 의 머티리얼이 건설 셰이더({materials[m].name})로 되어 있어 " +
-                             "완성 후에는 Sprite-Lit-Default 로 그립니다. 렌더러 머티리얼을 원래 스프라이트 머티리얼로 바꿔 주세요.", r);
+            
             var fallback = GetDefaultSpriteMaterial();
             if (fallback != null) materials[m] = fallback;
         }
@@ -494,8 +492,7 @@ public partial class BuildingConstruction : MonoBehaviour
         _runtimeMaterial.SetVector(ProgressRectId, new Vector4(
             bounds.min.x,
             bounds.min.y,
-            size.x > 0f ? 1f / size.x : 0f,
-            size.y > 0f ? 1f / size.y : 0f));
+            size.x > 0f ? 1f / size.x : 0f,size.y > 0f ? 1f / size.y : 0f));
     }
 
     private bool TryGetWorldBounds(out Bounds bounds)
@@ -635,5 +632,4 @@ public partial class BuildingConstruction : MonoBehaviour
     }
 
     #endregion
-
 }

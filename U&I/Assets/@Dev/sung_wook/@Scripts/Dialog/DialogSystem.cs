@@ -6,29 +6,29 @@ using TMPro;
 public class DialogSystem : MonoBehaviour
 {
     [SerializeField]
-    private Speaker[] speakers;
-    [SerializeField]
-    private DialogData[] dialogs;
-
-    [SerializeField]
-    private RectTransform dialogPanel;
-    [SerializeField]
-    private float openTime = 0.25f;    
-
-    [SerializeField]
-    private bool isAutoStart = true;
-    private bool isFirst = true;
-    private int currentDialogIndex = -1;
-    private int currentSpeakerIndex = 0;
-    private float typingSpeed = 0.1f;
-    private bool isTypingEffect = false;
-
-    private float panelWidth;
-    private Coroutine dialogRoutine;
+    private Speaker[]        speakers;
+    [SerializeField]   
+    private DialogData[]     dialogs;
+   
+    [SerializeField]   
+    private RectTransform    dialogPanel;
+    [SerializeField]   
+    private float            openTime = 0.25f;    
+ 
+    [SerializeField] 
+    private bool             isAutoStart = true;
+    private bool             isFirst = true;
+    private int              currentDialogIndex = -1;
+    private int              currentSpeakerIndex = 0;
+    private float            typingSpeed = 0.1f;
+    private bool             isTypingEffect = false;
+ 
+    private float            panelWidth;
+    private Coroutine        dialogRoutine;
     
     private sung_wook.Player player;
-    private bool advanceRequested;
-    private bool isRunning;
+    private bool             advanceRequested;
+    private bool             isRunning;
 
     private void Awake()
     {

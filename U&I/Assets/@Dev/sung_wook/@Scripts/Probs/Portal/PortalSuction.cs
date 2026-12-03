@@ -7,25 +7,32 @@ namespace sung_wook
     [RequireComponent(typeof(CircleCollider2D))]
     public class PortalSuction : MonoBehaviour
     {
-        [SerializeField] private Transform center;
-        [SerializeField] private float pullDuration = 0.6f;
-        [SerializeField] private UnityEvent onAbsorbed = new();
-
-        public UnityEvent OnAbsorbed => onAbsorbed;
-
-        private Player target;
-        private Transform visual;
-        private Animator animator;
-        private Vector3 startPosition;
-        private Vector3 startScale;
-        private bool wasSimulated;
-        private bool wasMovementEnabled;
-        private bool wasAnimatorEnabled;
+        [SerializeField]
+        private Transform    center;
+        [SerializeField]  
+        private float        pullDuration = 0.6f;
+        [SerializeField]  
+        private UnityEvent   onAbsorbed = new();
+  
+        public UnityEvent    OnAbsorbed => onAbsorbed;
+  
+        private Player       target;
+        private Transform    visual;
+        private Animator     animator;
+        private Vector3      startPosition;
+        private Vector3      startScale;
+        private bool         wasSimulated;
+        private bool         wasMovementEnabled;
+        private bool         wasAnimatorEnabled;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
             Player player = other.GetComponentInParent<Player>();
-            if (player == null || !player.CanControl) return;
+            
+            if (player == null || !player.CanControl)
+            {
+                return;
+            }
 
             StartCoroutine(Absorb(player));
         }
@@ -34,11 +41,12 @@ namespace sung_wook
         {
             SoundManager.Play(SfxId.PortalEnter);
 
-            target = player;
-            visual = player.Renderer.transform;
+            target   = player;
+            visual   = player.Renderer.transform;
             animator = player.GetComponentInChildren<Animator>();
 
             Rigidbody2D rigid = player.Movement.Rigid2D;
+            
             startPosition = player.transform.position;
             startScale = visual.localScale;
             wasSimulated = rigid.simulated;

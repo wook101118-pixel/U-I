@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -12,7 +11,7 @@ namespace sung_wook
         
         [Header("Flip Rotation Stats")]
         [SerializeField]
-        private float flipYRotationTime = 0.5f;
+        private float     flipYRotationTime = 0.5f;
 
         private Player player;
 

@@ -9,7 +9,7 @@ namespace sung_wook
         [SerializeField] private float                crumbleDelay = 1f;
         [SerializeField] private int                  requiredWeight = 1;
         [SerializeField] private float                topCheckHeight = 0.2f;
-        [SerializeField] private Color                warningColor = new(1f, 0.55f, 0.55f, 1f);
+        [SerializeField] private Color                warningColor;
         [SerializeField] private float                flickerSpeed = 18f;
 
         private float _timer = -1f;
@@ -47,8 +47,8 @@ namespace sung_wook
 
             if (visual != null)
             {
-                float t = Mathf.Clamp01(_timer / crumbleDelay);
-                bool  on = Mathf.Sin(_timer * flickerSpeed * (1f + t * 2f)) > 0f;
+                float t      = Mathf.Clamp01(_timer / crumbleDelay);
+                bool  on     = Mathf.Sin(_timer * flickerSpeed * (1f + t * 2f)) > 0f;
                 visual.color = on ? warningColor : _baseColor;
             }
 
@@ -66,6 +66,7 @@ namespace sung_wook
 
             var center = new Vector3(bounds.center.x, bounds.max.y + topCheckHeight * 0.5f);
             var size   = new Vector3(Mathf.Max(0.01f, bounds.size.x - 0.1f), topCheckHeight);
+            
             return WeightProviders.GetWeightIn(new Bounds(center, size)) >= requiredWeight;
         }
 

@@ -35,8 +35,7 @@ namespace sung_wook
             if (body == null || !body.enabled) return 0;
 
             Bounds b = body.bounds;
-            bool inside = b.min.x <= area.max.x && b.max.x >= area.min.x &&
-                          b.min.y <= area.max.y && b.max.y >= area.min.y;
+            bool inside = b.min.x <= area.max.x && b.max.x >= area.min.x && b.min.y <= area.max.y && b.max.y >= area.min.y;
 
             return inside ? weight : 0;
         }

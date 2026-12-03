@@ -15,12 +15,12 @@ public class ArrowBlink : MonoBehaviour
 
 	private void OnEnable()
 	{
-		StartCoroutine("FadeInOut");
+		StartCoroutine(nameof(FadeInOut));
 	}
 
 	private void OnDisable()
 	{
-		StopCoroutine("FadeInOut");
+		StopCoroutine(nameof(FadeInOut));
 	}
 
 	private IEnumerator FadeInOut()

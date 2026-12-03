@@ -5,17 +5,17 @@ namespace sung_wook
     [RequireComponent(typeof(SpriteRenderer))]
     public class PlayerAfterimage : MonoBehaviour, IPoolable
     {
-        public const string PoolKey = "PlayerAfterimage";
-        public string ItemName => PoolKey;
+        public const string     PoolKey = "PlayerAfterimage";
+        public string           ItemName => PoolKey;
 
-        private SpriteRenderer spriteRenderer;
-        private Transform poolParent;
-        private PoolManager ownerPool;
-        private Color startColor;
-        private float lifeTime;
-        private float elapsed;
-        private bool playing;
-        private bool initialized;
+        private SpriteRenderer  spriteRenderer;
+        private Transform       poolParent;
+        private PoolManager     ownerPool;
+        private Color           startColor;
+        private float           lifeTime;
+        private float           elapsed;
+        private bool            playing;
+        private bool            initialized;
 
         private void Awake()
         {
@@ -27,8 +27,8 @@ namespace sung_wook
             if (initialized) return;
 
             spriteRenderer = GetComponent<SpriteRenderer>();
-            poolParent = transform.parent;
-            initialized = true;
+            poolParent     = transform.parent;
+            initialized    = true;
         }
 
         public void ResetItem()
