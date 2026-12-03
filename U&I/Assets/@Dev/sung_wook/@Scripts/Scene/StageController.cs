@@ -21,6 +21,13 @@ public class StageController : MonoBehaviour
 
     private void Start()
     {
+        SoundManager.Play(BgmId.Stage);
+
+        if (DataManager.HasInstance)
+        {
+            DataManager.Instance.RecordStageEntered(SceneManager.GetActiveScene().name);
+        }
+
         if (portal == null)
         {
             portal = FindFirstObjectByType<PortalSuction>();
@@ -72,6 +79,11 @@ public class StageController : MonoBehaviour
 
     public void LoadNextStage()
     {
+        if (DataManager.HasInstance)
+        {
+            DataManager.Instance.RecordStageCleared(SceneManager.GetActiveScene().name);
+        }
+
         if (string.IsNullOrEmpty(nextScenePath))
         {
             Debug.Log("마지막 스테이지를 클리어했습니다.");

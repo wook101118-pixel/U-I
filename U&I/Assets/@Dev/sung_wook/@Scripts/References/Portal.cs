@@ -21,8 +21,8 @@ namespace sung_wook.References
         [SerializeField] private SpriteRenderer flash;
         [SerializeField] private float flashAlpha     = 0.7f;
         [SerializeField] private float flashTime      = 0.25f;
-        [SerializeField] private AudioClip boomSound;
-        [SerializeField] private float boomVolume     = 1f;
+
+        private static readonly float[] CrackSoundTimes = { 0.126f, 0.516f, 0.878f, 0.969f };
 
         private void Start()
         {
@@ -41,12 +41,13 @@ namespace sung_wook.References
 
             float crackLength = this.Crack != null ? this.Crack.length / speed : 0f;
             float fade        = Mathf.Min(crackFadeTime, crackLength);
+            StartCoroutine(CrackSounds(crackLength));
             yield return new WaitForSeconds(crackLength - fade);
             yield return FadeOut(Crack, fade);
             Destroy(Crack);
 
             Instantiate(Boom, transform.position, Quaternion.identity);
-            if (boomSound != null) AudioSource.PlayClipAtPoint(boomSound, transform.position, boomVolume);
+            SoundManager.Play(SfxId.PortalBreak);
             if (flash != null)       StartCoroutine(Flash());
 
             if (revealTarget != null) StartCoroutine(Reveal());
@@ -54,6 +55,18 @@ namespace sung_wook.References
             if (portal != null)
             {
                 Instantiate(portal, transform.position, Quaternion.identity);
+            }
+        }
+
+        private IEnumerator CrackSounds(float length)
+        {
+            float start = Time.time;
+
+            foreach (float time in CrackSoundTimes)
+            {
+                yield return new WaitForSeconds(start + time * length - Time.time);
+
+                SoundManager.Play(SfxId.PortalCrack);
             }
         }
 

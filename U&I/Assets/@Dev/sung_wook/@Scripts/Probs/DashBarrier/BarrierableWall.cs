@@ -8,6 +8,7 @@ public class BarrierableWall : MonoBehaviour, IDashBarrierable
     private Player     player;
     private Collider2D playerCollider;
     private bool       passable;
+    private bool       wasPassing;
 
     private void Awake()
     {
@@ -30,6 +31,15 @@ public class BarrierableWall : MonoBehaviour, IDashBarrierable
 
         if (player.Dash.isDashing || (passable && inside)) Passable();
         else                                              Impassable();
+
+        Bounds core = wallCollider.bounds;
+        core.Expand(new Vector3(-0.2f, -0.2f, 0f));
+
+        bool passing = passable && core.Intersects(playerCollider.bounds);
+
+        if (passing && !wasPassing) SoundManager.Play(SfxId.DashWallPass);
+
+        wasPassing = passing;
     }
 
     private void OnDisable()

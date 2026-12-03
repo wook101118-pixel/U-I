@@ -69,6 +69,7 @@ public class DialogSystem : MonoBehaviour
             Setup();
             if (isAutoStart) SetNextDialog();
             isFirst = false;
+            SoundManager.Play(SfxId.SignOpen);
         }
 
         if (ConsumeAdvance())
@@ -95,6 +96,7 @@ public class DialogSystem : MonoBehaviour
                 currentDialogIndex  = -1;
                 currentSpeakerIndex = 0;
                 isRunning           = false;
+                SoundManager.Play(SfxId.SignClose);
                 return true;
             }
         }

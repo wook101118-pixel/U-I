@@ -105,6 +105,11 @@ namespace sung_wook
             interactionHeld = false;
         }
 
+        protected override void PlaySound(SfxId id)
+        {
+            SoundManager.Play(id);
+        }
+
         public void SetControlEnabled(bool enabled, bool cancelDash = false)
         {
             canControl = enabled;
@@ -136,6 +141,7 @@ namespace sung_wook
 
             IsDead = true;
 
+            PlaySound(SfxId.Death);
             SetControlEnabled(false, true);
 
             Movement.Rigid2D.linearVelocity = Vector2.zero;
@@ -173,7 +179,12 @@ namespace sung_wook
 
         private void HandleGravityKeyPressed()
         {
-            if (Gravity != null) Gravity.TryUse();
+            if (Gravity == null || Gravity.TryUse()) return;
+
+            if (CanControl && Gravity.CooldownRemaining > 0f && SkillFileBinding.IsEnabled(SkillType.Gravity))
+            {
+                PlaySound(SfxId.SkillDenied);
+            }
         }
 
         private void HandleCopyKeyPressed()

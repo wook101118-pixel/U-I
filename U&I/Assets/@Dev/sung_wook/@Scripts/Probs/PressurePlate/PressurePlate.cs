@@ -73,6 +73,10 @@ namespace sung_wook
                 _frame = pressed && pressFrames != null ? Mathf.Max(0, pressFrames.Length - 1) : 0;
                 ApplyFrame();
             }
+            else if (pressed && !IsPressed)
+            {
+                SoundManager.Play(SfxId.PlatePress);
+            }
 
             _initialized = true;
             IsPressed    = pressed;

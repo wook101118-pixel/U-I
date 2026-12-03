@@ -32,6 +32,8 @@ namespace sung_wook
 
         private IEnumerator Absorb(Player player)
         {
+            SoundManager.Play(SfxId.PortalEnter);
+
             target = player;
             visual = player.Renderer.transform;
             animator = player.GetComponentInChildren<Animator>();

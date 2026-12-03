@@ -92,6 +92,7 @@ public class FileExplorerToggle : MonoBehaviour
     {
         isOpen = true;
         explorerRoot.SetActive(true);
+        SoundManager.Play(SfxId.ExplorerOpen);
 
         if (lockPlayerWhileOpen)
         {
@@ -106,6 +107,7 @@ public class FileExplorerToggle : MonoBehaviour
     public void Close()
     {
         isOpen = false;
+        SoundManager.Play(SfxId.ExplorerClose);
 
         if (lockedByExplorer)
         {

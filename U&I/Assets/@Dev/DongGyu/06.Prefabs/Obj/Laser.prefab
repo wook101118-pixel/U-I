@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1634501524514851184}
   - component: {fileID: 8162416007028040336}
   - component: {fileID: 5675292179595276746}
+  - component: {fileID: 5835012348757597184}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -175,3 +176,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.KillZone
   passWhileDashing: 1
+--- !u!114 &5835012348757597184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6595162366878325661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accb462290354ca38ee3d2f5323438b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.LaserSound

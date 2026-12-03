@@ -18937,6 +18937,7 @@ GameObject:
   - component: {fileID: 693786565}
   - component: {fileID: 962174604}
   - component: {fileID: 1878326103}
+  - component: {fileID: 1936400015}
   m_Layer: 6
   m_Name: Box_Green
   m_TagString: Untagged
@@ -19182,6 +19183,7 @@ GameObject:
   - component: {fileID: 1611272322}
   - component: {fileID: 1486242461}
   - component: {fileID: 404676776}
+  - component: {fileID: 1936400016}
   m_Layer: 6
   m_Name: Box_Yellow
   m_TagString: Untagged
@@ -19427,6 +19429,7 @@ GameObject:
   - component: {fileID: 323320310}
   - component: {fileID: 1531751208}
   - component: {fileID: 101540428}
+  - component: {fileID: 1936400014}
   m_Layer: 6
   m_Name: Box_Red
   m_TagString: Untagged
@@ -19941,6 +19944,45 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b174d082539faec04162738495061728, type: 3}
+--- !u!114 &1936400014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123435638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6004cb96044447fb8939531af9630846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.BoxDropSound
+  minFallSpeed: 2.5
+--- !u!114 &1936400015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072889654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6004cb96044447fb8939531af9630846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.BoxDropSound
+  minFallSpeed: 2.5
+--- !u!114 &1936400016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271335866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6004cb96044447fb8939531af9630846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.BoxDropSound
+  minFallSpeed: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

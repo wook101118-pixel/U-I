@@ -162,6 +162,7 @@ using System.Collections.Generic;
             collapsedFolders.Add(treeKey);
         }
 
+        SoundManager.Play(SfxId.FolderToggle);
         UpdateTreeVisibility();
     }
 
@@ -236,9 +237,18 @@ using System.Collections.Generic;
             return false;
         }
 
+        string from = service.TryGetNode(nodeId, out var node) ? node.ParentId : null;
         bool moved = service.Move(nodeId, folderId);
 
-        if (!moved) Actions.ExplainRejectedMove(nodeId, folderId);
+        if (!moved)
+        {
+            Actions.ExplainRejectedMove(nodeId, folderId);
+            SoundManager.Play(SfxId.MoveRejected);
+        }
+        else if (from != folderId)
+        {
+            SoundManager.Play(SfxId.MoveAccepted);
+        }
 
         return moved;
     }
@@ -270,7 +280,7 @@ using System.Collections.Generic;
         SelectedNodeId = nodeId;
     }
 
-    #region File Actions (ExplorerFileActions 로 넘긴다)
+    #region File Actions (Send To ExplorerFileActions)
 
     public bool IsOutsideWindow(Vector2 screenPosition, Camera eventCamera) => Actions.IsOutsideWindow(screenPosition, eventCamera);
     public bool DropToWorld(string fileId)                                => Actions.DropToWorld(fileId);
