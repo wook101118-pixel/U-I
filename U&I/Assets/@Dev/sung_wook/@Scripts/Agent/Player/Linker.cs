@@ -75,6 +75,7 @@ namespace sung_wook
 
             HasLinker = true;
             IsMarkSuspended = false;
+            SoundManager.Play(SfxId.LinkerInstall);
             linkerTransform.position = feet;
             animator.enabled = true;
             spriteRenderer.enabled = true;
@@ -131,6 +132,7 @@ namespace sung_wook
 
             IsLinking = true;
             hasMoved = false;
+            SoundManager.Play(SfxId.LinkerMove);
             wasSimulated = player.Movement.Rigid2D.simulated;
             wasMovementEnabled = player.Movement.enabled;
 

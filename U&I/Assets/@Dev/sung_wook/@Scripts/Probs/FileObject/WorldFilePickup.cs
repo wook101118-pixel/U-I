@@ -52,6 +52,8 @@ namespace sung_wook
         private bool            _inRange;
         private bool            _picked;
         private bool            _tossing;
+        private bool            _prompted;
+        private bool            _charging;
 
         public FileDefineSO File       => file;
         public string       InstanceId => instanceId;
@@ -149,12 +151,34 @@ namespace sung_wook
             if (chargeFill != null) chargeFill.fillAmount = _progress;
             if (keycap != null && keycapUp != null) keycap.sprite = held && keycapDown != null ? keycapDown : keycapUp;
 
-            FadeTo(chargeGroup, _progress > 0f ? 1f : 0f);
-            FadeTo(promptGroup, _inRange && CanInteract ? 1f : 0f);
+            bool prompt = _inRange && CanInteract;
 
-            if (promptNotice != null) promptNotice.Visible = _inRange && CanInteract;
+            FadeTo(chargeGroup, _progress > 0f ? 1f : 0f);
+            FadeTo(promptGroup, prompt ? 1f : 0f);
+
+            if (promptNotice != null) promptNotice.Visible = prompt;
+
+            if (prompt && !_prompted) SoundManager.Play(SfxId.FilePrompt);
+            _prompted = prompt;
+
+            SetChargeSound(held);
 
             if (_progress >= 1f) TryPickup();
+        }
+
+        private void OnDisable()
+        {
+            SetChargeSound(false);
+        }
+
+        private void SetChargeSound(bool charging)
+        {
+            if (charging == _charging) return;
+
+            _charging = charging;
+
+            if (charging) SoundManager.PlayLoop(SfxId.Charging);
+            else          SoundManager.StopLoop(SfxId.Charging);
         }
 
         private void FadeTo(CanvasGroup group, float target)
@@ -178,6 +202,8 @@ namespace sung_wook
             }
 
             _picked = true;
+            SetChargeSound(false);
+            SoundManager.Play(SfxId.FilePickup);
             if (_collider != null) _collider.enabled = false;
             StartCoroutine(FadeOutAndDestroy());
         }

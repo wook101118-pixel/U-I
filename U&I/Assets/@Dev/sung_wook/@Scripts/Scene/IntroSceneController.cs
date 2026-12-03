@@ -1,12 +1,22 @@
+using sung_wook.UI;
 using UnityEngine;
 
 namespace sung_wook.Scene
 {
     public class IntroSceneController : MonoBehaviour
     {
+        [SerializeField]
+        private SaveSlotPanel saveSlotPanel;
+
+        private void Start()
+        {
+            SoundManager.Play(BgmId.Main);
+            DataManager.Instance.ReleaseSlot();
+        }
+
         public void GameStartEvent()
         {
-            SceneLoadManager.Instance.LoadScene(Define.SceneNames.GameStage_01);
+            saveSlotPanel.Open();
         }
 
         public void GameExitEvent()

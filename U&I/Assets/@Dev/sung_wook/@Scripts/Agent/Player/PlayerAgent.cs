@@ -118,7 +118,12 @@ namespace sung_wook
             if (CanControl)
             {
                 EffectAnimation.LandingHandler(Movement.GroundPoint);
+                PlaySound(SfxId.Land);
             }
+        }
+
+        protected virtual void PlaySound(SfxId id)
+        {
         }
 
         private void HandlePhysicsStep()
@@ -180,6 +185,8 @@ namespace sung_wook
 
             if (!jumped) return false;
 
+            PlaySound(SfxId.Jump);
+
             if (wasGrounded)
             {
                 EffectAnimation.JumpHandler(groundPoint);
@@ -235,7 +242,9 @@ namespace sung_wook
             if (!dashRequested) return;
 
             dashRequested = false;
-            Dash.StartDash();
+
+            if (Dash.StartDash())                 PlaySound(SfxId.Dash);
+            else if (Dash.CooldownRemaining > 0f) PlaySound(SfxId.SkillDenied);
         }
 
         protected virtual void ClearActionRequests()

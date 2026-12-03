@@ -62,11 +62,11 @@ public abstract class AbstractAgentDash : MonoBehaviour
         rigid2D       = GetComponentInParent<Rigidbody2D>();
     }
     
-    public void StartDash()
+    public bool StartDash()
     {
         if (isDashing || cooldownRemaining > 0f || CurrentDashCount <= 0)
         {
-            return;
+            return false;
         }
 
         --CurrentDashCount;
@@ -83,6 +83,8 @@ public abstract class AbstractAgentDash : MonoBehaviour
         isDashing = true;
         rigid2D.gravityScale = 0f;
         rigid2D.linearVelocity = new Vector2(dashSpeed, 0f);
+
+        return true;
     }
 
     public void TickPhysics(float dt)

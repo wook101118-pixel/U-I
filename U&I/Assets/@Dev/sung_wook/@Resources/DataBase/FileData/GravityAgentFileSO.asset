@@ -15,11 +15,8 @@ MonoBehaviour:
   defineID: skill-gravity
   fileName: Gravity.agent
   fileType: 1
-  fileIcon: {fileID: 1012399884150722897, guid: 32f0da9249ebe34478d3b1734dc9ec62, type: 3}
+  fileIcon: {fileID: -1115462652675875467, guid: d16a0f3a81e10d74e802950a7ce92975, type: 3}
   referencePrefab: {fileID: 0}
   worldObjectData: {fileID: 11400000, guid: 5ff61e7e55c54065b5e28c0a7066eecc, type: 2}
-  executable: 0
-  isZip: 0
-  zipCapacity: 3
-  activeFolderTypes:
+  activeFolderTypes: 
   includeSubfolders: 1

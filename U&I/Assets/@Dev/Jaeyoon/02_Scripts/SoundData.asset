@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SoundData
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   bgmClips:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 1d13afa9f51b171429691ca7a9e5302e, type: 3}
+  - {fileID: 8300000, guid: 48e82fab720b9a041a4ec372f24bb8ba, type: 3}
   sfxClips:
   - {fileID: 8300000, guid: 2f8b9ce609a828a49bc9db0cd25948b8, type: 3}
   - {fileID: 8300000, guid: 1fb3d1bab31b9fd4cb804e4346534361, type: 3}
@@ -47,3 +48,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4c5d47cf1cd704d43b0e0ef2c6370c41, type: 3}
   - {fileID: 8300000, guid: fff0bb90820cf6f43a0d277130491660, type: 3}
   - {fileID: 8300000, guid: 9f9e9c2323a1a964ababa53838ab148c, type: 3}
+  - {fileID: 8300000, guid: d5fd474851485c54a835851ebb6f753a, type: 3}

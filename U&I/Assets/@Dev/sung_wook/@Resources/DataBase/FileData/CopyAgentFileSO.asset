@@ -15,11 +15,8 @@ MonoBehaviour:
   defineID: skill-copy
   fileName: Copy.agent
   fileType: 1
-  fileIcon: {fileID: 7466228045106054022, guid: cf83115dbecb37b48a8921dcfc190619, type: 3}
+  fileIcon: {fileID: 2397808971111568859, guid: 39ce608032c3f1d4a9ea3d44b03b96e4, type: 3}
   referencePrefab: {fileID: 0}
   worldObjectData: {fileID: 11400000, guid: 5ff61e7e55c54065b5e28c0a7066eecc, type: 2}
-  executable: 0
-  isZip: 0
-  zipCapacity: 3
   activeFolderTypes: 
   includeSubfolders: 1

@@ -19,6 +19,7 @@ namespace sung_wook
         private string        _pending;
         private float         _delay;
         private bool          _visible;
+        private bool          _hovered;
         private float         _hideAt;
 
         private void Awake()
@@ -49,6 +50,7 @@ namespace sung_wook
 
             Instance._pending = text;
             Instance._visible = true;
+            Instance._hovered = false;
             Instance._hideAt  = Time.unscaledTime + Mathf.Max(0.1f, seconds);
             if (Instance.panel != null) Instance.panel.gameObject.SetActive(true);
             Instance.ApplyText();
@@ -70,9 +72,12 @@ namespace sung_wook
 
         private void HideNow()
         {
+            if (_visible && _hovered) SoundManager.Play(SfxId.TooltipHide);
+
             _hideAt  = 0f;
             _pending = null;
             _visible = false;
+            _hovered = false;
             if (panel != null) panel.gameObject.SetActive(false);
         }
 
@@ -92,8 +97,10 @@ namespace sung_wook
                 if (_delay > 0f) return;
 
                 _visible = true;
+                _hovered = true;
                 panel.gameObject.SetActive(true);
                 ApplyText();
+                SoundManager.Play(SfxId.TooltipShow);
             }
 
             Resize();

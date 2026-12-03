@@ -24,6 +24,8 @@ namespace sung_wook.Utils
              }
          }
 
+         public static bool HasInstance => _instance != null;
+
          protected virtual bool Persistent => true;
 
          protected virtual void Awake()

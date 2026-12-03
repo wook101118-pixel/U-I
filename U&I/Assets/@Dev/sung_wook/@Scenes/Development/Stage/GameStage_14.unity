@@ -7964,6 +7964,7 @@ GameObject:
   - component: {fileID: 346639221}
   - component: {fileID: 451119723}
   - component: {fileID: 1090505849}
+  - component: {fileID: 1936400018}
   m_Layer: 6
   m_Name: Box
   m_TagString: Untagged
@@ -14100,6 +14101,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4164695632821009221, guid: ab5ce1541358d8547b4e0e3ad321264b, type: 3}
   m_PrefabInstance: {fileID: 7711019649466899427}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1936400018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963141040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6004cb96044447fb8939531af9630846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.BoxDropSound
+  minFallSpeed: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
