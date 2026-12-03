@@ -15,13 +15,13 @@ public class SoundManager : MonoSingleton<SoundManager>
     [SerializeField] private SoundData soundData;
 
     [Range(0f,1f)]
-    [SerializeField] private float _MasterVol=1f;
+    [SerializeField] public float _MasterVol=1f;
 
     [Range(0f,1f)]
-    [SerializeField] private float _BackVol=1f;
+    [SerializeField] public float _BackVol=1f;
 
     [Range(0f,1f)]
-    [SerializeField] private float _FXVol=1f;
+    [SerializeField] public float _FXVol=1f;
 
     [SerializeField] private int poolSize=10;
 
