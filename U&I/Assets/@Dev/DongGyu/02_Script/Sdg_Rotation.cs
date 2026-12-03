@@ -3,12 +3,30 @@ using UnityEngine;
 
 public class Sdg_Rotation : MonoBehaviour
 {
-    [SerializeField] private float Angle = 0;
-    [SerializeField] private float Speed = 6f;
-    
+    [SerializeField] private float speed = 6f;
+    [SerializeField] private float pauseTime = 1f;
+
+    private float angle = 0f;
+    private float nextStopAngle = 180f;
+    private float pauseTimer = 0f;
+
     private void Update()
     {
-        Angle += Speed * Time.deltaTime;
-        gameObject.transform.rotation = Quaternion.Euler(0f, 0f, Angle);
+        if (pauseTimer > 0f)
+        {
+            pauseTimer -= Time.deltaTime;
+            return;
+        }
+
+        angle += speed * Time.deltaTime;
+
+        if (angle >= nextStopAngle)
+        {
+            angle = nextStopAngle; 
+            nextStopAngle += 180f;
+            pauseTimer = pauseTime;
+        }
+
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 }
