@@ -1,8 +1,8 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using sung_wook.Utils;
 using UnityEngine;
-using UnityEngine.Audio;
 
 public enum SoundType
 {
@@ -12,26 +12,18 @@ public enum SoundType
 
 public class SoundManager : MonoSingleton<SoundManager>
 {
-    private const string MasterParam="MASTER";
-    private const string BGMParam="BGM";
-    private const string SFXParam="SFX";
-    private const string FadeParam="FadeBGM";
-
     [SerializeField] private SoundData soundData;
 
-    [Header("Mixer")]
-    [SerializeField] private AudioMixer mixer;
-    [SerializeField] private AudioMixerGroup bgmGroup;
-    [SerializeField] private AudioMixerGroup sfxGroup;
+    [Range(0f,1f)]
+    [SerializeField] public float _MasterVol=1f;
 
-    [Header("Volume")]
-    [SerializeField] private float _MasterVol=1f;
-    [SerializeField] private float _BackVol=1f;
-    [SerializeField] private float _FXVol=1f;
+    [Range(0f,1f)]
+    [SerializeField] public float _BackVol=1f;
+
+    [Range(0f,1f)]
+    [SerializeField] public float _FXVol=1f;
 
     [SerializeField] private int poolSize=10;
-    [SerializeField] private float sfxInterval=0.05f;
-    [SerializeField] private float bgmChangeTime=0.5f;
 
     private AudioSource _BGM;
     private List<AudioSource> _SFXPool;
@@ -40,68 +32,14 @@ public class SoundManager : MonoSingleton<SoundManager>
     private int _CurrentBGMIndex=-1;
 
     private float _FadeVolume=1f;
-    private float _FadeTarget=1f;
-    private float _FadeSpeed=1f;
-    private AudioClip _NextBGM;
 
-    private readonly Dictionary<int,float> _SFXTimes=new Dictionary<int,float>();
-    private readonly Dictionary<int,AudioSource> _Loops=new Dictionary<int,AudioSource>();
-    private readonly Dictionary<int,int> _LoopCounts=new Dictionary<int,int>();
+    private Coroutine _FadeCoroutine;
 
     private bool _Initialized;
 
-    public static void Play(SfxId id)
-    {
-        if(HasInstance)
-            Instance.PlaySFX((int)id);
-    }
-
-    public static void Play(BgmId id)
-    {
-        if(HasInstance)
-            Instance.PlayBGM((int)id);
-    }
-
-    public static void PlayLoop(SfxId id)
-    {
-        if(HasInstance)
-            Instance.PlayLoopSFX((int)id);
-    }
-
-    public static void StopLoop(SfxId id)
-    {
-        if(HasInstance)
-            Instance.StopLoopSFX((int)id);
-    }
-
     private void Start()
     {
-        if(Instance!=this)
-            return;
-
         Initialize();
-        ApplyVolume();
-    }
-
-    private void Update()
-    {
-        if(!_Initialized)
-            return;
-
-        float target=_NextBGM!=null ? 0f : _FadeTarget;
-
-        if(_FadeVolume!=target)
-        {
-            _FadeVolume=Mathf.MoveTowards(_FadeVolume,target,_FadeSpeed*Time.unscaledDeltaTime);
-            ApplyVolume();
-        }
-
-        if(_NextBGM==null||_FadeVolume>0f)
-            return;
-
-        _BGM.clip=_NextBGM;
-        _NextBGM=null;
-        _BGM.Play();
     }
 
     private void Initialize()
@@ -110,26 +48,24 @@ public class SoundManager : MonoSingleton<SoundManager>
             return;
 
         _Initialized=true;
-        _BGM=CreateSource("BGM AudioSource",bgmGroup,true);
+        _BGM=gameObject.AddComponent<AudioSource>();
+        _BGM.playOnAwake=false;
+        _BGM.loop=true;
         _SFXPool=new List<AudioSource>(poolSize);
 
         for(int i=0;i<poolSize;i++)
         {
-            _SFXPool.Add(CreateSource("SFX AudioSource "+i,sfxGroup,false));
+            GameObject obj=new GameObject("SFX AudioSource "+i);
+            obj.transform.SetParent(transform);
+
+            AudioSource audioSource=obj.AddComponent<AudioSource>();
+            audioSource.playOnAwake=false;
+            audioSource.loop=false;
+
+            _SFXPool.Add(audioSource);
         }
-    }
 
-    private AudioSource CreateSource(string sourceName,AudioMixerGroup group,bool loop)
-    {
-        GameObject obj=new GameObject(sourceName);
-        obj.transform.SetParent(transform);
-
-        AudioSource audioSource=obj.AddComponent<AudioSource>();
-        audioSource.playOnAwake=false;
-        audioSource.loop=loop;
-        audioSource.outputAudioMixerGroup=group;
-
-        return audioSource;
+        UpdateBGMVolume();
     }
 
     private void EnsureInitialized()
@@ -176,33 +112,29 @@ public class SoundManager : MonoSingleton<SoundManager>
             return;
 
         _CurrentBGMIndex=index;
-        _NextBGM=null;
-
-        if(!_BGM.isPlaying)
-        {
-            _BGM.clip=clip;
-            _BGM.Play();
-        }
-        else if(_BGM.clip!=clip)
-        {
-            _NextBGM=clip;
-            _FadeSpeed=1f/Mathf.Max(bgmChangeTime,0.0001f);
-        }
+        _BGM.clip=clip;
+        _BGM.loop=true;
+        _BGM.volume=_BackVol*_MasterVol*_FadeVolume;
+        _BGM.Play();
     }
 
     public void PlaySFX(int index)
     {
         EnsureInitialized();
 
-        AudioClip clip=GetSFXClip(index);
+        if(soundData==null)
+            return;
+
+        if(index<0||index>=soundData.sfxClips.Count)
+        {
+            Debug.LogWarning("잘못된 SFX Index: "+index);
+            return;
+        }
+
+        AudioClip clip=soundData.sfxClips[index];
 
         if(clip==null)
             return;
-
-        if(_SFXTimes.TryGetValue(index,out float time)&&Time.unscaledTime-time<sfxInterval)
-            return;
-
-        _SFXTimes[index]=Time.unscaledTime;
 
         AudioSource audioSource=GetAvailableSource();
 
@@ -210,57 +142,8 @@ public class SoundManager : MonoSingleton<SoundManager>
             return;
 
         audioSource.clip=clip;
+        audioSource.volume=_FXVol*_MasterVol;
         audioSource.Play();
-    }
-
-    public void PlayLoopSFX(int index)
-    {
-        EnsureInitialized();
-
-        AudioClip clip=GetSFXClip(index);
-
-        if(clip==null)
-            return;
-
-        _LoopCounts.TryGetValue(index,out int count);
-        _LoopCounts[index]=count+1;
-
-        if(count>0)
-            return;
-
-        if(!_Loops.TryGetValue(index,out AudioSource audioSource))
-        {
-            audioSource=CreateSource("Loop AudioSource "+index,sfxGroup,true);
-            audioSource.clip=clip;
-            _Loops[index]=audioSource;
-        }
-
-        audioSource.Play();
-    }
-
-    public void StopLoopSFX(int index)
-    {
-        if(!_LoopCounts.TryGetValue(index,out int count)||count<=0)
-            return;
-
-        _LoopCounts[index]=count-1;
-
-        if(count==1)
-            _Loops[index].Stop();
-    }
-
-    private AudioClip GetSFXClip(int index)
-    {
-        if(soundData==null)
-            return null;
-
-        if(index<0||index>=soundData.sfxClips.Count)
-        {
-            Debug.LogWarning("잘못된 SFX Index: "+index);
-            return null;
-        }
-
-        return soundData.sfxClips[index];
     }
 
     private AudioSource GetAvailableSource()
@@ -286,54 +169,74 @@ public class SoundManager : MonoSingleton<SoundManager>
     public void SetMasterVolume(float volume)
     {
         _MasterVol=Mathf.Clamp01(volume);
-        ApplyVolume();
+        UpdateBGMVolume();
     }
 
     public void SetBGMVolume(float volume)
     {
         _BackVol=Mathf.Clamp01(volume);
-        ApplyVolume();
+        UpdateBGMVolume();
     }
 
     public void SetSFXVolume(float volume)
     {
         _FXVol=Mathf.Clamp01(volume);
-        ApplyVolume();
     }
 
-    private void ApplyVolume()
+    private void UpdateBGMVolume()
     {
-        if(mixer==null)
+        if(_BGM==null)
             return;
 
-        mixer.SetFloat(MasterParam,ToDecibel(_MasterVol));
-        mixer.SetFloat(BGMParam,ToDecibel(_BackVol));
-        mixer.SetFloat(SFXParam,ToDecibel(_FXVol));
-        mixer.SetFloat(FadeParam,ToDecibel(_FadeVolume));
-    }
-
-    private static float ToDecibel(float volume)
-    {
-        volume=Mathf.Clamp01(volume);
-
-        return volume<=0.0001f ? -80f : Mathf.Log10(volume)*20f;
+        _BGM.volume=_MasterVol*_BackVol*_FadeVolume;
     }
 
     public void FadeOutVolum(float duration=1f)
     {
+        EnsureInitialized();
         StartFade(0f,duration);
     }
 
     public void FadeInVolum(float duration=1f)
     {
+        EnsureInitialized();
         StartFade(1f,duration);
     }
 
     private void StartFade(float targetVolume,float duration)
     {
-        EnsureInitialized();
+        if(_FadeCoroutine!=null)
+            StopCoroutine(_FadeCoroutine);
 
-        _FadeTarget=targetVolume;
-        _FadeSpeed=1f/Mathf.Max(duration,0.0001f);
+        _FadeCoroutine=StartCoroutine(FadeCoroutine(targetVolume,duration));
+    }
+
+    private IEnumerator FadeCoroutine(float targetVolume,float duration)
+    {
+        float startVolume=_FadeVolume;
+
+        if(duration<=0f)
+        {
+            _FadeVolume=targetVolume;
+            UpdateBGMVolume();
+            _FadeCoroutine=null;
+            yield break;
+        }
+
+        float timer=0f;
+
+        while(timer<duration)
+        {
+            timer+=Time.unscaledDeltaTime;
+            float t=Mathf.Clamp01(timer/duration);
+             _FadeVolume=Mathf.Lerp(startVolume,targetVolume,t);
+            UpdateBGMVolume();
+
+            yield return null;
+        }
+
+        _FadeVolume=targetVolume;
+        UpdateBGMVolume();
+        _FadeCoroutine=null;
     }
 }
