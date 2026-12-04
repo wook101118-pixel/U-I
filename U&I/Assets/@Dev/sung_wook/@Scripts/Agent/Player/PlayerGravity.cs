@@ -64,7 +64,7 @@ namespace sung_wook
         {
             isFlipped         = !isFlipped;
             Physics2D.gravity = -Physics2D.gravity;
-            SoundManager.Play(SfxId.GravityFlip);
+            SoundManager.Instance.PlaySFX((int)SfxId.GravityFlip);
 
             if (!player.Dash.isDashing) player.Movement.RestoreGravity();
 

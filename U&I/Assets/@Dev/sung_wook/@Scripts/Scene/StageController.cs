@@ -21,7 +21,7 @@ public class StageController : MonoBehaviour
 
     private void Start()
     {
-        SoundManager.Play(BgmId.Stage);
+        SoundManager.Instance.PlayBGM((int)BgmId.Stage);
 
         if (DataManager.HasInstance)
         {

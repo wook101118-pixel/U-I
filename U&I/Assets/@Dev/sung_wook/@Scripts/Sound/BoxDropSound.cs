@@ -22,7 +22,7 @@ namespace sung_wook
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            if (fallSpeed >= minFallSpeed) SoundManager.Play(SfxId.BoxDrop);
+            if (fallSpeed >= minFallSpeed) SoundManager.Instance.PlaySFX((int)SfxId.BoxDrop);
         }
     }
 }

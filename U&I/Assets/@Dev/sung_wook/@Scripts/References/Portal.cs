@@ -47,7 +47,7 @@ namespace sung_wook.References
             Destroy(Crack);
 
             Instantiate(Boom, transform.position, Quaternion.identity);
-            SoundManager.Play(SfxId.PortalBreak);
+            SoundManager.Instance.PlaySFX((int)SfxId.PortalBreak);
             if (flash != null)       StartCoroutine(Flash());
 
             if (revealTarget != null) StartCoroutine(Reveal());
@@ -66,7 +66,7 @@ namespace sung_wook.References
             {
                 yield return new WaitForSeconds(start + time * length - Time.time);
 
-                SoundManager.Play(SfxId.PortalCrack);
+                SoundManager.Instance.PlaySFX((int)SfxId.PortalCrack);
             }
         }
 

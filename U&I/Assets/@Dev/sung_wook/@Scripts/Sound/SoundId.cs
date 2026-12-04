@@ -1,4 +1,4 @@
-public enum SfxId
+public enum SfxId : int
 {
     PortalCrack   = 0,
     PortalBreak   = 1,

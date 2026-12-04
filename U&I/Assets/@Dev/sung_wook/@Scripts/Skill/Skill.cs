@@ -98,7 +98,7 @@ public class Skill : MonoBehaviour, IPointerClickHandler
 		else if ( ability.CooldownRemaining > 0f )
 		{
 			SetSkillData($"[{skillName}] Cooldown Time : {ability.CooldownRemaining:F1}");
-			SoundManager.Play(SfxId.SkillDenied);
+			SoundManager.Instance.PlaySFX((int)SfxId.SkillDenied);
 		}
 		else if ( ability.MaxCharges >= 0 && ability.Charges <= 0 )
 		{
@@ -117,7 +117,7 @@ public class Skill : MonoBehaviour, IPointerClickHandler
 		bool  noCharges	= ability.MaxCharges >= 0 && ability.Charges <= 0;
 		bool  cooling	= remaining > 0f && duration > 0f;
 
-		if ( wasCooling && !cooling && isShown ) SoundManager.Play(SfxId.CooldownReady);
+		if ( wasCooling && !cooling && isShown ) SoundManager.Instance.PlaySFX((int)SfxId.CooldownReady);
 
 		wasCooling = cooling;
 

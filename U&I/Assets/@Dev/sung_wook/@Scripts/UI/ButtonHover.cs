@@ -28,7 +28,7 @@ public class ButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         text.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, previsousTextPosY - 25);
         
         hoverButton.image.sprite = highlightImage;
-        SoundManager.Play(SfxId.TooltipShow);
+        SoundManager.Instance.PlaySFX((int)SfxId.TooltipShow);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -38,6 +38,6 @@ public class ButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         hoverRect.sizeDelta = new Vector2(hoverRect.rect.width, previousHeight);
         
         text.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, previsousTextPosY);
-        SoundManager.Play(SfxId.TooltipHide);
+        SoundManager.Instance.PlaySFX((int)SfxId.TooltipHide);
     }
 }

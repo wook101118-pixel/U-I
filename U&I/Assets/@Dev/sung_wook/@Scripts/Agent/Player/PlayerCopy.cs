@@ -44,7 +44,7 @@ namespace sung_wook
             if (!CanUse) return false;
 
             clone = Instantiate(clonePrefab, GetSpawnPosition(), player.transform.rotation);
-            SoundManager.Play(SfxId.CopySummon);
+            SoundManager.Instance.PlaySFX((int)SfxId.CopySummon);
             return true;
         }
 

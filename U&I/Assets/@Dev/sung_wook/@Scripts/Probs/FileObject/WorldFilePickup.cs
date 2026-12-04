@@ -158,7 +158,7 @@ namespace sung_wook
 
             if (promptNotice != null) promptNotice.Visible = prompt;
 
-            if (prompt && !_prompted) SoundManager.Play(SfxId.FilePrompt);
+            if (prompt && !_prompted) SoundManager.Instance.PlaySFX((int)SfxId.FilePrompt);
             _prompted = prompt;
 
             SetChargeSound(held);
@@ -177,8 +177,8 @@ namespace sung_wook
 
             _charging = charging;
 
-            if (charging) SoundManager.PlayLoop(SfxId.Charging);
-            else          SoundManager.StopLoop(SfxId.Charging);
+            if (charging) SoundManager.Instance.PlayLoop((int)SfxId.Charging);
+            else          SoundManager.Instance.StopLoop((int)SfxId.Charging);
         }
 
         private void FadeTo(CanvasGroup group, float target)
@@ -203,7 +203,7 @@ namespace sung_wook
 
             _picked = true;
             SetChargeSound(false);
-            SoundManager.Play(SfxId.FilePickup);
+            SoundManager.Instance.PlaySFX((int)SfxId.FilePickup);
             if (_collider != null) _collider.enabled = false;
             StartCoroutine(FadeOutAndDestroy());
         }

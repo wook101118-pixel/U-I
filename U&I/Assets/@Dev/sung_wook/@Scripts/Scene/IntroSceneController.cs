@@ -10,7 +10,7 @@ namespace sung_wook.Scene
 
         private void Start()
         {
-            SoundManager.Play(BgmId.Main);
+            SoundManager.Instance.PlayBGM((int)BgmId.Main);
             DataManager.Instance.ReleaseSlot();
         }
 

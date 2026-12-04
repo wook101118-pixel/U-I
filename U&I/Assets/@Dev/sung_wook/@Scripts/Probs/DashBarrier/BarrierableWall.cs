@@ -37,7 +37,7 @@ public class BarrierableWall : MonoBehaviour, IDashBarrierable
 
         bool passing = passable && core.Intersects(playerCollider.bounds);
 
-        if (passing && !wasPassing) SoundManager.Play(SfxId.DashWallPass);
+        if (passing && !wasPassing) SoundManager.Instance.PlaySFX((int)SfxId.DashWallPass);
 
         wasPassing = passing;
     }

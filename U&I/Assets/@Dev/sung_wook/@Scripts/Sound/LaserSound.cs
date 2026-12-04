@@ -43,8 +43,8 @@ namespace sung_wook
 
             playing = play;
 
-            if (play) SoundManager.PlayLoop(SfxId.Laser);
-            else      SoundManager.StopLoop(SfxId.Laser);
+            if (play) SoundManager.Instance.PlayLoop((int)SfxId.Laser);
+            else      SoundManager.Instance.StopLoop((int)SfxId.Laser);
         }
     }
 }

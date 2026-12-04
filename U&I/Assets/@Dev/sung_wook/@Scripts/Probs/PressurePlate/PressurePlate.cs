@@ -75,7 +75,7 @@ namespace sung_wook
             }
             else if (pressed && !IsPressed)
             {
-                SoundManager.Play(SfxId.PlatePress);
+                SoundManager.Instance.PlaySFX((int)SfxId.PlatePress);
             }
 
             _initialized = true;

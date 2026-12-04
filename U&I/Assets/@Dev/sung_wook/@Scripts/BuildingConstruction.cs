@@ -221,7 +221,7 @@ public partial class BuildingConstruction : MonoBehaviour
 
         onDemolishStarted.Invoke();
         DemolishStarted?.Invoke();
-        SoundManager.Play(SfxId.Demolish);
+        SoundManager.Instance.PlaySFX((int)SfxId.Demolish);
         StartProgress(0f, demolishDuration);
     }
 

@@ -35,6 +35,9 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private Coroutine _FadeCoroutine;
 
+    private readonly Dictionary<int,AudioSource> _Loops=new Dictionary<int,AudioSource>();
+    private readonly Dictionary<int,int> _LoopCounts=new Dictionary<int,int>();
+
     private bool _Initialized;
 
     private void Start()
@@ -146,6 +149,70 @@ public class SoundManager : MonoSingleton<SoundManager>
         audioSource.Play();
     }
 
+    public void PlayLoop(int index)
+    {
+        EnsureInitialized();
+
+        if(soundData==null)
+            return;
+
+        if(index<0||index>=soundData.sfxClips.Count)
+        {
+            Debug.LogWarning("잘못된 SFX Index: "+index);
+            return;
+        }
+
+        AudioClip clip=soundData.sfxClips[index];
+
+        if(clip==null)
+            return;
+
+        _LoopCounts.TryGetValue(index,out int count);
+        _LoopCounts[index]=count+1;
+
+        if(count>0)
+            return;
+
+        if(!_Loops.TryGetValue(index,out AudioSource audioSource)||audioSource==null)
+        {
+            GameObject obj=new GameObject("Loop AudioSource "+index);
+            obj.transform.SetParent(transform);
+
+            audioSource=obj.AddComponent<AudioSource>();
+            audioSource.playOnAwake=false;
+            audioSource.loop=true;
+            audioSource.clip=clip;
+
+            _Loops[index]=audioSource;
+        }
+
+        audioSource.volume=_FXVol*_MasterVol;
+        audioSource.Play();
+    }
+
+    public void StopLoop(int index)
+    {
+        if(!_LoopCounts.TryGetValue(index,out int count)||count<=0)
+            return;
+
+        _LoopCounts[index]=count-1;
+
+        if(count>1)
+            return;
+
+        if(_Loops.TryGetValue(index,out AudioSource audioSource)&&audioSource!=null)
+            audioSource.Stop();
+    }
+
+    private void UpdateLoopVolume()
+    {
+        foreach(AudioSource audioSource in _Loops.Values)
+        {
+            if(audioSource!=null)
+                audioSource.volume=_FXVol*_MasterVol;
+        }
+    }
+
     private AudioSource GetAvailableSource()
     {
         for(int i=0;i<_SFXPool.Count;i++)
@@ -170,6 +237,7 @@ public class SoundManager : MonoSingleton<SoundManager>
     {
         _MasterVol=Mathf.Clamp01(volume);
         UpdateBGMVolume();
+        UpdateLoopVolume();
     }
 
     public void SetBGMVolume(float volume)
@@ -181,6 +249,7 @@ public class SoundManager : MonoSingleton<SoundManager>
     public void SetSFXVolume(float volume)
     {
         _FXVol=Mathf.Clamp01(volume);
+        UpdateLoopVolume();
     }
 
     private void UpdateBGMVolume()

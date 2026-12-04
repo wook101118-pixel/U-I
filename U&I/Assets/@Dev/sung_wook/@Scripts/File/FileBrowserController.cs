@@ -162,7 +162,7 @@ using System.Collections.Generic;
             collapsedFolders.Add(treeKey);
         }
 
-        SoundManager.Play(SfxId.FolderToggle);
+        SoundManager.Instance.PlaySFX((int)SfxId.FolderToggle);
         UpdateTreeVisibility();
     }
 
@@ -243,11 +243,11 @@ using System.Collections.Generic;
         if (!moved)
         {
             Actions.ExplainRejectedMove(nodeId, folderId);
-            SoundManager.Play(SfxId.MoveRejected);
+            SoundManager.Instance.PlaySFX((int)SfxId.MoveRejected);
         }
         else if (from != folderId)
         {
-            SoundManager.Play(SfxId.MoveAccepted);
+            SoundManager.Instance.PlaySFX((int)SfxId.MoveAccepted);
         }
 
         return moved;

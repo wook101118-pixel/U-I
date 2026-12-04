@@ -19,13 +19,13 @@ namespace sung_wook
         public virtual void OnPointerEnter(PointerEventData eventData)
         {
             tooltipImage.enabled = true;
-            SoundManager.Play(SfxId.TooltipShow);
+            SoundManager.Instance.PlaySFX((int)SfxId.TooltipShow);
         }
 
         public virtual void OnPointerExit(PointerEventData eventData)
         {
             tooltipImage.enabled = false;
-            SoundManager.Play(SfxId.TooltipHide);
+            SoundManager.Instance.PlaySFX((int)SfxId.TooltipHide);
         }
     }
 }

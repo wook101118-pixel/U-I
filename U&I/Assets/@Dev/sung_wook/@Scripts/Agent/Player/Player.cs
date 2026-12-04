@@ -107,7 +107,7 @@ namespace sung_wook
 
         protected override void PlaySound(SfxId id)
         {
-            SoundManager.Play(id);
+            SoundManager.Instance.PlaySFX((int)id);
         }
 
         public void SetControlEnabled(bool enabled, bool cancelDash = false)

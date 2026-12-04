@@ -50,7 +50,7 @@ public class FileItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandle
             
         IsDragging = true;
         DragAutoScroll.ActiveDrags++;
-        SoundManager.Play(SfxId.FileGrab);
+        SoundManager.Instance.PlaySFX((int)SfxId.FileGrab);
 
         originalAlpha = canvasGroup.alpha;
         originalBlocksRaycasts = canvasGroup.blocksRaycasts;

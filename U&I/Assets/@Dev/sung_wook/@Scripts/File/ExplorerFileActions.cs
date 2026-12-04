@@ -103,7 +103,7 @@ public class ExplorerFileActions
         }
 
         pickup.Toss(origin);
-        SoundManager.Play(SfxId.FileEject);
+        SoundManager.Instance.PlaySFX((int)SfxId.FileEject);
 
         var playerAnimation = player.GetComponentInChildren<sung_wook.PlayerAnimation>();
 

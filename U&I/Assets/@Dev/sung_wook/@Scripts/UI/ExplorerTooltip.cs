@@ -72,7 +72,7 @@ namespace sung_wook
 
         private void HideNow()
         {
-            if (_visible && _hovered) SoundManager.Play(SfxId.TooltipHide);
+            if (_visible && _hovered) SoundManager.Instance.PlaySFX((int)SfxId.TooltipHide);
 
             _hideAt  = 0f;
             _pending = null;
@@ -100,7 +100,7 @@ namespace sung_wook
                 _hovered = true;
                 panel.gameObject.SetActive(true);
                 ApplyText();
-                SoundManager.Play(SfxId.TooltipShow);
+                SoundManager.Instance.PlaySFX((int)SfxId.TooltipShow);
             }
 
             Resize();

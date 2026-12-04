@@ -28,7 +28,7 @@ namespace sung_wook
 
             if (target.TryGetComponent(out Selectable selectable) && !selectable.IsInteractable()) return;
 
-            SoundManager.Play(SfxId.UIClick);
+            SoundManager.Instance.PlaySFX((int)SfxId.UIClick);
         }
     }
 }

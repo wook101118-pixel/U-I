@@ -52,4 +52,50 @@ public static class Define
 
     #endregion
     #endregion
+
+    #region SoundType
+
+    public enum SFX
+    {
+        SmallGlass, 
+        BigGlass, 
+        Landing, 
+        Jump, 
+        MouseClick, 
+        Teleport,
+        dash, 
+        PressurePlate, 
+        Damaged, 
+        Menu_open, 
+        Menu_close, 
+        Error,
+        sign_click,
+        BoxDrop,
+        Del, 
+        Charging, 
+        Tool_open, 
+        Tool_close,
+        Lazer, 
+        Portal_in, 
+        DashWall, 
+        Linker_Insert, 
+        Tutorialopen, 
+        Tutorial_close, 
+        item_drop_01,
+        item_pick_up_02, 
+        Cool_Full, 
+        Grabity,
+        bokjae, 
+        Skillcor, 
+        skillal,
+        polder,
+        CorrectFolder
+    }
+
+    public enum BGS
+    {
+        Background,
+        Map_01
+    }
+    #endregion
 }
