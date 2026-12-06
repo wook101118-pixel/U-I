@@ -19582,7 +19582,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sung_wook.PortalSuction
   center: {fileID: 4886498112755662761}
-  pullDuration: 0.6
+  pullDuration: 1.4
   onAbsorbed:
     m_PersistentCalls:
       m_Calls: []

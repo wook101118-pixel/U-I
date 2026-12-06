@@ -32,6 +32,8 @@ Transform:
   - {fileID: 219993567004538996}
   - {fileID: 9041983818664555702}
   - {fileID: 8836493312686454528}
+  - {fileID: 3551983820177411}
+  - {fileID: 8980932779580947019}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1498373637180314930
@@ -190,7 +192,6 @@ GameObject:
   - component: {fileID: 3054347199586570996}
   - component: {fileID: 685589661034877032}
   - component: {fileID: 4340993942995369276}
-  - component: {fileID: 5506390488189288524}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -248,7 +249,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10.891973
+  orthographic size: 11.25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -348,30 +349,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!114 &5506390488189288524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5131323365033730403}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
-  m_ComponentVersion: 1
-  m_AssetsPPU: 16
-  m_RefResolutionX: 538
-  m_RefResolutionY: 302
-  m_CropFrame: 0
-  m_GridSnapping: 0
-  m_FilterMode: 0
-  m_UpscaleRT: 0
-  m_PixelSnapping: 0
-  m_CropFrameX: 0
-  m_CropFrameY: 0
-  m_StretchFill: 0
 --- !u!1 &6745052437055610470
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,6 +361,7 @@ GameObject:
   - component: {fileID: 1044354204993749786}
   - component: {fileID: 4033391946048069598}
   - component: {fileID: 490230811940046563}
+  - component: {fileID: 7310452896618254021}
   m_Layer: 0
   m_Name: CenterPlayerFollowCam
   m_TagString: Untagged
@@ -431,7 +409,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 60
-    OrthographicSize: 10.891973
+    OrthographicSize: 11.25
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -500,6 +478,21 @@ MonoBehaviour:
     MaxWindowSize: 0
     Padding: 0
   m_LegacyMaxWindowSize: -2
+--- !u!114 &7310452896618254021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6745052437055610470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f7e4c5b644146409321c2f936a0264a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sung_wook.CameraBorderConfiner
+  borders: []
+  exitMargin: 1
+  blendTime: 0.5
 --- !u!1001 &6634287538767926272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -561,4 +554,48 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2787796907959411456, guid: 984999039683415e853e813acc6f72e0, type: 3}
   m_PrefabInstance: {fileID: 6634287538767926272}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3912000000000000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3958414903916896057}
+    m_Modifications:
+    - target: {fileID: 3911000000000000001, guid: f7e2ff823e6940a8bc161d8bbbf26512, type: 3}
+      propertyPath: m_Name
+      value: FadeCanvas
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f7e2ff823e6940a8bc161d8bbbf26512, type: 3}
+--- !u!224 &3551983820177411 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3911000000000000002, guid: f7e2ff823e6940a8bc161d8bbbf26512, type: 3}
+  m_PrefabInstance: {fileID: 3912000000000000001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3913000000000000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3958414903916896057}
+    m_Modifications:
+    - target: {fileID: 1358078414283780668, guid: 2fb37caf2ea980744b339aba2f52ff49, type: 3}
+      propertyPath: m_Name
+      value: PauseMenu
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2fb37caf2ea980744b339aba2f52ff49, type: 3}
+--- !u!224 &8980932779580947019 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5399651040172702282, guid: 2fb37caf2ea980744b339aba2f52ff49, type: 3}
+  m_PrefabInstance: {fileID: 3913000000000000001}
   m_PrefabAsset: {fileID: 0}

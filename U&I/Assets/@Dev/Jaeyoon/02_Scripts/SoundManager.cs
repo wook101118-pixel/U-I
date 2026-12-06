@@ -40,6 +40,22 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private bool _Initialized;
 
+    private const string MasterVolumeKey="Sound.MasterVolume";
+    private const string BGMVolumeKey="Sound.BGMVolume";
+    private const string SFXVolumeKey="Sound.SFXVolume";
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if(Instance!=this)
+            return;
+
+        _MasterVol=PlayerPrefs.GetFloat(MasterVolumeKey,_MasterVol);
+        _BackVol=PlayerPrefs.GetFloat(BGMVolumeKey,_BackVol);
+        _FXVol=PlayerPrefs.GetFloat(SFXVolumeKey,_FXVol);
+    }
+
     private void Start()
     {
         Initialize();
@@ -149,6 +165,14 @@ public class SoundManager : MonoSingleton<SoundManager>
         audioSource.Play();
     }
 
+    public AudioClip GetSFXClip(int index)
+    {
+        if(soundData==null||index<0||index>=soundData.sfxClips.Count)
+            return null;
+
+        return soundData.sfxClips[index];
+    }
+
     public void PlayLoop(int index)
     {
         EnsureInitialized();
@@ -236,6 +260,7 @@ public class SoundManager : MonoSingleton<SoundManager>
     public void SetMasterVolume(float volume)
     {
         _MasterVol=Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(MasterVolumeKey,_MasterVol);
         UpdateBGMVolume();
         UpdateLoopVolume();
     }
@@ -243,13 +268,20 @@ public class SoundManager : MonoSingleton<SoundManager>
     public void SetBGMVolume(float volume)
     {
         _BackVol=Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(BGMVolumeKey,_BackVol);
         UpdateBGMVolume();
     }
 
     public void SetSFXVolume(float volume)
     {
         _FXVol=Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(SFXVolumeKey,_FXVol);
         UpdateLoopVolume();
+    }
+
+    private void OnApplicationQuit()
+    {
+        PlayerPrefs.Save();
     }
 
     private void UpdateBGMVolume()
