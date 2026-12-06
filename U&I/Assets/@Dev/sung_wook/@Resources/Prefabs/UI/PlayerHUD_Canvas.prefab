@@ -609,7 +609,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -843,7 +843,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1077,7 +1077,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1311,7 +1311,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1545,7 +1545,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1780,7 +1780,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2090,7 +2090,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -986191729146995619, guid: bd45bec21b93b2d44a46d696bdb5c475, type: 3}
+  m_Sprite: {fileID: 4027390175509679429, guid: e3d6bc6ec08ae874d9bbfcc1117890b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2550,7 +2550,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96

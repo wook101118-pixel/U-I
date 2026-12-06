@@ -3,9 +3,12 @@ using UnityEngine;
 
 public class BreadcrumbPath : MonoBehaviour
 {
-    [SerializeField] private FileBrowserController browser;
-    [SerializeField] private BreadcrumbSegment     segmentPrefab;
-    [SerializeField] private string                separator = ">";
+    [SerializeField]
+    private FileBrowserController                          browser;
+    [SerializeField]
+    private BreadcrumbSegment                           segmentPrefab;
+    [SerializeField] 
+    private string                                                     separator = ">";
 
     private readonly List<BreadcrumbSegment> _spawned = new();
 

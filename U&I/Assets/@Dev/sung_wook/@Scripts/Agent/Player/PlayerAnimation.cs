@@ -58,6 +58,17 @@ namespace sung_wook
         private bool      blinkNext;
         private bool      explorerOpen;
         public  bool      OpenPlayed { get; private set; }
+        private bool      openReady;
+        public  bool      ExplorerReady
+        {
+            get
+            {
+                if (!explorerOpen) return false;
+                if (openReady) return true;
+                if (_animator == null || !_animator.isActiveAndEnabled || !Has(states.open)) return true;
+                return OpenPlayed && !(Is(states.open) && !Finished());
+            }
+        }
         private bool      closePending;
         private bool      fireRequested;
         private bool      cutscene;
@@ -207,7 +218,7 @@ namespace sung_wook
         {
             base.SetAnimatorParameter(agent);
 
-            velocityY = agent.Movement.IsBridge ? agent.Movement.Rigid2D.linearVelocity.y * agent.Movement.GravitySign : 0f;
+            velocityY = agent.Movement.IsBridge && !agent.Movement.IsGrounded.Value ? agent.Movement.Rigid2D.linearVelocity.y * agent.Movement.GravitySign : 0f;
 
             moveX = Mathf.Abs(agent.Movement.MoveDir.x);
         }
@@ -259,6 +270,7 @@ namespace sung_wook
             if (open)
             {
                 OpenPlayed   = false;
+                openReady    = false;
                 closePending = false;
             }
             else
@@ -266,6 +278,11 @@ namespace sung_wook
                 closePending  = OpenPlayed;
                 fireRequested = false;
             }
+        }
+
+        public void OnExplorerOpenReady()
+        {
+            if (explorerOpen && Is(states.open)) openReady = true;
         }
 
         public void PlayFileFire()

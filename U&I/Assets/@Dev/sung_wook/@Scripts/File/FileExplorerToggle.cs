@@ -18,6 +18,7 @@ public class FileExplorerToggle : MonoBehaviour
     private PlayerAnimation     playerAnimation;
     private bool                lockedByExplorer;
     private bool                isOpen;
+    private bool                revealPending;
     private int                 blockCount;
 
     public bool                 IsOpen    => isOpen;
@@ -88,10 +89,19 @@ public class FileExplorerToggle : MonoBehaviour
         Open();
     }
 
+    private void Update()
+    {
+        if (!revealPending) return;
+        if (playerAnimation != null && !playerAnimation.ExplorerReady) return;
+
+        Reveal();
+    }
+
     public void Open()
     {
+        if (window != null) window.FinishAnimation();
+
         isOpen = true;
-        explorerRoot.SetActive(true);
         SoundManager.Instance.PlaySFX((int)SfxId.ExplorerOpen);
 
         if (lockPlayerWhileOpen)
@@ -101,13 +111,24 @@ public class FileExplorerToggle : MonoBehaviour
         }
 
         if (playerAnimation != null) playerAnimation.SetExplorerOpen(true);
+
+        revealPending = true;
+        if (playerAnimation == null) Reveal();
+    }
+
+    private void Reveal()
+    {
+        revealPending = false;
+        explorerRoot.SetActive(true);
+
         if (window != null) window.PlayOpen(player.transform.position, player.Movement.FacingDirection);
     }
 
     public void Close()
     {
         isOpen = false;
-        SoundManager.Instance.PlaySFX((int)SfxId.ExplorerClose);
+        bool revealed = !revealPending;
+        revealPending = false;
 
         if (lockedByExplorer)
         {
@@ -115,7 +136,14 @@ public class FileExplorerToggle : MonoBehaviour
             lockedByExplorer = false;
         }
 
+        SoundManager.Instance.PlaySFX((int)SfxId.ExplorerClose);
         if (playerAnimation != null) playerAnimation.SetExplorerOpen(false);
+
+        if (!revealed)
+        {
+            explorerRoot.SetActive(false);
+            return;
+        }
 
         if (window != null)
         {

@@ -36,6 +36,7 @@ namespace sung_wook.UI
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
+                SoundUIManager.UseEscape();
                 Close();
             }
         }
@@ -65,11 +66,13 @@ namespace sung_wook.UI
 
             isLoading = true;
 
-            string firstStage = Define.SceneNames.GameStage_01.ToString();
+            string firstStage = Define.SceneNames.GameStage_00.ToString();
+            bool hasSave = DataManager.Instance.TryLoadSlot(index, out _);
             GameData data = DataManager.Instance.SelectSlot(index, firstStage);
             bool canLoad = Application.CanStreamedLevelBeLoaded(data.lastStageScene);
+            string stage = canLoad ? data.lastStageScene : firstStage;
 
-            SceneLoadManager.Instance.LoadScene(canLoad ? data.lastStageScene : firstStage);
+            SceneLoadManager.Instance.LoadScene(hasSave ? stage : Define.SceneNames.CutScene.ToString());
         }
 
         public void DeleteSlot(int index)

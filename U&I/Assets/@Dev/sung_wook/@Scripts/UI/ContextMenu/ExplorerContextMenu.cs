@@ -89,6 +89,9 @@ public class ExplorerContextMenu : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Hide();
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+
+        SoundUIManager.UseEscape();
+        Hide();
     }
 }
