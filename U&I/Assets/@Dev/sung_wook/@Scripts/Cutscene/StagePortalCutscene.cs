@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 namespace sung_wook
 {
@@ -15,6 +16,14 @@ namespace sung_wook
         {
             if (director == null) return;
 
+            if (SceneManager.GetActiveScene().name != Define.SceneNames.GameStage_00.ToString())
+            {
+                director.time = 0;
+                director.Play();
+                CutsceneSkip.SkipToEnd(director);
+                return;
+            }
+
             player   = FindFirstObjectByType<Player>();
             explorer = FindFirstObjectByType<FileExplorerToggle>();
 
@@ -23,6 +32,11 @@ namespace sung_wook
 
             director.time = 0;
             director.Play();
+        }
+
+        private void Update()
+        {
+            if (playing && CutsceneSkip.TrySkip(this)) CutsceneSkip.SkipToEnd(director);
         }
 
         private void OnDisable()
@@ -39,6 +53,9 @@ namespace sung_wook
         private void SetLocked(bool locked)
         {
             playing = locked;
+
+            if (locked) CutsceneSkip.Begin(this, director.playableAsset != null ? director.playableAsset.name : name);
+            else        CutsceneSkip.End(this);
 
             HideDuringCutscene.SetCutscene(locked);
             if (explorer != null) explorer.Block(locked);

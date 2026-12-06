@@ -21,6 +21,7 @@ public class DataManager : MonoSingleton<DataManager>
     private GameData    nowGameData;
 
     public bool         HasCurrentSlot => currentSlot != NoSlot;
+    public float        PlayTime       => HasCurrentSlot ? nowGameData.playTime : 0f;
 
     protected override void Awake()
     {

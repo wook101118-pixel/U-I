@@ -17,6 +17,7 @@ namespace sung_wook
         private Transform                         rendererTransform;
         private Vector3                           rendererPosition;
         private bool                              playing;
+        private bool                              skipped;
 
         private void Start()
         {
@@ -38,6 +39,22 @@ namespace sung_wook
 
             director.time = 0;
             director.Play();
+        }
+
+        private void Update()
+        {
+            if (!playing || skipped || !CutsceneSkip.TrySkip(this)) return;
+
+            if (string.IsNullOrEmpty(nextScenePath))
+            {
+                CutsceneSkip.SkipToEnd(director);
+                return;
+            }
+
+            skipped = true;
+            director.Pause();
+            CutsceneSkip.End(this);
+            LoadNext();
         }
 
         private void OnDisable()
@@ -76,6 +93,9 @@ namespace sung_wook
         private void SetLocked(bool locked)
         {
             playing = locked;
+
+            if (locked) CutsceneSkip.Begin(this, director.playableAsset != null ? director.playableAsset.name : name);
+            else        CutsceneSkip.End(this);
 
             HideDuringCutscene.SetCutscene(locked);
             if (explorer != null) explorer.Block(locked);

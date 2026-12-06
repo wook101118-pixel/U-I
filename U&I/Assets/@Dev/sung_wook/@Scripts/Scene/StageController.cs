@@ -94,11 +94,29 @@ public class StageController : MonoBehaviour
 
         if (string.IsNullOrEmpty(nextScenePath))
         {
-            Debug.Log("마지막 스테이지를 클리어했습니다.");
+            ShowEnding();
             return;
         }
 
         Load(nextScenePath);
+    }
+
+    private void ShowEnding()
+    {
+        var ending = FindFirstObjectByType<GameEndScreen>();
+
+        if (ending == null)
+        {
+            Debug.Log("마지막 스테이지를 클리어했습니다.");
+            return;
+        }
+
+        isLoading = true;
+
+        bool  hasSlot  = DataManager.HasInstance && DataManager.Instance.HasCurrentSlot;
+        float playTime = hasSlot ? DataManager.Instance.PlayTime : Time.unscaledTime;
+
+        ending.Show(playTime);
     }
 
     private void Load(string scenePath)

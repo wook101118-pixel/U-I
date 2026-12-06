@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random; 
 
-public class Portal : MonoBehaviour
+public class Portal : MonoBehaviour, sung_wook.ICutsceneSkipTarget
 {
     [SerializeField] private GameObject GlassEffect;
     [SerializeField] private GameObject portal;
@@ -16,6 +16,8 @@ public class Portal : MonoBehaviour
     private const float SoundLength = 2.54f;
 
     private float CrackDuration => Crack.length / Mathf.Max(0.01f, crackSpeed);
+
+    private bool opened;
 
     private void Awake()
     {
@@ -30,8 +32,19 @@ public class Portal : MonoBehaviour
 
     private void Start()
     {
+        if (opened) return;
+
         StartCoroutine(PortalSequence());
         StartCoroutine(PortalSequence1());
+    }
+
+    public void CompleteCutscene()
+    {
+        StopAllCoroutines();
+        opened = true;
+
+        if (GlassEffect != null) GlassEffect.SetActive(false);
+        if (portal != null) portal.SetActive(true);
     }
 
     IEnumerator PortalSequence()
@@ -41,6 +54,7 @@ public class Portal : MonoBehaviour
         if (crackAnimator != null) crackAnimator.speed = crackSpeed;
         yield return new WaitForSeconds(CrackDuration);
         GlassEffect.SetActive(false);
+        opened = true;
         
         if (Boom != null)
         {

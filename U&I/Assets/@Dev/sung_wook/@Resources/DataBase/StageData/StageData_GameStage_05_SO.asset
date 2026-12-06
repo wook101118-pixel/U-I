@@ -12,10 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f4876cd4c92eda4b92beea11b7e0848, type: 3}
   m_Name: StageData_GameStage_05_SO
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
-  fileDefines:
-  - instanceID: skill_dash
-    defineSO: {fileID: 11400000, guid: 032f4ae97a314f11a207a53b051ba39b, type: 2}
-    parentFolderID: Skill
+  fileDefines: []
   folderDefines:
   - instanceID: World
     defineSO: {fileID: 11400000, guid: 6a14fe4c4b78f8a49aa24c79f7504983, type: 2}

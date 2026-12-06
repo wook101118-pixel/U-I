@@ -14007,6 +14007,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7e2ff823e6940a8bc161d8bbbf26512, type: 3}
+--- !u!1001 &7351000000000000101
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7350000000000000001, guid: 8bc5c6b8802340cebc4719b9c3c9b7f7, type: 3}
+      propertyPath: m_Name
+      value: CutsceneSkipNotice
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8bc5c6b8802340cebc4719b9c3c9b7f7, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -14027,3 +14044,4 @@ SceneRoots:
   - {fileID: 1780000001}
   - {fileID: 1790000001}
   - {fileID: 1790000101}
+  - {fileID: 7351000000000000101}

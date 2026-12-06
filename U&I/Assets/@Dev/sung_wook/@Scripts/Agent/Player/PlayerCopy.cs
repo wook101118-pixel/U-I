@@ -14,6 +14,7 @@ namespace sung_wook
         public float     CooldownDuration  => 0f;
         public int       Charges           => clone == null ? 1 : 0;
         public int       MaxCharges        => 1;
+        public bool      HasClone          => clone != null;
 
         public bool CanUse =>
             player.CanControl && clone == null && SkillFileBinding.IsEnabled(SkillType.Copy);
