@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FolderDefineSO
   folderName: Agent
   folderType: 3
-  folderIcon: {fileID: -4573439601898285407, guid: 8e4e1dd073a1de84d8eb1a74c730ce63, type: 3}
+  folderIcon: {fileID: 7708136171071883783, guid: dc320e4cf228ece4d8070a0e9ef967e2, type: 3}

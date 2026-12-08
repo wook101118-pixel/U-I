@@ -8,5 +8,5 @@ public static class ExplorerMessages
 
     public const  string MenuDropToWorld             = "월드로 꺼내기";
 
-    public const  string KindFile                    = "파일";
+    public const  string KindFile                               = "파일";
 }

@@ -11,6 +11,8 @@ public class StageController : MonoBehaviour
     private PortalSuction   portal;
     [SerializeField]
     private float           restartHoldTime = 1f;
+    [SerializeField]
+    private float           fadeTime = 0.5f;
 
     private Player          player;
     private bool            isLoading;
@@ -63,6 +65,12 @@ public class StageController : MonoBehaviour
     {
         if (isLoading) return;
 
+        if (SoundUIManager.IsPaused)
+        {
+            restartHeld = 0f;
+            return;
+        }
+
         bool held = Keyboard.current != null && Keyboard.current.rKey.isPressed;
         restartHeld = held ? restartHeld + Time.unscaledDeltaTime : 0f;
 
@@ -86,11 +94,29 @@ public class StageController : MonoBehaviour
 
         if (string.IsNullOrEmpty(nextScenePath))
         {
-            Debug.Log("마지막 스테이지를 클리어했습니다.");
+            ShowEnding();
             return;
         }
 
         Load(nextScenePath);
+    }
+
+    private void ShowEnding()
+    {
+        var ending = FindFirstObjectByType<GameEndScreen>();
+
+        if (ending == null)
+        {
+            Debug.Log("마지막 스테이지를 클리어했습니다.");
+            return;
+        }
+
+        isLoading = true;
+
+        bool  hasSlot  = DataManager.HasInstance && DataManager.Instance.HasCurrentSlot;
+        float playTime = hasSlot ? DataManager.Instance.PlayTime : Time.unscaledTime;
+
+        ending.Show(playTime);
     }
 
     private void Load(string scenePath)
@@ -101,12 +127,6 @@ public class StageController : MonoBehaviour
         }
 
         isLoading = true;
-
-#if UNITY_EDITOR
-        UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
-            scenePath, new LoadSceneParameters(LoadSceneMode.Single));
-#else
-        SceneManager.LoadScene(System.IO.Path.GetFileNameWithoutExtension(scenePath));
-#endif
+        SceneFade.Load(scenePath, fadeTime);
     }
 }

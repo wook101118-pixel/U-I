@@ -19,6 +19,8 @@ namespace sung_wook.Scene
         private Slider           loadingProgress;
         //[SerializeField]
         //private TextMeshProUGUI  textProgress;
+        [SerializeField]
+        private float            fadeTime = 0.5f;
 
         private WaitForSeconds   waitChangeDelay;
 
@@ -35,11 +37,6 @@ namespace sung_wook.Scene
 
         public void LoadScene(string sceneName)
         {
-            int index = Random.Range(0, loadingSprites.Length);
-            loadingBackground.sprite = loadingSprites[index];
-            loadingProgress.value = 0f;
-            loadingScreen.SetActive(true);
-            
             StartCoroutine(LoadSceneAsync(sceneName));
         }
 
@@ -50,6 +47,16 @@ namespace sung_wook.Scene
 
         private IEnumerator LoadSceneAsync(string sceneName)
         {
+            FadeManager fade = FadeManager.Instance;
+            yield return fade.FadeOutMathod(fadeTime);
+
+            int index = Random.Range(0, loadingSprites.Length);
+            loadingBackground.sprite = loadingSprites[index];
+            loadingProgress.value = 0f;
+            loadingScreen.SetActive(true);
+
+            yield return fade.FadeInMathod(fadeTime);
+
             AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(sceneName);
             asyncOperation.allowSceneActivation = false; 
             float percent = 0f;
@@ -70,6 +77,7 @@ namespace sung_wook.Scene
             }
             
             yield return waitChangeDelay;
+            yield return fade.FadeOutMathod(fadeTime);
             
             asyncOperation.allowSceneActivation = true;
             
@@ -79,6 +87,7 @@ namespace sung_wook.Scene
             }
 
             loadingScreen.SetActive(false);
+            yield return fade.FadeInMathod(fadeTime);
         }
     }   
 }

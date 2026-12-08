@@ -27,7 +27,8 @@ public static class Define
     {
         Intro,
         Level_01,
-        GameStage_01
+        GameStage_00,
+        CutScene
     }
 
     #endregion
