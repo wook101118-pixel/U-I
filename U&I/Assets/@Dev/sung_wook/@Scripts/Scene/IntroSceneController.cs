@@ -7,6 +7,8 @@ namespace sung_wook.Scene
     {
         [SerializeField]
         private SaveSlotPanel saveSlotPanel;
+        [SerializeField]
+        private SoundUIManager settings;
 
         private void Start()
         {
@@ -17,6 +19,11 @@ namespace sung_wook.Scene
         public void GameStartEvent()
         {
             saveSlotPanel.Open();
+        }
+
+        public void GameSettingEvent()
+        {
+            settings.ShowUI();
         }
 
         public void GameExitEvent()

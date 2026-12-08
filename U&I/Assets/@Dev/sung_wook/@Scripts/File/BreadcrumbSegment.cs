@@ -4,12 +4,14 @@ using UnityEngine.EventSystems;
 
 public class BreadcrumbSegment : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] private TMP_Text            label;
-    [SerializeField] private sung_wook.OutlineUI outline;
-
-    private FileBrowserController _browser;
-    private string                _folderId;
-    private bool                  _clickable;
+    [SerializeField]
+    private TMP_Text                         label;
+    [SerializeField]                             
+    private sung_wook.OutlineUI      outline;
+                                                         
+    private FileBrowserController      _browser;
+    private string                                _folderId;
+    private bool                                  _clickable;
 
     public void SetFolder(FileBrowserController browser, string folderId, string text, bool clickable)
     {

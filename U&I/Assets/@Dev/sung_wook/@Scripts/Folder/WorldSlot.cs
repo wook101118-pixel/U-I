@@ -8,7 +8,7 @@ public class WorldSlot : MonoBehaviour
     private struct SlotEntry
     {
         public FileDefineSO         file;
-        public BuildingConstruction result;
+        public Buildable            result;
     }
 
     [SerializeField] private FileSystemState state;
@@ -141,7 +141,7 @@ public class WorldSlot : MonoBehaviour
             var scale = original.transform.localScale;
             t.localScale = new Vector3(-scale.x, scale.y, scale.z);
 
-            result.Add(new SlotEntry { file = source.file, result = clone.GetComponent<BuildingConstruction>() });
+            result.Add(new SlotEntry { file = source.file, result = clone.GetComponent<Buildable>() });
         }
 
         entries = result.ToArray();

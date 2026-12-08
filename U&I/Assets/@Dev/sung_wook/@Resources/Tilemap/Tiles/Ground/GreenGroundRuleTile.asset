@@ -125,7 +125,7 @@ MonoBehaviour:
   - m_Id: 7
     m_Sprites:
     - {fileID: 5024873920737787976, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
-    - {fileID: 8705657395064122360, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
+    - {fileID: 2629982909730160708, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -409,7 +409,7 @@ MonoBehaviour:
   - m_Id: 7
     m_Sprites:
     - {fileID: 5024873920737787976, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
-    - {fileID: 8705657395064122360, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
+    - {fileID: 2629982909730160708, guid: 140805e880179a948a132ba4a6dd285a, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1

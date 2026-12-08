@@ -15,6 +15,7 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     private Coroutine        returning;
     private bool             dragging;
     private Vector3          dragStartPosition;
+    private Vector2          canvasSize;
 
     private void Awake()
     {
@@ -29,6 +30,29 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         {
             if (!scroll.TryGetComponent(out DragClickFallback _)) scroll.gameObject.AddComponent<DragClickFallback>();
         }
+    }
+
+    private void OnEnable()
+    {
+        canvasSize = canvasRect.rect.size;
+    }
+
+    private void LateUpdate()
+    {
+        Vector2 size = canvasRect.rect.size;
+        if (size == canvasSize) return;
+
+        canvasSize = size;
+        if (dragging) return;
+
+        if (returning != null)
+        {
+            StopCoroutine(returning);
+            returning = null;
+        }
+
+        if (TryGetComponent(out ExplorerWindow window)) window.FinishAnimation();
+        rect.position += UIBounds.GetWorldFix(rect, canvasRect);
     }
 
     private void OnDisable()

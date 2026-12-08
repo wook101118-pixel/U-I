@@ -5,11 +5,11 @@ public class ExplorerFileActions
 {
     public struct Settings
     {
-        public RectTransform              explorerWindow;
-        public sung_wook.WorldFilePickup  worldFilePrefab;
-        public FileObjectDataSO           defaultWorldObjectData;
-        public string                     pickupFolderId;
-        public Transform                  fallbackParent;
+        public RectTransform                          explorerWindow;
+        public sung_wook.WorldFilePickup    worldFilePrefab;
+        public FileObjectDataSO                    defaultWorldObjectData;
+        public string                                        pickupFolderId;
+        public Transform                                 fallbackParent;
     }
 
     private readonly FileSystemState            state;

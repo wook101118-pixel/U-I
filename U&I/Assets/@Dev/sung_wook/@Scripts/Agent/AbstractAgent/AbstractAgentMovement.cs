@@ -210,7 +210,7 @@ namespace sung_wook
             filter.useTriggers = false;
             SetGroundNormalAngle(ref filter);
             
-            int count = bodyCollider.GetContacts(filter, groundContacts);
+            int count = CountEnabledContacts(bodyCollider.GetContacts(filter, groundContacts));
             bool grounded = count > 0;
             
             if (grounded)
@@ -253,6 +253,18 @@ namespace sung_wook
             
             return true;
         }
+        private int CountEnabledContacts(int count)
+        {
+            int enabled = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                if (groundContacts[i].enabled) groundContacts[enabled++] = groundContacts[i];
+            }
+
+            return enabled;
+        }
+
         private bool TryGetSnapGround(out RaycastHit2D groundHit)
         {
             groundHit = default;
@@ -330,6 +342,12 @@ namespace sung_wook
 
             IsGrounded.Value = false;
             ResetGroundState();
+        }
+
+        public void ReleaseGround()
+        {
+            IsGrounded.Value    = false;
+            skipNextGroundCheck = true;
         }
 
         public void SetMoveDir(Vector2 moveDir)

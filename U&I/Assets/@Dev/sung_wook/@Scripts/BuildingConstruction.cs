@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
 [DisallowMultipleComponent]
-public partial class BuildingConstruction : MonoBehaviour
+public partial class BuildingConstruction : Buildable
 {
     private static readonly int ProgressId     = Shader.PropertyToID("_Progress");
     private static readonly int ProgressRectId = Shader.PropertyToID("_ProgressRect");
@@ -54,11 +54,11 @@ public partial class BuildingConstruction : MonoBehaviour
     public event Action Built;
     public event Action Demolished;
 
-    public bool  IsBuilt     { get { EnsureInitialized(); return _targetBuilt; } }
+    public override bool IsBuilt { get { EnsureInitialized(); return _targetBuilt; } }
     public bool  IsAnimating => _routine != null;
     public float Progress    => _progress;
 
-    public bool  PreviewWhenDemolished { get; set; }
+    public override bool PreviewWhenDemolished { get; set; }
 
     private Material     _runtimeMaterial;
     private Material[][] _originalMaterials;
@@ -152,7 +152,7 @@ public partial class BuildingConstruction : MonoBehaviour
     }
 
     #region Public API
-    public void SetBuilt(bool built)
+    public override void SetBuilt(bool built)
     {
         EnsureInitialized();
 
@@ -248,7 +248,7 @@ public partial class BuildingConstruction : MonoBehaviour
         }
     }
 
-    public bool TryGetBounds(out Bounds bounds)
+    public override bool TryGetBounds(out Bounds bounds)
     {
         EnsureInitialized();
         return TryGetWorldBounds(out bounds);

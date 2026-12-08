@@ -8448,13 +8448,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5506390488189288524, guid: 2e07c5ba82684fa418e6afaa8fbb7179, type: 3}
-      propertyPath: m_RefResolutionX
-      value: 769
-      objectReference: {fileID: 0}
-    - target: {fileID: 5506390488189288524, guid: 2e07c5ba82684fa418e6afaa8fbb7179, type: 3}
-      propertyPath: m_RefResolutionY
-      value: 432
+    - target: {fileID: 1044354204993749786, guid: 2e07c5ba82684fa418e6afaa8fbb7179, type: 3}
+      propertyPath: Lens.OrthographicSize
+      value: 16.875
       objectReference: {fileID: 0}
     - target: {fileID: 6852046516433472248, guid: 2e07c5ba82684fa418e6afaa8fbb7179, type: 3}
       propertyPath: orthographic size

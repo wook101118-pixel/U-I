@@ -13,23 +13,23 @@ using System.Collections.Generic;
     [SerializeField]
     private FolderItemView              childFolderPrefab;
     [SerializeField]
-    private string                      initialFolderId = "World";
+    private string                               initialFolderId = "World";
     [SerializeField] 
-    private FileSystemState             state;
+    private FileSystemState              state;
     [SerializeField] 
-    private RectTransform               content;
+    private RectTransform                content;
     [SerializeField] 
-    private FileItemView                itemPrefab;
+    private FileItemView                   itemPrefab;
     [SerializeField]
-    private TextMeshProUGUI             pathText;
+    private TextMeshProUGUI          pathText;
     [SerializeField]
-    private Button                      parentButton;
+    private Button                             parentButton;
     [SerializeField] 
-    private RectTransform               dragLayer;
+    private RectTransform                dragLayer;
     [SerializeField] 
-    private FolderDropTarget            currentFolderDropTarget;
+    private FolderDropTarget           currentFolderDropTarget;
     [SerializeField]
-    private BreadcrumbPath              breadcrumb;
+    private BreadcrumbPath             breadcrumb;
 
     [Header("Folder Tree Root")]
     [SerializeField]

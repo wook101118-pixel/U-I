@@ -8,8 +8,10 @@ public class FadeManager : MonoSingleton<FadeManager>
     [Header("UI Panel Reference")]
     [SerializeField] private Image fadePanel;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (fadePanel == null)
         {
             fadePanel = GetComponent<Image>();

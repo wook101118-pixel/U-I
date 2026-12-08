@@ -6,7 +6,7 @@ namespace sung_wook
 {
     public class PlayerInputKeyView : MonoBehaviour
     {
-        private enum Usage { Always, Restart, Move, Dash, Linker, Gravity, Explorer }
+        private enum Usage { Always, Restart, Move, Dash, Linker, Gravity, Explorer, Copy, CopyClear }
 
         [SerializeField] private Key       key;
         [SerializeField] private Usage     usage;
@@ -62,6 +62,8 @@ namespace sung_wook
                 case Usage.Linker:  return CanUse(SkillType.Linker);
                 case Usage.Gravity: return CanUse(SkillType.Gravity);
                 case Usage.Explorer: return explorer != null && (explorer.IsOpen || (!explorer.IsBlocked && player != null && player.CanControl));
+                case Usage.Copy:    return CanUse(SkillType.Copy);
+                case Usage.CopyClear: return player != null && player.CanControl && player.Copy != null && player.Copy.HasClone;
                 default:            return true;
             }
         }

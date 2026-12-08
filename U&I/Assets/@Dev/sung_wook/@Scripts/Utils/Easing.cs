@@ -23,6 +23,12 @@ public static class Easing
         return 1f + c3 * t * t * t + c1 * t * t;
     }
 
+    public static float InOutSine(float t)
+    {
+        t = Mathf.Clamp01(t);
+        return 0.5f - 0.5f * Mathf.Cos(Mathf.PI * t);
+    }
+
     public static float OutBounce(float t)
     {
         const float n1 = 7.5625f;
